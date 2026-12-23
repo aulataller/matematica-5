@@ -36,7 +36,7 @@ return {
           make: (k, a, b) => ({
             q: `Una bici recorre ${m(`${k}${pot(t, 2)}`)} metros en ${t} segundos. ¿Cuál es su velocidad promedio entre los ${a} y los ${b} segundos?`, r: k * (a + b), u: 'm/s',
             pistas: ['¿Cuánto recorrió hasta cada instante?', `Recorrió ${m(`${k * b * b} − ${k * a * a}`)} metros. ¿En cuánto tiempo?`],
-            err: [[k * (b * b - a * a), 'Esos son los metros. Falta dividir por el tiempo.']].filter(() => b - a > 1),
+            err: [[k * (b * b - a * a), 'Esos son los metros. Ahora hay que dividir por el tiempo.']].filter(() => b - a > 1),
             por: m(`${f(k * b * b - k * a * a, b - a)} = ${k * (a + b)}`) + ' metros por segundo.'
           })
         },
@@ -120,7 +120,7 @@ return {
           make: (a, b) => ({
             q: `Una cuerda une los puntos de ${m(`<i>y</i> = ${x2}`)} con entradas ${n(a)} y ${n(b)}. ¿En qué entrada la tangente es paralela a la cuerda?`, r: F(a + b, 2),
             pistas: ['¿Qué pendiente tiene la cuerda?', `La pendiente de la cuerda es ${n(a + b)}. ¿Dónde vale eso ${m(`2${x}`)}?`],
-            err: [[F(a + b, 1), 'Esa es la pendiente. Falta encontrar la entrada.']].filter(() => a + b),
+            err: [[F(a + b, 1), 'Esa es la pendiente. Ahora hay que encontrar la entrada.']].filter(() => a + b),
             por: `${m(`2${x} = ${n(a + b)}`)}, así que ${m(`${x} = ${n((a + b) / 2)}`)}: justo en el medio.`
           })
         },
@@ -167,7 +167,7 @@ return {
           make: k => ({
             q: `¿Cuál es la derivada de ${m(pot(x, k))}?`, ok: 1, ops: [m(`${k}${pot(x, k)}`), m(`${k}${pot(x, k - 1)}`), m(pot(x, k - 1))],
             pistas: [`¿Qué pasó con ${m(pot(x, 3))}, que dio ${m(`3${x2}`)}?`, 'El exponente hace dos cosas: baja y pierde uno.'],
-            err: [[0, 'Falta restar 1 al exponente.'], [2, 'Falta que el exponente baje a multiplicar.']],
+            err: [[0, 'Ahora hay que restar 1 al exponente.'], [2, 'Falta que el exponente baje a multiplicar.']],
             por: `El ${k} baja a multiplicar y queda exponente ${k - 1}.`
           })
         },
@@ -307,7 +307,7 @@ return {
           make: (a, r) => ({
             q: `El costo de un pedido es ${m(`${a}${x} + ${f(a * r * r, x)}`)}, con ${m(`${x} > 0`)}. ¿Qué valor de ${x} lo hace mínimo?`, r,
             pistas: [`La derivada de ${m(f(1, x))} es ${m(`−${f(1, x2)}`)}.`, `Resolvé ${m(`${a} = ${f(a * r * r, x2)}`)}.`],
-            err: [[r * r, `Ese es ${m(x2)}. Falta la raíz.`], [2 * a * r, `Ese es el costo mínimo. Se pregunta por ${x}.`]].filter(z => z[0] !== r),
+            err: [[r * r, `Ese es ${m(x2)}. Ahora sacá la raíz.`], [2 * a * r, `Ese es el costo mínimo. Se pregunta por ${x}.`]].filter(z => z[0] !== r),
             por: `${m(`${x2} = ${r * r}`)}, así que ${m(`${x} = ${r}`)}. Antes la derivada es negativa y después, positiva: es un mínimo.`
           })
         },
@@ -343,12 +343,12 @@ return {
     { t: 'instante', q: `Al calcular una velocidad en un instante quedó ${m(`14 + 3${h}`)}. ¿Cuál es?`, ok: 2, ops: ['17', '3', '14'], err: { 0: `Eso es con ${m(`${h} = 1`)}. Falta que ${h} tienda a 0.`, 1: `El término con ${h} es el que desaparece.` } },
     { t: 'derivada', q: `¿Qué dice ${m(`${d(6)} = 4`)}?`, ok: 0, ops: ['Que en 6 la tangente tiene pendiente 4', 'Que el gráfico pasa por (6; 4)', 'Que la tangente en 4 tiene pendiente 6'], err: { 1: `Eso lo dice ${m('f(6) = 4')}. La derivada habla de la inclinación.`, 2: 'Están cambiados: 6 es la entrada.' } },
     { t: 'derivada', q: '¿Qué pasa con la derivada en una punta del gráfico?', ok: 1, ops: ['Vale 0', 'No existe', 'Es el promedio de las dos pendientes'], err: { 0: 'Para que valga 0 tiene que haber una tangente horizontal.', 2: 'No se promedian. Si los dos lados no coinciden, no hay límite.' } },
-    { t: 'reglas', q: `¿Cuál es la derivada de ${m(`2${pot(x, 4)} + 9`)}?`, ok: 2, ops: [m(`8${pot(x, 3)} + 9`), m(`8${pot(x, 4)}`), m(`8${pot(x, 3)}`)], err: { 0: 'La derivada de una constante es 0.', 1: 'Falta restar 1 al exponente.' } },
+    { t: 'reglas', q: `¿Cuál es la derivada de ${m(`2${pot(x, 4)} + 9`)}?`, ok: 2, ops: [m(`8${pot(x, 3)} + 9`), m(`8${pot(x, 4)}`), m(`8${pot(x, 3)}`)], err: { 0: 'La derivada de una constante es 0.', 1: 'Ahora hay que restar 1 al exponente.' } },
     { t: 'reglas', q: `¿Cuál es la derivada de ${m(f(1, x))}?`, ok: 0, ops: [m(`−${f(1, x2)}`), m(f(1, x2)), '1'], err: { 1: `Falta el signo: ${m(f(1, x))} decrece.`, 2: `No es la derivada de ${x}. Es una potencia con exponente −1.` } },
     { t: 'signo', q: 'En un intervalo la derivada es negativa. ¿Qué hace la función ahí?', ok: 1, ops: ['Es negativa', 'Decrece', 'Tiene un mínimo'], err: { 0: 'La función puede ser positiva y estar bajando.', 2: 'En un mínimo interior la derivada, si existe, es 0.' } },
     { t: 'signo', q: 'En 7 la derivada vale 0. Antes es positiva y después, negativa. ¿Qué hay en 7?', ok: 2, ops: ['Un mínimo local', 'No se puede saber', 'Un máximo local'], err: { 0: 'Crece antes y decrece después: está arriba.', 1: 'Con el cambio de signo sí se sabe.' } },
     { t: 'optimo', q: 'Para hacer máxima una cantidad, ¿qué se deriva?', ok: 0, ops: ['La función que da esa cantidad', 'El dato que está fijo', 'La cantidad de alambre o de material, siempre'], err: { 1: 'El dato fijo sirve para despejar. Se deriva lo que se quiere máximo.', 2: 'Depende del problema: se deriva lo que se quiere hacer máximo o mínimo.' } },
-    { t: 'optimo', q: 'En un intervalo cerrado, ¿dónde puede estar el valor más grande?', ok: 1, ops: ['Solo donde la derivada es 0', 'Donde la derivada es 0 o no existe, o en un extremo', 'Siempre en un extremo'], err: { 0: 'Falta mirar los extremos y los puntos sin derivada.', 2: 'También puede estar adentro.' } }
+    { t: 'optimo', q: 'En un intervalo cerrado, ¿dónde puede estar el valor más grande?', ok: 1, ops: ['Solo donde la derivada es 0', 'Donde la derivada es 0 o no existe, o en un extremo', 'Siempre en un extremo'], err: { 0: 'Ahora hay que mirar los extremos y los puntos sin derivada.', 2: 'También puede estar adentro.' } }
   ],
 
   examen: [

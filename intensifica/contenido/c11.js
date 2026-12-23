@@ -47,7 +47,7 @@ return {
           make: (a, b, dx, dy) => { const { xs, ys } = med(a, b, dx, dy); return {
             q: `¿Cuál es el centro de la nube ${lista(xs, ys)}?`, r: [a, b], rot: ['Primera', 'Segunda'],
             pistas: ['Es el punto de las dos medias.', `Las primeras coordenadas suman ${4 * a}.`],
-            err: [[[4 * a, 4 * b], 'Esas son las sumas. Falta dividir por 4.'], [[b, a], 'Están al revés.']].filter(z => z[0][0] !== a),
+            err: [[[4 * a, 4 * b], 'Esas son las sumas. Ahora hay que dividir por 4.'], [[b, a], 'Están al revés.']].filter(z => z[0][0] !== a),
             por: `${M(`${f(4 * a, 4)} = ${a}`)} y ${M(`${f(4 * b, 4)} = ${b}`)}.`
           }; }
         },
@@ -64,7 +64,7 @@ return {
           make: (a, b, dx, dy) => { const { xs, ys, S } = med(a, b, dx, dy); return {
             q: `Calculá la covarianza de ${lista(xs, ys)}.`, r: S / 4,
             pistas: [`Primero, las medias: ${a} y ${b}.`, `Los productos son ${dx.map((v, i) => n(v * dy[i] + 0)).join(', ')}. Falta la media.`],
-            err: [[S, 'Esa es la suma de los productos. Falta dividir por 4.'], [-S / 4, 'Revisá los signos de las diferencias.']],
+            err: [[S, 'Esa es la suma de los productos. Ahora hay que dividir por 4.'], [-S / 4, 'Revisá los signos de las diferencias.']],
             por: `Los productos suman ${n(S)}. ${M(`${f(n(S), 4)} = ${n(S / 4)}`)}.`
           }; }
         },
@@ -121,7 +121,7 @@ return {
           make: (c, a, b) => { c = red(c, 2); const s = Math.sqrt(a * b); return {
             q: `La covarianza es ${n(c)} y las varianzas, ${a} y ${b}. ¿Cuánto vale la correlación?`, r: red(c / s, 2),
             pistas: ['La fórmula usa los desvíos. ¿Cómo se sacan de las varianzas?', `Los desvíos son ${Math.sqrt(a)} y ${Math.sqrt(b)}.`],
-            err: [[red(c / a / b, 4), 'Dividiste por las varianzas. Faltan las raíces.']],
+            err: [[red(c / a / b, 4), 'Dividiste por las varianzas. Ahora sacá las raíces.']],
             por: M(`${f(c, `${Math.sqrt(a)} · ${Math.sqrt(b)}`)} = ${n(red(c / s, 2))}`) + '.'
           }; }
         },
@@ -268,7 +268,7 @@ return {
           make: (S, E) => ({
             q: `Si se anticipa siempre la media, los errores al cuadrado suman ${S}. Con la mejor recta suman ${n(E)}. ¿Qué porcentaje se redujo?`, r: red(100 - 100 * E / S, 2), u: '%',
             pistas: [`¿Cuánto bajó la suma?`, `Bajó ${n(S - E)}. ¿Qué porcentaje de ${S} es?`],
-            err: [[red(100 * E / S, 2), 'Ese es el porcentaje que queda, no el que se redujo.'], [S - E, 'Eso es lo que bajó. Falta pasarlo a porcentaje.']].filter(z => z[0] !== red(100 - 100 * E / S, 2)),
+            err: [[red(100 * E / S, 2), 'Ese es el porcentaje que queda, no el que se redujo.'], [S - E, 'Eso es lo que bajó. Ahora hay que pasarlo a porcentaje.']].filter(z => z[0] !== red(100 - 100 * E / S, 2)),
             por: `${M(`${f(red(S - E, 4), S)} = ${n(red(1 - E / S, 4))}`)}. Ese número es ${M(pot(r_, 2))}.`
           })
         },

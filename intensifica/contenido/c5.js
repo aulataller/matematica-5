@@ -46,7 +46,7 @@ return {
           make: (a, b) => ({
             q: `Calculá el límite de ${m(f(`${x2} ${a + b > 0 ? '−' : '+'} ${Math.abs(a + b) === 1 ? '' : Math.abs(a + b)}${x}${mas(a * b)}`, `${x}${mas(-a)}`))} cuando ${x} tiende a ${n(a)}.`, r: a - b,
             pistas: [`${n(a)} es raíz de arriba. ¿Cuál es la otra?`, `Arriba es ${m(`(${x}${mas(-a)})(${x}${mas(-b)})`)}.`],
-            err: [[0, 'Queda 0 sobre 0, que no es 0. Hay que simplificar antes.'], [b - a, 'Revisá los signos al reemplazar.'], [-b, `Falta reemplazar ${x} por ${n(a)}.`]].filter(z => z[0] !== a - b),
+            err: [[0, 'Queda 0 sobre 0, que no es 0. Hay que simplificar antes.'], [b - a, 'Revisá los signos al reemplazar.'], [-b, `Ahora hay que reemplazar ${x} por ${n(a)}.`]].filter(z => z[0] !== a - b),
             por: `Simplificamos ${m(`${x}${mas(-a)}`)}. Queda ${m(`${x}${mas(-b)}`)}, que en ${n(a)} da ${n(a - b)}.`
           })
         },
@@ -234,7 +234,7 @@ return {
           make: (a, c, b) => ({
             q: `${sist('f(x)', [[`${x2} + <i>k</i>`, `${x} < ${a}`], [`${c}${x} + ${b}`, `${x} ≥ ${a}`]])}¿Para qué valor de <i>k</i> es continua en ${a}?`, r: c * a + b - a * a,
             pistas: [`Las dos reglas tienen que dar lo mismo en ${a}.`, `${m(`${a * a} + <i>k</i> = ${c * a + b}`)}.`],
-            err: [[c * a + b, `Falta restar lo que ya aporta ${m(x2)}.`]],
+            err: [[c * a + b, `Ahora hay que restar lo que ya aporta ${m(x2)}.`]],
             por: `La segunda da ${c * a + b}. ${m(`<i>k</i> = ${c * a + b} − ${a * a} = ${n(c * a + b - a * a)}`)}.`
           })
         },

@@ -305,7 +305,7 @@ return {
           make: j => ({
             q: `¿Cuántos términos hay desde ${m(fr(1, 2 ** j + 1))} hasta ${m(fr(1, 2 ** (j + 1)))}, contando los dos?`, r: 2 ** j,
             pistas: [`Hasta ${2 ** (j + 1)} hay ${2 ** (j + 1)} términos. ¿Cuántos quedaron antes?`, `Restá ${2 ** j}.`],
-            err: [[2 ** j - 1, 'Contá también el primero.'], [2 ** (j + 1), `Esos son todos desde ${m('1')}. Faltan sacar los anteriores.`]],
+            err: [[2 ** j - 1, 'Contá también el primero.'], [2 ** (j + 1), `Esos son todos desde ${m('1')}. Hay que sacar los anteriores.`]],
             por: `${m(`${2 ** (j + 1)} − ${2 ** j} = ${2 ** j}`)}.`
           })
         },

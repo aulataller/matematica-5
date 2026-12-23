@@ -21,7 +21,7 @@ return {
       esencial: [
         [`${M(`(${x} − ${A})<sup>2</sup> + (${y} − ${B})<sup>2</sup> = <i>r</i><sup>2</sup>`)} es la circunferencia de centro ${M(par(A, B))} y radio <i>r</i>.`, 'Es Pitágoras: todos los puntos a distancia <i>r</i> del centro.'],
         ['Si está desarrollada, completá los dos cuadrados.', 'Agrupá por letra y sumá de los dos lados el cuadrado de la mitad.'],
-        ['A la derecha queda el radio al cuadrado.', 'Falta sacar la raíz.'],
+        ['A la derecha queda el radio al cuadrado.', 'Ahora hay que sacar la raíz.'],
         ['No siempre es una circunferencia.', 'Si a la derecha queda 0, es un solo punto. Si queda un número negativo, ningún punto.']
       ],
       fig: () => ejes({ ex: [-7, 3, 1], ey: [0, 10, 1], igual: 1, curvas: [[aro(-2, 5, 4)]], rectas: [[-2, 5, 2, 5]], puntos: [[-2, 5, '(−2; 5)', -9, -8]], textos: [[1, 5.4, '4']], rot: 'Circunferencia de centro (−2; 5) y radio 4' }),
@@ -42,7 +42,7 @@ return {
           make: (a, b, r) => ({
             q: `¿Qué centro y qué radio tiene ${M(canon(a, b, r * r))}?`, r: [a, b, r], rot: ['Centro, primera', 'Centro, segunda', 'Radio'],
             pistas: [`¿Qué número hay que poner en ${x} para que su paréntesis dé 0?`, 'A la derecha está el radio al cuadrado.'],
-            err: [[[a, b, r * r], 'Falta la raíz: ese es el radio al cuadrado.'], [[-a, -b, r], 'Revisá los signos del centro.']].filter((z, i) => i === 0 || a || b),
+            err: [[[a, b, r * r], 'Ahora sacá la raíz: ese es el radio al cuadrado.'], [[-a, -b, r], 'Revisá los signos del centro.']].filter((z, i) => i === 0 || a || b),
             por: `Centro ${M(par(a, b))} y radio ${M(`${raiz(r * r)} = ${r}`)}.`
           })
         },
@@ -51,7 +51,7 @@ return {
           make: (a, b, r) => ({
             q: `Encontrá el centro y el radio de ${M(`${des(-2 * a, -2 * b, a * a + b * b - r * r)} = 0`)}.`, r: [a, b, r], rot: ['Centro, primera', 'Centro, segunda', 'Radio'],
             pistas: ['Agrupá por letra y completá cada cuadrado.', `Hay que sumar ${a * a} y ${b * b} de los dos lados. Queda ${M(canon(a, b, r * r))}.`],
-            err: [[[-a, -b, r], 'Revisá los signos del centro.'], [[a, b, r * r], 'Falta la raíz: ese es el radio al cuadrado.'], [[-2 * a, -2 * b, r], 'El centro no son los coeficientes: hay que tomar la mitad y cambiar el signo.']].filter((z, i) => i !== 1 || r > 1),
+            err: [[[-a, -b, r], 'Revisá los signos del centro.'], [[a, b, r * r], 'Ahora sacá la raíz: ese es el radio al cuadrado.'], [[-2 * a, -2 * b, r], 'El centro no son los coeficientes: hay que tomar la mitad y cambiar el signo.']].filter((z, i) => i !== 1 || r > 1),
             por: M(canon(a, b, r * r)) + '.'
           })
         },
@@ -196,7 +196,7 @@ return {
         {
           tipo: 'op', ini: [1, 2, 7, 3, 4, 5, 6], rnd: () => { const [a, b, h] = elegir(...TER.slice(0, 5)); return [azar(0, 1), azar(-5, 5), azar(-5, 5), a, b * elegir(1, -1), h, h + elegir(-1, 1, 2)]; },
           make: (z, X, Y, a, b, h, e) => { const d = z ? e : h, G = `La distancia es ${M(`${raiz(`${a}² + ${p(b)}²`)} = ${h}`)}. ${z ? `No coincide con ${d}.` : 'Coincide.'}`; return {
-            q: `Con dos restas salió ${M(par(X, Y))}. Falta controlar: el punto tiene que estar a ${d} de ${M(par(X + a, Y + b))}. ¿Se cumple?`, ok: z, ops: ['Sí', 'No: las medidas no son compatibles'],
+            q: `Con dos restas salió ${M(par(X, Y))}. Ahora hay que controlar: el punto tiene que estar a ${d} de ${M(par(X + a, Y + b))}. ¿Se cumple?`, ok: z, ops: ['Sí', 'No: las medidas no son compatibles'],
             pistas: ['Calculá la distancia entre los dos puntos.', `Las diferencias son ${a} y ${n(b)}. Usá Pitágoras.`],
             err: [[1 - z, G]], por: G
           }; }
@@ -236,7 +236,7 @@ return {
           make: (h, k, c) => ({
             q: `¿Dónde está el foco de ${M(`${y} = ${f(1, 4 * c)}${q(x, h)}${k ? mas(k) : ''}`)}?`, r: [h, k + c], rot: ['Primera', 'Segunda'],
             pistas: ['¿Dónde está el vértice?', `Del vértice al foco hay ${M(f(1, '4<i>a</i>'))}, que acá es ${c}.`],
-            err: [[[h, k], 'Ese es el vértice. Falta subir hasta el foco.'], [[-h, k + c], 'Revisá el signo de la primera coordenada.'], [[h, k + 4 * c], `Es la cuarta parte de ${4 * c}.`]].filter(z => z[0][0] !== h || z[0][1] !== k + c),
+            err: [[[h, k], 'Ese es el vértice. Ahora hay que subir hasta el foco.'], [[-h, k + c], 'Revisá el signo de la primera coordenada.'], [[h, k + 4 * c], `Es la cuarta parte de ${4 * c}.`]].filter(z => z[0][0] !== h || z[0][1] !== k + c),
             por: `Vértice ${M(par(h, k))}, y ${c} más arriba: ${M(par(h, k + c))}.`
           })
         },
@@ -254,7 +254,7 @@ return {
           make: (h, k) => ({
             q: `Completá el cuadrado y encontrá el vértice de ${M(`${y} = ${poli(1, -2 * h, h * h + k)}`)}.`, r: [h, k], rot: ['Primera', 'Segunda'],
             pistas: [`¿Qué le falta a ${M(poli(1, -2 * h, 0))} para ser un cuadrado?`, `Sumá y restá ${h * h}.`],
-            err: [[[-h, k], 'Revisá el signo: el paréntesis tiene que dar 0 en el vértice.'], [[h, h * h + k], 'Falta restar lo que sumaste para completar.']],
+            err: [[[-h, k], 'Revisá el signo: el paréntesis tiene que dar 0 en el vértice.'], [[h, h * h + k], 'Ahora hay que restar lo que sumaste para completar.']],
             por: M(`${y} = ${q(x, h)}${k ? mas(k) : ''}`) + `: vértice ${M(par(h, k))}.`
           })
         },
@@ -328,7 +328,7 @@ return {
           make: c => ({
             q: `¿Qué valor positivo de <i>m</i> hace que ${M(`${y} = <i>m</i>${x} − ${c * c}`)} sea tangente a ${M(`${y} = ${x2}`)}?`, r: 2 * c,
             pistas: [`Igualá: ${M(`${x2} − <i>m</i>${x} + ${c * c} = 0`)}.`, `Pedí ${M(`<i>m</i><sup>2</sup> − ${4 * c * c} = 0`)}.`],
-            err: [[4 * c * c, 'Falta la raíz.'], [c, `Ese es el valor de ${x} donde toca.`]],
+            err: [[4 * c * c, 'Ahora sacá la raíz.'], [c, `Ese es el valor de ${x} donde toca.`]],
             por: `${M(`<i>m</i><sup>2</sup> = ${4 * c * c}`)}: el positivo es ${2 * c}. Con ${n(-2 * c)} también es tangente.`
           })
         },
@@ -343,7 +343,7 @@ return {
 
   diag: [
     { t: 'circ', q: `¿Qué centro tiene ${M(canon(-3, 7, 9))}?`, ok: 1, ops: [M(par(3, -7)), M(par(-3, 7)), M(par(3, 7))], err: { 0: 'Los signos van al revés: es donde cada paréntesis da 0.', 2: `${M(`${x} + 3`)} da 0 en −3.` } },
-    { t: 'circ', q: `¿Qué le falta a ${M(`${x2} − 12${x}`)} para ser el cuadrado de un binomio?`, ok: 2, ops: ['12', '6', '36'], err: { 0: 'Lo que falta es el cuadrado de la mitad de 12.', 1: 'Esa es la mitad. Falta elevarla al cuadrado.' } },
+    { t: 'circ', q: `¿Qué le falta a ${M(`${x2} − 12${x}`)} para ser el cuadrado de un binomio?`, ok: 2, ops: ['12', '6', '36'], err: { 0: 'Lo que falta es el cuadrado de la mitad de 12.', 1: 'Esa es la mitad. Ahora hay que elevarla al cuadrado.' } },
     { t: 'recta', q: 'La distancia del centro a la recta es 5 y el radio es 7. ¿Cuántos puntos comunes hay?', ok: 0, ops: ['Dos', 'Uno', 'Ninguno'], err: { 1: 'Uno sería si fueran iguales.', 2: 'Ninguno sería si la distancia fuera mayor que el radio.' } },
     { t: 'recta', q: '¿Cómo es la tangente con respecto al radio que llega al punto de contacto?', ok: 1, ops: ['Paralela', 'Perpendicular', 'Depende del punto'], err: { 0: 'El radio llega a la recta por el camino más corto.', 2: 'En todos los puntos pasa lo mismo.' } },
     { t: 'faros', q: '¿Qué queda al restar las ecuaciones de dos circunferencias de distinto centro?', ok: 2, ops: ['Otra circunferencia', 'Un punto', 'Una recta'], err: { 0: 'Los cuadrados se cancelan.', 1: 'Queda una ecuación de primer grado con dos letras: una recta.' } },
@@ -400,7 +400,7 @@ CAPS[8].resumen = {
     ['La cuerda', 'Media cuerda, la distancia y el radio forman un triángulo rectángulo.', 'Radio 10 y distancia 6: {2 · √(100 − 36) = 16}.', 'Cuerda: {2√(r^2 − d^2)}.', '']
   ],
   faros: [
-    ['Restar ecuaciones', 'Cada distancia es una circunferencia. Al restar dos, los cuadrados se cancelan y queda una recta.', 'Dos restas dan {x = 6} e {y = 8}: el punto es (6; 8).', '', 'Falta controlar en una de las ecuaciones.']
+    ['Restar ecuaciones', 'Cada distancia es una circunferencia. Al restar dos, los cuadrados se cancelan y queda una recta.', 'Dos restas dan {x = 6} e {y = 8}: el punto es (6; 8).', '', 'Ahora hay que controlar en una de las ecuaciones.']
   ],
   foco: [
     ['El foco se mueve con la parábola', 'Encontrá el vértice. El foco está hacia donde se abre y la directriz, a la misma distancia del otro lado.', '{y = [1/12](x + 6)^2 + 1}: vértice (−6; 1), foco (−6; 4), directriz {y = −2}.', 'En {y = a(x − h)^2 + k}, del vértice al foco hay {[1/4a]}.', 'Si {a} es negativo, el foco queda abajo.'],
