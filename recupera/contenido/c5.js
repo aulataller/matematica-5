@@ -4,13 +4,13 @@ const sen = 'sen ', cos = 'cos ', x2 = pot(x, 2), f = fr;
 return {
   num: 5, titulo: 'Límite de funciones: cerca de un punto y lejos', corto: 'límite de funciones', neg: true,
   mapa: [['hueco'], ['laterales', 'lejos'], ['continua', 'seno']],
-  fuera: 'Quedan fuera los límites con raíces (sección 1.1, página 61) y la prueba del seno sobre el arco con áreas (sección 4, página 66): si entran, estudialos del libro.',
+  fuera: 'Quedan fuera los límites con raíces (sección 1.1, página 62) y la prueba del seno sobre el arco con áreas (sección 4, página 67): si entran, estudialos del libro.',
   previo: 'Este capítulo usa el <a href="#4/limite">límite de una sucesión</a> (capítulo 4), las <a href="#1/salto">funciones por partes</a> (capítulo 1) y los <a href="#3/radian">radianes</a> (capítulo 3).',
   pregunta: 'si subís y bajás un cerro por el mismo sendero, ¿hay un punto por el que pasaste a la misma hora los dos días?',
 
   temas: [
     {
-      id: 'hueco', t: 'Acercarse a una entrada', sec: 'Sección 1', pag: '60 a 62', antes: [],
+      id: 'hueco', t: 'Acercarse a una entrada', sec: 'Sección 1', pag: '61 a 63', antes: [],
       meta: 'Encontrar el límite de una función en un punto, aunque ahí no exista.',
       esencial: [
         ['El límite dice a qué se acercan las salidas cuando la entrada se acerca a un valor, por los dos lados.', 'No mira qué pasa justo en ese valor.'],
@@ -76,7 +76,7 @@ return {
       ]
     },
     {
-      id: 'laterales', t: 'Por un lado y por el otro', sec: 'Sección 2', pag: '62 a 64', antes: ['hueco'],
+      id: 'laterales', t: 'Por un lado y por el otro', sec: 'Sección 2', pag: '63 a 65', antes: ['hueco'],
       meta: 'Comparar los límites por izquierda y por derecha, y reconocer asíntotas verticales.',
       esencial: [
         ['El límite por la izquierda mira solo las entradas menores. El de la derecha, solo las mayores.', `Se escriben con ${m(`${x} → a<sup>−</sup>`)} y ${m(`${x} → a<sup>+</sup>`)}.`],
@@ -141,10 +141,10 @@ return {
       ]
     },
     {
-      id: 'lejos', t: 'Lejos del cero', sec: 'Sección 3', pag: '64 a 66', antes: ['hueco'],
+      id: 'lejos', t: 'Lejos del cero', sec: 'Sección 3', pag: '65 a 67', antes: ['hueco'],
       meta: 'Ver qué hace una función cuando la entrada crece sin tope y encontrar sus asíntotas.',
       esencial: [
-        ['Se trabaja como con las sucesiones: dividí arriba y abajo por la mayor potencia.', ''],
+        ['Se trabaja como con las sucesiones: dividí arriba y abajo por la mayor potencia del denominador.', ''],
         [`Si la función tiende a L, la recta ${m('<i>y</i> = L')} es una asíntota horizontal.`, 'Grados iguales: cociente de los coeficientes principales. Mayor abajo: 0.'],
         ['Si arriba el grado es uno más, hay una asíntota oblicua.', 'Es una recta inclinada. Sale al dividir los polinomios.'],
         ['Una exponencial de base mayor que 1 termina ganándole a cualquier potencia.', `${m(f(`${x}<sup>5</sup>`, `2<sup>${x}</sup>`))} tiende a 0.`]
@@ -185,7 +185,7 @@ return {
           tipo: 'op', ini: [1], rnd: () => [azar(0, 2)],
           make: t => { const E = [f(`${x} + 8`, `${x2} + 1`), f(`${x2} + 8`, `${x} + 1`), f(`${x2} + 8`, `${x2} + 1`)][t], M = [`El grado mayor está abajo: tiende a 0. La asíntota es ${m('<i>y</i> = 0')}.`, 'Arriba el grado es uno más: al dividir queda una recta y un resto que tiende a 0.', `Los grados son iguales: tiende a 1. La asíntota es ${m('<i>y</i> = 1')}.`], O = [`Horizontal, ${m('<i>y</i> = 0')}`, 'Oblicua', `Horizontal, ${m('<i>y</i> = 1')}`]; return {
             q: `¿Qué asíntota tiene ${m(E)} hacia la derecha?`, ok: t, ops: O,
-            pistas: ['Compará los grados.', 'Dividí por la mayor potencia y mirá qué queda.'],
+            pistas: ['Compará los grados.', 'Dividí por la mayor potencia del denominador y mirá qué queda.'],
             err: [0, 1, 2].filter(i => i !== t).map(i => [i, M[t]]), por: M[t]
           }; }
         },
@@ -206,7 +206,7 @@ return {
       ]
     },
     {
-      id: 'continua', t: 'Funciones continuas', sec: 'Sección 5', pag: '68 a 70', antes: ['laterales'],
+      id: 'continua', t: 'Funciones continuas', sec: 'Sección 5', pag: '69 a 71', antes: ['laterales'],
       meta: 'Decidir si una función es continua y usarlo para asegurar que una ecuación tiene solución.',
       esencial: [
         ['Una función es continua en un punto si existe ahí, tiene límite y los dos números coinciden.', ''],
@@ -272,7 +272,7 @@ return {
       ]
     },
     {
-      id: 'seno', t: 'El seno y el arco', sec: 'Sección 4', pag: '66 a 68', antes: ['lejos'],
+      id: 'seno', t: 'El seno y el arco', sec: 'Sección 4', pag: '67 y 68', antes: ['lejos'],
       meta: `Usar que el seno de un ángulo chico y el ángulo se parecen.`,
       esencial: [
         [`Con ${x} en radianes, ${m(f(`${sen}${x}`, x))} tiende a 1 cuando ${x} tiende a 0.`, `Al reemplazar queda 0 sobre 0, y no hay nada para factorizar.`],

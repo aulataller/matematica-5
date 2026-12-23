@@ -6,12 +6,12 @@ const poli = (a, g, c) => `${a === 1 ? '' : n(a)}${k}${g > 1 ? `<sup>${g}</sup>`
 return {
   num: 4, titulo: 'Sucesiones que se acercan: el límite', corto: 'límite de sucesiones', neg: true,
   mapa: [['limite'], ['cociente', 'serie'], ['tope', 'armonica']],
-  fuera: 'Quedan fuera la diferencia de raíces (sección 2, página 50) y la propiedad de encierro (sección 4.2, página 55): si entran, estudialas del libro.',
+  fuera: 'Quedan fuera la diferencia de raíces (sección 2, página 51) y la propiedad de encierro (sección 4.2, página 57): si entran, estudialas del libro.',
   pregunta: 'si a Aquiles siempre le queda un tramo por correr, ¿alcanza a la tortuga?',
 
   temas: [
     {
-      id: 'limite', t: 'Tan cerca como se quiera', sec: 'Sección 1', pag: '47 a 49', antes: [],
+      id: 'limite', t: 'Tan cerca como se quiera', sec: 'Sección 1', pag: '48 a 50', antes: [],
       meta: 'Decir a qué se acerca una sucesión y desde qué lugar está dentro de un margen.',
       esencial: [
         ['Una sucesión tiene límite L si, para cada margen, desde algún lugar todos los términos están a menos de ese margen de L.', 'El margen puede ser tan chico como se quiera.'],
@@ -76,10 +76,10 @@ return {
       ]
     },
     {
-      id: 'cociente', t: 'Calcular límites', sec: 'Sección 2', pag: '49 y 50', antes: ['limite'],
-      meta: 'Encontrar el límite de un cociente dividiendo por la mayor potencia.',
+      id: 'cociente', t: 'Calcular límites', sec: 'Sección 2', pag: '50 a 52', antes: ['limite'],
+      meta: 'Encontrar el límite de un cociente dividiendo por la mayor potencia del denominador.',
       esencial: [
-        ['Si arriba y abajo crecen sin tope, dividí los dos por la mayor potencia de n.', 'Lo que queda sobre n tiende a 0.'],
+        ['Si arriba y abajo crecen sin tope, dividí los dos por la mayor potencia del denominador.', 'Lo que queda sobre n tiende a 0.'],
         ['Si los grados son iguales, el límite es el cociente entre los coeficientes principales.', `${m(fr(`8${k} + 1`, `2${k} − 5`))} tiende a 4.`],
         ['Si el grado mayor está abajo, tiende a 0.', `${m(fr(`5${k}`, `${k}<sup>2</sup> + 1`))} se achica.`],
         ['Si el grado mayor está arriba, no tiene límite.', 'Crece o decrece sin tope.']
@@ -87,7 +87,7 @@ return {
       ejemplo: {
         t: `Límite de ${fr(`4${k}<sup>2</sup> − 3`, `5${k}<sup>2</sup> + ${k}`)}`,
         pasos: [
-          [`mayor potencia: ${k}<sup>2</sup>`, 'Los dos crecen sin tope: hay que transformar.'],
+          [`mayor potencia del denominador: ${k}<sup>2</sup>`, 'Los dos crecen sin tope: hay que transformar.'],
           [fr(`4 − ${fr(3, `${k}<sup>2</sup>`)}`, `5 + ${fr(1, k)}`), `Dividimos arriba y abajo por ${k}<sup>2</sup>.`],
           ['arriba 4, abajo 5', 'Lo que está sobre n tiende a 0.'],
           [`${fr(4, 5)} = 0,8`, `Control: con ${m(`${k} = 100`)} da cerca de 0,798.`]
@@ -109,7 +109,7 @@ return {
           tipo: 'op', ini: [1, 6, 3], rnd: () => [azar(0, 2), azar(2, 9), azar(2, 9)],
           make: (t, a, b) => { const E = [[poli(a, 1, 5), poli(1, 2, b)], [poli(a, 2, -b), poli(1, 2, 4)], [poli(1, 2, b), poli(a, 1, 1)]][t], M = ['El grado mayor está abajo.', `Los grados son iguales: queda ${m(fr(a, 1))}, o sea, ${a}.`, 'El grado mayor está arriba.']; return {
             q: `¿Qué pasa con ${m(fr(E[0], E[1]))} cuando ${k} crece?`, ok: t, ops: ['Tiende a 0', `Tiende a ${a}`, 'Crece sin tope'],
-            pistas: ['Compará los grados de arriba y de abajo.', 'Dividí por la mayor potencia y mirá qué queda.'],
+            pistas: ['Compará los grados de arriba y de abajo.', 'Dividí por la mayor potencia del denominador y mirá qué queda.'],
             err: [0, 1, 2].filter(i => i !== t).map(i => [i, M[t]]), por: M[t]
           }; }
         },
@@ -139,7 +139,7 @@ return {
       ]
     },
     {
-      id: 'serie', t: 'Sumar sin terminar', sec: 'Sección 3', pag: '51 y 52', antes: ['limite'],
+      id: 'serie', t: 'Sumar sin terminar', sec: 'Sección 3', pag: '52 y 53', antes: ['limite'],
       meta: 'Calcular la suma de una serie geométrica cuando tiene suma.',
       esencial: [
         ['Una suma de infinitos términos se llama serie.', 'Su suma es el límite de las sumas parciales, si existe.'],
@@ -204,7 +204,7 @@ return {
       ]
     },
     {
-      id: 'tope', t: 'Crecer con un tope: el número e', sec: 'Sección 4', pag: '53 a 57', antes: ['cociente'],
+      id: 'tope', t: 'Crecer con un tope: el número e', sec: 'Sección 4', pag: '55 a 58', antes: ['cociente'],
       meta: 'Reconocer cuándo una sucesión creciente tiene límite y qué es el número e.',
       esencial: [
         ['Si una sucesión nunca baja y no pasa de cierto número, tiene límite.', 'Lo mismo si nunca sube y no baja de cierto número. El libro lo admite sin prueba.'],
@@ -270,7 +270,7 @@ return {
       ]
     },
     {
-      id: 'armonica', t: 'Que se achiquen no alcanza', sec: 'Subsección 3.1', pag: '52 y 53', antes: ['serie'],
+      id: 'armonica', t: 'Que se achiquen no alcanza', sec: 'Subsección 3.1', pag: '54', antes: ['serie'],
       meta: 'Entender por qué una serie puede no tener suma aunque sus términos tiendan a 0.',
       esencial: [
         ['Para que una serie tenga suma, los términos tienen que tender a 0.', 'Si no, siempre se agrega algo que no se achica.'],
@@ -357,7 +357,7 @@ return {
     {
       temas: ['cociente'], q: ['Calculá cada límite, si existe.', [m(fr(`2${k} − 9`, `8${k} + 3`)), m(fr(`${k} + 6`, `${k}<sup>2</sup>`)), m(fr(`3${k}<sup>2</sup>`, `${k} + 1`))]],
       res: [`<b>a)</b> ${m(`${fr(2, 8)} = ${fr(1, 4)}`)}: grados iguales.`, '<b>b)</b> 0: el grado mayor está abajo.', `<b>c)</b> No tiene: crece sin tope. Al dividir por ${N}, arriba queda ${m(`3${k}`)} y abajo algo que tiende a 1.`],
-      si: 'Justifica dividiendo por la mayor potencia.', no: 'Dar un número en c.'
+      si: 'Justifica dividiendo por la mayor potencia del denominador.', no: 'Dar un número en c.'
     },
     {
       temas: ['serie'], q: ['Una pared se pinta así: el primer día, 6 m²; cada día siguiente, un cuarto de lo pintado el día anterior.', ['Escribí los tres primeros términos y la razón.', '¿A cuánto se acerca el total?', 'La pared mide 9 m². ¿Se termina de pintar?']],
@@ -392,7 +392,7 @@ CAPS[4].resumen = {
   ],
   cociente: [
     ['Mirar los grados', 'Cuando {n} es muy grande, manda la potencia más alta. Compará la de arriba con la de abajo.', '{[6n + 5/3n + 1]} tiende a {[6/3] = 2}.', 'Grados iguales: cociente entre los coeficientes principales.<br>Mayor abajo: 0.<br>Mayor arriba: no hay límite.', ''],
-    ['Cómo se justifica', 'Dividí arriba y abajo por la mayor potencia. Lo que queda sobre {n} se va a 0.', '{6 + [5/n]} sobre {3 + [1/n]}: arriba queda 6 y abajo, 3.', '', '']
+    ['Cómo se justifica', 'Dividí arriba y abajo por la mayor potencia del denominador. Lo que queda sobre {n} se va a 0.', '{6 + [5/n]} sobre {3 + [1/n]}: arriba queda 6 y abajo, 3.', '', '']
   ],
   serie: [
     ['Sumar infinitos términos', 'No se suman uno por uno. Se mira a qué se acercan las sumas de los primeros.', '12; 18; 21; 22,5… se acercan a 24.', '', ''],

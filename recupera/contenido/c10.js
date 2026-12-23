@@ -9,13 +9,13 @@ const P2 = ['Parte real', 'Parte imaginaria'];
 return {
   num: 10, titulo: 'Números complejos: multiplicar es girar', corto: 'números complejos', neg: true,
   mapa: [['operar'], ['plano', 'ecuaciones'], ['producto'], ['raices']],
-  fuera: 'Quedan fuera la prueba del producto con las fórmulas del seno y del coseno de una suma (sección 3, página 127) y el teorema fundamental del álgebra (sección 4, página 129): si entran, estudialos del libro.',
+  fuera: 'Quedan fuera la prueba del producto con las fórmulas del seno y del coseno de una suma (sección 3, página 130) y el teorema fundamental del álgebra (sección 4, página 132): si entran, estudialos del libro.',
   previo: 'Este capítulo usa el <a href="#7/vector">módulo de un vector</a> (capítulo 7), el seno y el coseno de cualquier ángulo (capítulo 3) y la fórmula resolvente (Matemática 3, capítulo 7).',
   pregunta: '¿se puede girar un punto un cuarto de vuelta con una sola multiplicación?',
 
   temas: [
     {
-      id: 'operar', t: 'Un número nuevo', sec: 'Sección 1', pag: '123 y 124', antes: [],
+      id: 'operar', t: 'Un número nuevo', sec: 'Sección 1', pag: '126 y 127', antes: [],
       meta: `Sumar, multiplicar y dividir números complejos.`,
       esencial: [
         [`${i_} es un número que cumple ${M(`${pot(i_, 2)} = −1`)}.`, 'Las demás reglas de la suma y del producto siguen valiendo.'],
@@ -89,7 +89,7 @@ return {
       ]
     },
     {
-      id: 'plano', t: 'Los complejos en el plano', sec: 'Sección 2', pag: '124 a 126', antes: ['operar'],
+      id: 'plano', t: 'Los complejos en el plano', sec: 'Sección 2', pag: '127 a 129', antes: ['operar'],
       meta: 'Ubicar un complejo en el plano y encontrar su módulo y su argumento.',
       esencial: [
         [`El complejo ${M(`${A} + ${B}${i_}`)} va en el punto ${M(par(A, B))}.`, 'Los reales ocupan el eje horizontal.'],
@@ -165,7 +165,7 @@ return {
       ]
     },
     {
-      id: 'ecuaciones', t: 'Ecuaciones con todas sus soluciones', sec: 'Sección 4', pag: '128 y 129', antes: ['operar'],
+      id: 'ecuaciones', t: 'Ecuaciones con todas sus soluciones', sec: 'Sección 4', pag: '131 y 132', antes: ['operar'],
       meta: 'Resolver ecuaciones cuadráticas con discriminante negativo.',
       esencial: [
         ['Un número negativo tiene dos raíces cuadradas complejas.', `Las de −16 son ${M(`4${i_}`)} y ${M(`−4${i_}`)}.`],
@@ -239,7 +239,7 @@ return {
       ]
     },
     {
-      id: 'producto', t: 'Multiplicar es girar y estirar', sec: 'Sección 3', pag: '126 a 128', antes: ['plano'],
+      id: 'producto', t: 'Multiplicar es girar y estirar', sec: 'Sección 3', pag: '129 a 131', antes: ['plano'],
       meta: 'Interpretar un producto en el plano y usarlo para calcular potencias.',
       esencial: [
         [`Multiplicar por ${i_} es girar 90° alrededor del origen, en contra de las agujas del reloj.`, `${M(par(A, B))} pasa a ${M(par('−<i>b</i>', A))}.`],
@@ -304,7 +304,7 @@ return {
       ]
     },
     {
-      id: 'raices', t: 'Las raíces de la unidad', sec: 'Sección 4.1', pag: '129 y 130', antes: ['producto'],
+      id: 'raices', t: 'Las raíces de la unidad', sec: 'Sección 4.1', pag: '132 y 133', antes: ['producto'],
       meta: `Encontrar y dibujar todas las soluciones de ${M(`${z_}<sup><i>n</i></sup> = 1`)}.`,
       esencial: [
         ['El módulo de cada solución es 1.', 'Es un número positivo que elevado a <i>n</i> da 1.'],

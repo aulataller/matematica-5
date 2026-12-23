@@ -204,7 +204,7 @@ return {
       ]
     },
     {
-      id: 'entera', t: 'La parte entera', sec: 'Sección 4', pag: '12 a 14', antes: ['salto'],
+      id: 'entera', t: 'La parte entera', sec: 'Sección 4', pag: '13 y 14', antes: ['salto'],
       meta: 'Calcular la parte entera, contar grupos completos y saber cuándo hay que redondear hacia arriba.',
       esencial: [
         [`La parte entera ${m(`[${x}]`)} es el mayor entero que no supera a ${x}.`, `${m('[4,7] = 4')} y ${m('[6] = 6')}.`],
