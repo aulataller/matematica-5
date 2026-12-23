@@ -1,0 +1,487 @@
+{
+  "libro": "Matemática 5",
+  "base_url": "https://aulataller.github.io/matematica-5",
+  "reels": [
+    {
+      "slug": "cobrar-lo-que-excede",
+      "titulo": "Un kWh más",
+      "capitulo": "C1",
+      "seccion": "§2.1",
+      "tema": "Función por partes",
+      "poster_s": 71
+    },
+    {
+      "slug": "reflejar-bajo-el-eje",
+      "titulo": "Barras que doblan un gráfico",
+      "capitulo": "C1",
+      "seccion": "§3",
+      "tema": "Valor absoluto",
+      "poster_s": 72
+    },
+    {
+      "slug": "entre-dos-depositos",
+      "titulo": "¿Dónde estacionar?",
+      "capitulo": "C1",
+      "seccion": "§3.1",
+      "tema": "Suma de distancias",
+      "poster_s": 73
+    },
+    {
+      "slug": "parte-entera",
+      "titulo": "Siempre hacia la izquierda",
+      "capitulo": "C1",
+      "seccion": "§4",
+      "tema": "Parte entera",
+      "poster_s": 70
+    },
+    {
+      "slug": "orden-al-componer",
+      "titulo": "Restar antes o después",
+      "capitulo": "C2",
+      "seccion": "§1.1",
+      "tema": "Composición de funciones",
+      "poster_s": 73
+    },
+    {
+      "slug": "ida-y-vuelta",
+      "titulo": "Volver sobre los pasos",
+      "capitulo": "C2",
+      "seccion": "§2",
+      "tema": "Función inversa",
+      "poster_s": 71
+    },
+    {
+      "slug": "media-parabola",
+      "titulo": "Media parábola alcanza",
+      "capitulo": "C2",
+      "seccion": "§3.1",
+      "tema": "Gráfico de la inversa",
+      "poster_s": 71
+    },
+    {
+      "slug": "tiempo-de-una-sopa",
+      "titulo": "La sopa, leída al revés",
+      "capitulo": "C2",
+      "seccion": "§4.1",
+      "tema": "Logaritmo como inversa",
+      "poster_s": 73
+    },
+    {
+      "slug": "medir-con-el-radio",
+      "titulo": "Medir con el propio radio",
+      "capitulo": "C3",
+      "seccion": "§1",
+      "tema": "Radianes",
+      "poster_s": 71
+    },
+    {
+      "slug": "seno-y-coseno-corridos",
+      "titulo": "Un cuarto de vuelta antes",
+      "capitulo": "C3",
+      "seccion": "§2",
+      "tema": "Gráficos del seno y del coseno",
+      "poster_s": 76
+    },
+    {
+      "slug": "cambiar-la-onda",
+      "titulo": "Cuatro ondas donde había una",
+      "capitulo": "C3",
+      "seccion": "§3",
+      "tema": "Amplitud y período",
+      "poster_s": 73
+    },
+    {
+      "slug": "infinitas-soluciones",
+      "titulo": "Dos por vuelta, sin final",
+      "capitulo": "C3",
+      "seccion": "§5",
+      "tema": "Ecuaciones trigonométricas",
+      "poster_s": 73
+    },
+    {
+      "slug": "coseno-de-una-diferencia",
+      "titulo": "Un segmento, dos cuentas",
+      "capitulo": "C3",
+      "seccion": "§6",
+      "tema": "Coseno de una diferencia",
+      "poster_s": 74
+    },
+    {
+      "slug": "margen-y-limite",
+      "titulo": "Un margen y un lugar",
+      "capitulo": "C4",
+      "seccion": "§1",
+      "tema": "Límite de una sucesión",
+      "poster_s": 73
+    },
+    {
+      "slug": "pastel-en-tercios",
+      "titulo": "Un pastel entre tres",
+      "capitulo": "C4",
+      "seccion": "§3",
+      "tema": "Serie geométrica",
+      "poster_s": 73
+    },
+    {
+      "slug": "suma-sin-tope",
+      "titulo": "Siempre otro medio",
+      "capitulo": "C4",
+      "seccion": "§3.1",
+      "tema": "Serie armónica",
+      "poster_s": 74
+    },
+    {
+      "slug": "numero-e",
+      "titulo": "¿Se puede llegar a 3?",
+      "capitulo": "C4",
+      "seccion": "§4.1",
+      "tema": "El número e",
+      "poster_s": 73
+    },
+    {
+      "slug": "muchas-raices",
+      "titulo": "Raíz, raíz, raíz…",
+      "capitulo": "C4",
+      "seccion": "§4.2",
+      "tema": "Raíces sucesivas",
+      "poster_s": 73
+    },
+    {
+      "slug": "limite-en-un-hueco",
+      "titulo": "Lo que pasa alrededor",
+      "capitulo": "C5",
+      "seccion": "§1",
+      "tema": "Límite en un punto",
+      "poster_s": 74
+    },
+    {
+      "slug": "limites-laterales",
+      "titulo": "Depende de qué lado",
+      "capitulo": "C5",
+      "seccion": "§2",
+      "tema": "Límites laterales",
+      "poster_s": 73
+    },
+    {
+      "slug": "asintota-oblicua",
+      "titulo": "Una recta escondida",
+      "capitulo": "C5",
+      "seccion": "§3.1",
+      "tema": "Asíntota oblicua",
+      "poster_s": 72
+    },
+    {
+      "slug": "seno-sobre-x",
+      "titulo": "Un cociente sin escapatoria",
+      "capitulo": "C5",
+      "seccion": "§4",
+      "tema": "Límite del seno sobre el arco",
+      "poster_s": 74
+    },
+    {
+      "slug": "sin-saltear-valores",
+      "titulo": "Un instante de tu pasado",
+      "capitulo": "C5",
+      "seccion": "§5",
+      "tema": "Funciones continuas",
+      "poster_s": 73
+    },
+    {
+      "slug": "velocidad-de-un-instante",
+      "titulo": "La velocidad de un instante",
+      "capitulo": "C6",
+      "seccion": "§1",
+      "tema": "Tasa de cambio instantánea",
+      "poster_s": 73
+    },
+    {
+      "slug": "cuadrado-que-crece",
+      "titulo": "¿Cuánto crece un cuadrado?",
+      "capitulo": "C6",
+      "seccion": "§2",
+      "tema": "Derivada de x²",
+      "poster_s": 71
+    },
+    {
+      "slug": "cuerda-y-tangente",
+      "titulo": "El truco de la cuerda",
+      "capitulo": "C6",
+      "seccion": "§2.1",
+      "tema": "Tangente paralela a una cuerda",
+      "poster_s": 70
+    },
+    {
+      "slug": "punta-sin-derivada",
+      "titulo": "Una punta que no se borra",
+      "capitulo": "C6",
+      "seccion": "§2.2",
+      "tema": "Puntos sin derivada",
+      "poster_s": 70
+    },
+    {
+      "slug": "signo-de-la-derivada",
+      "titulo": "Lo que cuenta la tangente",
+      "capitulo": "C6",
+      "seccion": "§4",
+      "tema": "Crecimiento y extremos",
+      "poster_s": 71
+    },
+    {
+      "slug": "terreno-junto-al-rio",
+      "titulo": "200 metros de alambre",
+      "capitulo": "C6",
+      "seccion": "§5",
+      "tema": "Optimización",
+      "poster_s": 74
+    },
+    {
+      "slug": "puntos-medios",
+      "titulo": "El cuadrilátero del Conejo",
+      "capitulo": "C7",
+      "seccion": "§1.1",
+      "tema": "Suma de vectores",
+      "poster_s": 74
+    },
+    {
+      "slug": "recta-con-parametro",
+      "titulo": "Un punto y una dirección",
+      "capitulo": "C7",
+      "seccion": "§2",
+      "tema": "Ecuación con parámetro",
+      "poster_s": 73
+    },
+    {
+      "slug": "cruce-o-encuentro",
+      "titulo": "Cruzarse no es encontrarse",
+      "capitulo": "C7",
+      "seccion": "§2.1",
+      "tema": "Rectas y movimiento",
+      "poster_s": 73
+    },
+    {
+      "slug": "producto-escalar",
+      "titulo": "Un número que mide ángulos",
+      "capitulo": "C7",
+      "seccion": "§3.1",
+      "tema": "Producto escalar",
+      "poster_s": 76
+    },
+    {
+      "slug": "distancia-a-una-recta",
+      "titulo": "El camino más corto a una recta",
+      "capitulo": "C7",
+      "seccion": "§4",
+      "tema": "Distancia de un punto a una recta",
+      "poster_s": 73
+    },
+    {
+      "slug": "circunferencia-que-desaparece",
+      "titulo": "La circunferencia que desaparece",
+      "capitulo": "C8",
+      "seccion": "§1",
+      "tema": "Completar cuadrados",
+      "poster_s": 76
+    },
+    {
+      "slug": "doble-de-distancia",
+      "titulo": "Al doble de distancia",
+      "capitulo": "C8",
+      "seccion": "§1.1",
+      "tema": "Lugar geométrico",
+      "poster_s": 73
+    },
+    {
+      "slug": "tres-faros",
+      "titulo": "Tres faros y un barco",
+      "capitulo": "C8",
+      "seccion": "§3",
+      "tema": "Ubicar con distancias",
+      "poster_s": 73
+    },
+    {
+      "slug": "foco-que-se-muda",
+      "titulo": "El foco se muda con la parábola",
+      "capitulo": "C8",
+      "seccion": "§4",
+      "tema": "Foco y directriz",
+      "poster_s": 73
+    },
+    {
+      "slug": "recta-que-toca",
+      "titulo": "Hasta que toque una sola vez",
+      "capitulo": "C8",
+      "seccion": "§4.1",
+      "tema": "Recta tangente a una parábola",
+      "poster_s": 73
+    },
+    {
+      "slug": "elipse-con-hilo",
+      "titulo": "Un hilo y dos chinches",
+      "capitulo": "C9",
+      "seccion": "§1",
+      "tema": "Elipse",
+      "poster_s": 73,
+      "mascara": 0
+    },
+    {
+      "slug": "de-foco-a-foco",
+      "titulo": "Un susurro que cruza la sala",
+      "capitulo": "C9",
+      "seccion": "§2",
+      "tema": "Propiedad de los focos",
+      "poster_s": 73
+    },
+    {
+      "slug": "dobleces-y-elipse",
+      "titulo": "Los dobleces del Conejo",
+      "capitulo": "C9",
+      "seccion": "§2.1",
+      "tema": "Elipse por dobleces",
+      "poster_s": 73
+    },
+    {
+      "slug": "diferencia-de-distancias",
+      "titulo": "La diferencia también dibuja",
+      "capitulo": "C9",
+      "seccion": "§3",
+      "tema": "Hipérbola",
+      "poster_s": 73
+    },
+    {
+      "slug": "cortes-de-un-cono",
+      "titulo": "Un cono y un plano",
+      "capitulo": "C9",
+      "seccion": "§4",
+      "tema": "Cónicas",
+      "poster_s": 73
+    },
+    {
+      "slug": "multiplicar-por-i",
+      "titulo": "Un número que gira",
+      "capitulo": "C10",
+      "seccion": "§3",
+      "tema": "Producto por i",
+      "poster_s": 73
+    },
+    {
+      "slug": "girar-y-estirar",
+      "titulo": "Girar y estirar",
+      "capitulo": "C10",
+      "seccion": "§3",
+      "tema": "Producto de complejos",
+      "poster_s": 73
+    },
+    {
+      "slug": "raices-de-la-unidad",
+      "titulo": "Las tres raíces de 1",
+      "capitulo": "C10",
+      "seccion": "§4.1",
+      "tema": "Raíces de la unidad",
+      "poster_s": 73
+    },
+    {
+      "slug": "soluciones-complejas",
+      "titulo": "Soluciones que no están en el eje",
+      "capitulo": "C10",
+      "seccion": "§4",
+      "tema": "Ecuación cuadrática en los complejos",
+      "poster_s": 76
+    },
+    {
+      "slug": "rectangulos-con-signo",
+      "titulo": "Rectángulos con signo",
+      "capitulo": "C11",
+      "seccion": "§1",
+      "tema": "Covarianza",
+      "poster_s": 74
+    },
+    {
+      "slug": "nubes-y-correlacion",
+      "titulo": "¿Cuánto se parece a una recta?",
+      "capitulo": "C11",
+      "seccion": "§2",
+      "tema": "Correlación",
+      "poster_s": 73
+    },
+    {
+      "slug": "la-mejor-recta",
+      "titulo": "La recta que mejor sigue",
+      "capitulo": "C11",
+      "seccion": "§3",
+      "tema": "Mínimos cuadrados",
+      "poster_s": 74
+    },
+    {
+      "slug": "zapatos-y-lectura",
+      "titulo": "Zapatos que enseñan a leer",
+      "capitulo": "C11",
+      "seccion": "§4",
+      "tema": "Correlación y causa",
+      "poster_s": 71
+    },
+    {
+      "slug": "barras-y-campana",
+      "titulo": "La curva de muchas pruebas",
+      "capitulo": "C12",
+      "seccion": "§2",
+      "tema": "De la binomial a la normal",
+      "poster_s": 73
+    },
+    {
+      "slug": "tres-areas-normales",
+      "titulo": "Tres números para recordar",
+      "capitulo": "C12",
+      "seccion": "§2.1",
+      "tema": "Áreas de la normal",
+      "poster_s": 73
+    },
+    {
+      "slug": "area-entre-dos-valores",
+      "titulo": "Restar lo que sobra",
+      "capitulo": "C12",
+      "seccion": "§3",
+      "tema": "Tabla de la normal",
+      "poster_s": 73
+    },
+    {
+      "slug": "corregir-medio-punto",
+      "titulo": "La barra empieza antes",
+      "capitulo": "C12",
+      "seccion": "§3.1",
+      "tema": "Corrección por continuidad",
+      "poster_s": 73
+    },
+    {
+      "slug": "duplicar-la-apuesta",
+      "titulo": "La apuesta que no puede fallar",
+      "capitulo": "C13",
+      "seccion": "§2",
+      "tema": "Valor esperado",
+      "poster_s": 74
+    },
+    {
+      "slug": "cuarenta-encuestas",
+      "titulo": "Cuarenta encuestas",
+      "capitulo": "C13",
+      "seccion": "§3",
+      "tema": "Margen de una encuesta",
+      "poster_s": 76
+    },
+    {
+      "slug": "mitad-del-margen",
+      "titulo": "Más preciso sale caro",
+      "capitulo": "C13",
+      "seccion": "§3.1",
+      "tema": "Tamaño de la muestra",
+      "poster_s": 71
+    },
+    {
+      "slug": "veinte-remedios",
+      "titulo": "Veinte remedios inútiles",
+      "capitulo": "C13",
+      "seccion": "§4.1",
+      "tema": "Falsas alarmas",
+      "poster_s": 73
+    }
+  ]
+}
