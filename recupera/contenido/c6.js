@@ -4,13 +4,13 @@ const f = fr, h = '<i>h</i>', t = '<i>t</i>', d = v => `f ′(${v})`, x2 = pot(x
 return {
   num: 6, titulo: 'Ritmo de cambio: la derivada', corto: 'la derivada', neg: true,
   mapa: [['instante'], ['derivada'], ['reglas'], ['signo'], ['optimo']],
-  fuera: `Quedan fuera la prueba de la regla de ${m('<i>x</i><sup><i>n</i></sup>')} con el binomio de Newton (sección 3, página 77) y la tabla de la raíz cúbica (sección 2.2, página 76): si entran, estudialas del libro.`,
+  fuera: `Quedan fuera la prueba de la regla de ${m('<i>x</i><sup><i>n</i></sup>')} con el binomio de Newton (sección 3, página 79) y la tabla de la raíz cúbica (sección 2.2, página 78): si entran, estudialas del libro.`,
   previo: 'Este capítulo usa <a href="#5/hueco">los límites con 0 sobre 0</a> (capítulo 5). También la pendiente de una recta (Matemática 2, capítulo 6).',
   pregunta: '¿qué mide el velocímetro de un auto si en un instante el auto no avanza nada?',
 
   temas: [
     {
-      id: 'instante', t: 'La velocidad en un instante', sec: 'Sección 1', pag: '73 a 75', antes: [],
+      id: 'instante', t: 'La velocidad en un instante', sec: 'Sección 1', pag: '74 y 75', antes: [],
       meta: 'Pasar de la velocidad promedio a la velocidad en un instante.',
       esencial: [
         ['La velocidad promedio es lo que se recorre dividido por lo que se tarda.', 'Hacen falta dos instantes.'],
@@ -74,7 +74,7 @@ return {
       ]
     },
     {
-      id: 'derivada', t: 'La derivada y la tangente', sec: 'Sección 2', pag: '75 a 77', antes: ['instante'],
+      id: 'derivada', t: 'La derivada y la tangente', sec: 'Sección 2', pag: '76 a 78', antes: ['instante'],
       meta: 'Calcular una derivada con la definición, escribir la recta tangente y reconocer dónde no hay derivada.',
       esencial: [
         ['La derivada en un punto es el límite de las pendientes de las secantes.', m(`${d(A)} = lím ${f(`f(${A} + ${h}) − f(${A})`, h)}`) + `, cuando ${h} tiende a 0.`],
@@ -140,7 +140,7 @@ return {
       ]
     },
     {
-      id: 'reglas', t: 'Reglas para derivar', sec: 'Sección 3', pag: '77 a 79', antes: ['derivada'],
+      id: 'reglas', t: 'Reglas para derivar', sec: 'Sección 3', pag: '79 y 80', antes: ['derivada'],
       meta: `Derivar polinomios y ${m(f(1, x))} sin hacer el límite cada vez.`,
       esencial: [
         [`En una potencia, el exponente baja a multiplicar y queda uno menos.`, `La derivada de ${m('<i>x</i><sup><i>n</i></sup>')} es ${m(`<i>nx</i><sup><i>n</i> − 1</sup>`)}. La de ${m(pot(x, 5))} es ${m(`5${pot(x, 4)}`)}.`],
@@ -206,7 +206,7 @@ return {
       ]
     },
     {
-      id: 'signo', t: 'Crecer, decrecer y detenerse', sec: 'Sección 4', pag: '79 a 81', antes: ['reglas'],
+      id: 'signo', t: 'Crecer, decrecer y detenerse', sec: 'Sección 4', pag: '80 a 82', antes: ['reglas'],
       meta: 'Usar el signo de la derivada para saber dónde crece una función y encontrar sus máximos y mínimos locales.',
       esencial: [
         ['Donde la derivada es positiva, la función crece. Donde es negativa, decrece.', 'El libro lo admite sin prueba.'],
@@ -271,7 +271,7 @@ return {
       ]
     },
     {
-      id: 'optimo', t: 'Encontrar lo mejor', sec: 'Sección 5', pag: '81 a 83', antes: ['signo'],
+      id: 'optimo', t: 'Encontrar lo mejor', sec: 'Sección 5', pag: '82 a 84', antes: ['signo'],
       meta: 'Usar la derivada para encontrar el valor que hace máxima o mínima una cantidad.',
       esencial: [
         ['Elegí la variable: qué podés cambiar y entre qué valores.', ''],
