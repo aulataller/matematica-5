@@ -62,7 +62,7 @@ return {
           make: (k, f, c, e) => ({
             q: `Una tarifa es ${m('$' + n(f))} hasta ${k} km y suma ${m('$' + n(c))} por cada kilómetro que pasa de ${k}. Alguien pagó ${m('$' + n(f + c * e))}. ¿Cuántos kilómetros hizo?`, r: k + e, u: 'km',
             pistas: [`Pagó más de ${n(f)}: ¿en qué tramo está?`, `Resolvé ${m(`${n(f)} + ${n(c)}(${x} − ${k}) = ${n(f + c * e)}`)}.`],
-            err: [[e, `Esos son los kilómetros que pasan de ${k}. Falta sumar los primeros ${k}.`]],
+            err: [[e, `Esos son los kilómetros que pasan de ${k}. Ahora hay que sumar los primeros ${k}.`]],
             por: `Pagó ${m(`${n(f + c * e)} − ${n(f)} = ${n(c * e)}`)} de más, que son ${e} kilómetros de excedente. En total, ${m(`${k} + ${e} = ${k + e}`)}, que es mayor que ${k}.`
           })
         },
@@ -100,7 +100,7 @@ return {
           make: (c, a, b, d) => { const u = a * c + b, v = c + d; return {
             q: `${sist('f(x)', [[`${x} + ${d}`, `${x} ≤ ${c}`], [`${a}${x}${mas(b)}`, `${x} > ${c}`]])}¿Cuánto mide el salto en ${m(`${x} = ${c}`)}? Si no hay, escribí 0.`, r: u - v,
             pistas: [`Reemplazá ${x} por ${c} en las dos reglas.`, 'El salto es la diferencia entre los dos valores.'],
-            err: [[u, `Ese es el valor de la segunda regla. Falta compararlo con el de la primera.`], [v, 'Ese es el valor de la primera regla. Falta compararlo con el de la segunda.']],
+            err: [[u, `Ese es el valor de la segunda regla. Ahora hay que compararlo con el de la primera.`], [v, 'Ese es el valor de la primera regla. Ahora hay que compararlo con el de la segunda.']],
             por: `La primera da ${m(`${c} + ${d} = ${v}`)}. La segunda, ${m(`${a} · ${c}${mas(b)} = ${u}`)}. El salto mide ${m(`${u} − ${v} = ${u - v}`)}.`
           }; }
         },
@@ -165,7 +165,7 @@ return {
           make: (a, b) => ({
             q: `¿Para qué valor de ${x} cambia de signo lo que está entre barras en ${m(`|${a}${x}${mas(-b)}|`)}?`, r: b / a,
             pistas: ['Es donde lo de adentro vale 0.', `Resolvé ${m(`${a}${x}${mas(-b)} = 0`)}.`],
-            err: [[-b / a, 'Revisá el signo: reemplazá y fijate si da 0.'], [b, `Falta dividir por ${a}.`], [-b, `Resolvé la ecuación: no es el número suelto.`]],
+            err: [[-b / a, 'Revisá el signo: reemplazá y fijate si da 0.'], [b, `Ahora hay que dividir por ${a}.`], [-b, `Resolvé la ecuación: no es el número suelto.`]],
             por: `${m(`${a}${x} = ${n(b)}`)}, así que ${m(`${x} = ${n(b / a)}`)}.`
           })
         },

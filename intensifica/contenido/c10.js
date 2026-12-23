@@ -68,7 +68,7 @@ return {
           make: (a, b, c, d) => { const u = a * c - b * d, v = a * d + b * c, D = c * c + d * d; return {
             q: `Calculá ${M(f(cx(u, v), cx(c, d)))}.`, r: [a, b], rot: P2,
             pistas: [`¿Cuál es el conjugado de ${M(cx(c, d))}?`, `Multiplicá arriba y abajo por ${M(cx(c, -d))}. Abajo queda ${D}.`],
-            err: [[[a * D, b * D], `Falta dividir por ${D}.`]].filter(() => D > 1),
+            err: [[[a * D, b * D], `Ahora hay que dividir por ${D}.`]].filter(() => D > 1),
             por: `${M(`${f(cx(a * D, b * D), D)} = ${cx(a, b)}`)}. Control: ${M(`(${cx(a, b)})(${cx(c, d)}) = ${cx(u, v)}`)}.`
           }; }
         },
@@ -96,7 +96,7 @@ return {
         ['El módulo es la distancia al origen.', M(`|${z_}| = ${raiz(`${A}² + ${B}²`)}`)],
         ['El argumento es el ángulo de la flecha.', 'Se mide desde el semieje real positivo, en contra de las agujas del reloj.'],
         ['El conjugado es el reflejo en el eje horizontal.', 'Tiene el mismo módulo.'],
-        ['Con el módulo y el argumento se recuperan las dos partes.', M(`${z_} = <i>r</i>(cos θ + ${i_} sen θ)`)]
+        ['Con el módulo y el argumento se obtienen las dos partes.', M(`${z_} = <i>r</i>(cos θ + ${i_} sen θ)`)]
       ],
       fig: () => ejes({ ex: [-6, 2, 1], ey: [-5, 5, 1], igual: 1, rectas: [[0, 0, -4, -3, 'gr', 1], [0, 0, -4, 3, 'eje']], curvas: [[Array.from({ length: 40 }, (_, j) => { const g = j / 39 * 216.87 * Math.PI / 180; return [1.2 * Math.cos(g), 1.2 * Math.sin(g)]; }), 'nada']], puntos: [[-4, -3, 'z = −4 − 3i', 0, 18], [-4, 3, 'conjugado', 0, -9]], textos: [[1.1, 1.5, '217°'], [-1.7, -2.1, '5']], rot: 'El complejo −4 − 3i en el plano, con módulo 5 y argumento 217 grados, y su conjugado reflejado en el eje horizontal' }),
       ejemplo: {
@@ -117,7 +117,7 @@ return {
           make: (a, b, c) => ({
             q: `Calculá el módulo de ${M(cx(a, b))}.`, r: c,
             pistas: ['¿A qué distancia del origen está el punto?', `${M(`${a * a} + ${b * b} = ${c * c}`)}.`],
-            err: [[c * c, 'Falta la raíz.'], [Math.abs(a) + Math.abs(b), 'No se suman las partes: son catetos.'], [Math.abs(a + b), 'No se suman las partes: son catetos.']],
+            err: [[c * c, 'Ahora sacá la raíz.'], [Math.abs(a) + Math.abs(b), 'No se suman las partes: son catetos.'], [Math.abs(a + b), 'No se suman las partes: son catetos.']],
             por: M(`${raiz(c * c)} = ${c}`) + '.'
           })
         },
@@ -126,7 +126,7 @@ return {
           make: (a, b, g) => ({
             q: `¿Cuál es el argumento de ${M(cx(a, b))}? Entre 0° y 360°.`, r: g, u: '°',
             pistas: ['Ubicá el punto y dibujá la flecha.', 'Medí desde el semieje real positivo, en contra de las agujas del reloj.'],
-            err: [[360 - g, 'Ese es el del conjugado: mediste para el otro lado.'], [45, 'Ese ángulo está en el triángulo. Falta contar desde el semieje real positivo.']].filter(z => z[0] !== g && (z[0] !== 45 || g % 90)),
+            err: [[360 - g, 'Ese es el del conjugado: mediste para el otro lado.'], [45, 'Ese ángulo está en el triángulo. Ahora hay que contar desde el semieje real positivo.']].filter(z => z[0] !== g && (z[0] !== 45 || g % 90)),
             por: `El punto está en ${M(par(a, b))}: el argumento es ${g}°.`
           })
         },
@@ -135,7 +135,7 @@ return {
           make: (r, g) => { const v = { 60: .5, 120: -.5, 180: -1, 240: -.5, 300: .5 }[g] * r; return {
             q: `Un complejo tiene módulo ${r} y argumento ${g}°. ¿Cuál es su parte real?`, r: v,
             pistas: ['Hacé un dibujo: ¿queda a la derecha o a la izquierda del origen?', `La parte real es ${M(`${r} · cos ${g}°`)}.`],
-            err: [[-v, 'Revisá el signo con un dibujo.'], [Math.sign(v) * .5, 'Falta multiplicar por el módulo.']].filter(z => z[0] !== v && (g !== 180 || z[0] === -v)),
+            err: [[-v, 'Revisá el signo con un dibujo.'], [Math.sign(v) * .5, 'Ahora hay que multiplicar por el módulo.']].filter(z => z[0] !== v && (g !== 180 || z[0] === -v)),
             por: `${M(`cos ${g}° = ${n(v / r)}`)}, así que es ${n(v)}.`
           }; }
         },
@@ -144,7 +144,7 @@ return {
           make: (a, b, u, v, c) => ({
             q: `¿A qué distancia están ${M(cx(a, b))} y ${M(cx(a + u, b + v))} en el plano?`, r: c,
             pistas: ['Es el módulo de la diferencia.', `La diferencia es ${M(cx(u, v))}.`],
-            err: [[c * c, 'Falta la raíz.']],
+            err: [[c * c, 'Ahora sacá la raíz.']],
             por: M(`${raiz(`${u * u} + ${v * v}`)} = ${c}`) + '.'
           })
         },
@@ -192,7 +192,7 @@ return {
           make: k => ({
             q: `Las soluciones de ${M(`${x2} + ${k * k} = 0`)} son ${M(`<i>k</i>${i_}`)} y ${M(`−<i>k</i>${i_}`)}, con <i>k</i> positivo. ¿Cuánto vale <i>k</i>?`, r: k,
             pistas: [`${M(`${x2} = −${k * k}`)}.`, `¿Qué número al cuadrado da ${k * k}? La ${i_} se ocupa del signo.`],
-            err: [[k * k, 'Falta la raíz.'], [-k, 'Es la otra. Se pide el positivo.']],
+            err: [[k * k, 'Ahora sacá la raíz.'], [-k, 'Es la otra. Se pide el positivo.']],
             por: `${M(`${pot(`(${k}${i_})`, 2)} = ${k * k} · (−1) = −${k * k}`)}.`
           })
         },
@@ -208,8 +208,8 @@ return {
           tipo: 'num', ini: [3, 2], rnd: () => { let p1, q1; do { p1 = azar(-6, 7); q1 = azar(1, 8); } while (!p1 || (p1 === 2 && q1 === 5) || (p1 === -1 && q1 === 3) || (p1 === 5 && q1 === 3) || (p1 === 3 && q1 <= 2 && false)); return p1 === 3 && q1 === 2 ? [3, 4] : [p1, q1]; },
           make: (p1, q1) => ({
             q: `Las soluciones de ${M(`${poli(1, -2 * p1, p1 * p1 + q1 * q1)} = 0`)} se escriben ${M(`<i>p</i> + <i>q</i>${i_}`)} y ${M(`<i>p</i> − <i>q</i>${i_}`)}, con <i>q</i> positivo. ¿Cuánto valen?`, r: [p1, q1], rot: ['<i>p</i>', '<i>q</i>'],
-            pistas: ['Calculá el discriminante.', `Da ${n(-4 * q1 * q1)}, y sus raíces son ${M(`${2 * q1}${i_}`)} y ${M(`−${2 * q1}${i_}`)}. Falta dividir por 2.`],
-            err: [[[p1, 2 * q1], 'El 2 del denominador también divide a la parte imaginaria.'], [[-p1, q1], 'Revisá el signo de la parte real.'], [[2 * p1, 2 * q1], 'Falta dividir por 2.']],
+            pistas: ['Calculá el discriminante.', `Da ${n(-4 * q1 * q1)}, y sus raíces son ${M(`${2 * q1}${i_}`)} y ${M(`−${2 * q1}${i_}`)}. Ahora hay que dividir por 2.`],
+            err: [[[p1, 2 * q1], 'El 2 del denominador también divide a la parte imaginaria.'], [[-p1, q1], 'Revisá el signo de la parte real.'], [[2 * p1, 2 * q1], 'Ahora hay que dividir por 2.']],
             por: `${M(`${f(`${n(2 * p1)} ± ${2 * q1}${i_}`, 2)}`)}: ${M(cx(p1, q1))} y ${M(cx(p1, -q1))}.`
           })
         },
@@ -227,7 +227,7 @@ return {
           make: (h, k) => ({
             q: `La parábola ${M(`${y} = ${x2} + <i>bx</i> + <i>c</i>`)} tiene vértice ${M(par(h, k))}. ¿Qué soluciones tiene ${M(`${x2} + <i>bx</i> + <i>c</i> = 0`)}? Escribí la parte real y la imaginaria positiva.`, r: [h, Math.sqrt(k)], rot: ['Real', 'Imaginaria'],
             pistas: [`Escribila en forma canónica.`, `${M(`${h ? pot(`(${x}${mas(-h)})`, 2) : x2} = −${k}`)}.`],
-            err: [[[h, k], 'La altura es el cuadrado de la parte imaginaria. Falta la raíz.']].filter(() => k > 1),
+            err: [[[h, k], 'La altura es el cuadrado de la parte imaginaria. Ahora sacá la raíz.']].filter(() => k > 1),
             por: `${M(cx(h, Math.sqrt(k)))} y ${M(cx(h, -Math.sqrt(k)))}.`
           })
         },
@@ -292,7 +292,7 @@ return {
           make: (r, g, k) => { const t = r ** k, a = g * k % 360; return {
             q: `${M(z_)} tiene módulo ${r} y argumento ${g}°. ¿Qué módulo y qué argumento, menor que 360°, tiene ${M(pot(z_, k))}?`, r: [t, a], rot: ['Módulo', 'Argumento'],
             pistas: [`Es multiplicar ${k} veces.`, `El argumento es ${M(`${k} · ${g}°`)}. Sacale las vueltas enteras.`],
-            err: [[[t, g * k], 'Falta sacar las vueltas enteras: tiene que quedar menor que 360°.'], [[r * k, a], `El módulo se eleva a la ${k}, no se multiplica por ${k}.`], [[t, g], `El argumento también cambia: se multiplica por ${k}.`]].filter(z => z[0][0] !== t || z[0][1] !== a),
+            err: [[[t, g * k], 'Ahora hay que sacar las vueltas enteras: tiene que quedar menor que 360°.'], [[r * k, a], `El módulo se eleva a la ${k}, no se multiplica por ${k}.`], [[t, g], `El argumento también cambia: se multiplica por ${k}.`]].filter(z => z[0][0] !== t || z[0][1] !== a),
             por: `${M(`${pot(r, k)} = ${t}`)} y ${M(`${k} · ${g}° = ${n(g * k)}°`)}${g * k >= 360 ? `, que es ${a}°` : ''}.`
           }; }
         },

@@ -43,7 +43,7 @@ return {
           make: (a, b, s) => ({
             q: `Se hacen ${a} pruebas independientes con probabilidad de éxito ${n(b)}. Calculá la media y el desvío de la cantidad de éxitos.`, r: [red(a * b, 2), s], rot: ['Media', 'Desvío'],
             pistas: [`La media es ${M(`${a} · ${n(b)}`)}.`, `Para el desvío, multiplicá eso por ${n(red(1 - b, 2))} y sacá la raíz.`],
-            err: [[[red(a * b, 2), s * s], 'Esa es la varianza. Falta la raíz.']],
+            err: [[[red(a * b, 2), s * s], 'Esa es la varianza. Ahora sacá la raíz.']],
             por: `${M(`${a} · ${n(b)} = ${n(red(a * b, 2))}`)} y ${M(`${raiz(s * s)} = ${s}`)}.`
           })
         },
@@ -60,7 +60,7 @@ return {
           make: (a, b, s, z) => ({
             q: `En ${a} pruebas con probabilidad ${n(b)} hubo ${red(a * b + z * s, 2)} éxitos. ¿A cuántos desvíos de la media está? Con signo.`, r: z,
             pistas: ['Calculá primero la media y el desvío.', `La media es ${n(red(a * b, 2))} y el desvío, ${s}.`],
-            err: [[-z, 'Es el resultado menos la media: revisá el orden.'], [red(z * s, 2), 'Esa es la diferencia. Falta dividir por el desvío.']],
+            err: [[-z, 'Es el resultado menos la media: revisá el orden.'], [red(z * s, 2), 'Esa es la diferencia. Ahora hay que dividir por el desvío.']],
             por: M(`${f(`${red(a * b + z * s, 2)} − ${n(red(a * b, 2))}`, s)} = ${n(z)}`) + '.'
           })
         },
@@ -117,7 +117,7 @@ return {
           make: (a, s, v) => ({
             q: `Una variable normal tiene media ${a} y desvío ${s}. ¿Cuánto vale ${n(v)} estandarizado?`, r: (v - a) / s,
             pistas: ['¿A qué distancia está de la media?', `Dividí ${n(v - a)} por el desvío.`],
-            err: [[v - a, 'Falta dividir por el desvío.'], [(a - v) / s, 'Es el valor menos la media: revisá el signo.']].filter(z => z[0] !== (v - a) / s),
+            err: [[v - a, 'Ahora hay que dividir por el desvío.'], [(a - v) / s, 'Es el valor menos la media: revisá el signo.']].filter(z => z[0] !== (v - a) / s),
             por: M(`${f(`${n(v)} − ${a}`, s)} = ${n((v - a) / s)}`) + '.'
           })
         },
@@ -135,7 +135,7 @@ return {
           make: (a, d, q1) => ({
             q: `Una variable normal tiene media ${a}. A la izquierda de ${a - d} está el ${q1} % del área. ¿Qué porcentaje hay a la derecha de ${a + d}? ¿Y entre los dos?`, r: [q1, 100 - 2 * q1], rot: ['A la derecha', 'Entre los dos'], u: '%',
             pistas: ['La curva es simétrica.', `${a - d} y ${a + d} están a la misma distancia de ${a}.`],
-            err: [[[100 - q1, 100 - 2 * q1], `Ese es el porcentaje a la derecha de ${a - d}.`], [[q1, 100 - q1], 'Falta restar los dos costados.']],
+            err: [[[100 - q1, 100 - 2 * q1], `Ese es el porcentaje a la derecha de ${a - d}.`], [[q1, 100 - q1], 'Ahora hay que restar los dos costados.']],
             por: `Por simetría, ${q1} %. En el medio: ${M(`100 − 2 · ${q1} = ${100 - 2 * q1}`)}.`
           })
         },
@@ -242,7 +242,7 @@ return {
           make: (a, s, z) => ({
             q: `Una variable normal tiene media ${a} y desvío ${s}. ¿Qué probabilidad hay de que sea menor que ${a + z * s}?${TZ}`, r: Z[z],
             pistas: [`Estandarizá ${a + z * s}.`, `Da ${n(z)}. La tabla da el área a la izquierda.`],
-            err: [[red(1 - Z[z], 4), 'Esa es la probabilidad de ser mayor.'], [z, `Ese es ${z_}. Falta buscar el área en la tabla.`]],
+            err: [[red(1 - Z[z], 4), 'Esa es la probabilidad de ser mayor.'], [z, `Ese es ${z_}. Ahora hay que buscar el área en la tabla.`]],
             por: `${M(`${z_} = ${n(z)}`)}: ${n(Z[z])}.`
           })
         },
@@ -269,7 +269,7 @@ return {
           make: (a, s, z) => ({
             q: `Una variable normal tiene media ${a} y desvío ${s}. ¿Qué valor deja a su izquierda un área de ${n(Z[z])}?${TZ}`, r: red(a + z * s, 2),
             pistas: ['Buscá el área en la tabla. ¿A cuántos desvíos corresponde?', `${M(`${z_} = ${n(z)}`)}. Volvé a la variable: media más ${n(z)} desvíos.`],
-            err: [[z, `Ese es ${z_}. Falta volver a la variable.`], [red(a - z * s, 2), 'Con un área mayor que 0,5, el valor está a la derecha de la media.']],
+            err: [[z, `Ese es ${z_}. Ahora hay que volver a la variable.`], [red(a - z * s, 2), 'Con un área mayor que 0,5, el valor está a la derecha de la media.']],
             por: M(`${a} + ${n(z)} · ${s} = ${n(red(a + z * s, 2))}`) + '.'
           })
         },
@@ -324,7 +324,7 @@ return {
           make: (a, b, s, z) => { const q1 = red(a * b), d = z * s - .5; return {
             q: `En ${a} pruebas con probabilidad ${n(b)}, la media es ${q1} y el desvío, ${s}. ¿Qué probabilidad hay de tener entre ${q1 - d} y ${q1 + d} éxitos, incluidos los dos?${TZ}`, r: red(2 * Z[z] - 1, 4),
             pistas: ['Las dos barras de las puntas tienen que entrar.', `Va de ${n(q1 - d - .5)} a ${n(q1 + d + .5)}: ${n(z)} desvíos para cada lado.`],
-            err: [[Z[z], 'Falta restar el costado izquierdo.'], [red(1 - Z[z], 4), 'Ese es un solo costado.']].filter(w => w[0] !== red(2 * Z[z] - 1, 4)),
+            err: [[Z[z], 'Ahora hay que restar el costado izquierdo.'], [red(1 - Z[z], 4), 'Ese es un solo costado.']].filter(w => w[0] !== red(2 * Z[z] - 1, 4)),
             por: M(`1 − 2 · ${n(red(1 - Z[z], 4))} = ${n(red(2 * Z[z] - 1, 4))}`) + '.'
           }; }
         },
@@ -412,7 +412,7 @@ return {
 
   diag: [
     { t: 'media', q: 'Se hacen 200 pruebas con probabilidad 0,3. ¿Cuántos éxitos se esperan?', ok: 1, ops: ['100', '60', '30'], err: { 0: 'Eso sería con probabilidad 0,5.', 2: 'Hay que multiplicar 200 por 0,3.' } },
-    { t: 'media', q: `En 25 pruebas con ${M(`${p_} = 0,2`)}, ¿cuál es el desvío?`, ok: 0, ops: ['2', '4', '5'], err: { 1: 'Esa es la varianza. Falta la raíz.', 2: 'Esa es la media.' } },
+    { t: 'media', q: `En 25 pruebas con ${M(`${p_} = 0,2`)}, ¿cuál es el desvío?`, ok: 0, ops: ['2', '4', '5'], err: { 1: 'Esa es la varianza. Ahora sacá la raíz.', 2: 'Esa es la media.' } },
     { t: 'curva', q: 'En una curva normal, ¿qué representa la probabilidad de un intervalo?', ok: 2, ops: ['La altura de la curva', 'El ancho del intervalo', 'El área bajo la curva'], err: { 0: 'La altura no es una probabilidad.', 1: 'Dos intervalos del mismo ancho pueden tener probabilidades muy distintas.' } },
     { t: 'curva', q: 'Se hacen 40 pruebas con probabilidad 0,1. ¿Conviene usar la normal?', ok: 1, ops: ['Sí, porque son más de 30', 'No: se esperan solo 4 éxitos', 'Sí, siempre se puede'], err: { 0: 'No alcanza con contar pruebas: hacen falta 10 éxitos y 10 fracasos esperados.', 2: 'Con pocos éxitos esperados, el gráfico queda torcido.' } },
     { t: 'tres', q: '¿Qué porcentaje de una variable normal está a menos de 2 desvíos de la media?', ok: 0, ops: ['95 %', '68 %', '75 %'], err: { 1: 'Ese es el de 1 desvío.', 2: 'Eso asegura Chebyshev, sin saber que es normal.' } },

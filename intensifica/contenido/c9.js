@@ -51,7 +51,7 @@ return {
           make: (a, c, b) => ({
             q: `Un cantero elíptico mide ${2 * a} m de largo y ${2 * b} m de ancho. ¿A qué distancia una de otra van las estacas?`, r: 2 * c, u: 'm',
             pistas: [`Los semiejes son ${a} y ${b}. ¿Cuál es la hipotenusa?`, `${M(`<i>c</i><sup>2</sup> = ${a * a} − ${b * b}`)}.`],
-            err: [[c, 'Eso es del centro a una estaca. Falta duplicar.']],
+            err: [[c, 'Eso es del centro a una estaca. Ahora hay que duplicar.']],
             por: `${M(`<i>c</i> = ${raiz(a * a - b * b)} = ${c}`)}. Entre las estacas hay ${2 * c} m.`
           })
         },
@@ -117,7 +117,7 @@ return {
           make: (a, b) => ({
             q: `¿Cuánto miden los semiejes de ${M(E(a * a, b * b))}?`, r: [a, b], rot: [`Sobre ${x}`, `Sobre ${y}`],
             pistas: ['¿Qué número está abajo de cada letra?', 'Son los cuadrados de los semiejes.'],
-            err: [[[a * a, b * b], 'Falta la raíz.'], [[b, a], 'Están al revés.'], [[2 * a, 2 * b], 'Esos son los ejes enteros.']],
+            err: [[[a * a, b * b], 'Ahora sacá la raíz.'], [[b, a], 'Están al revés.'], [[2 * a, 2 * b], 'Esos son los ejes enteros.']],
             por: `${M(`${raiz(a * a)} = ${a}`)} y ${M(`${raiz(b * b)} = ${b}`)}.`
           })
         },
@@ -153,7 +153,7 @@ return {
           make: (h, k, a, b) => ({
             q: `¿Cuál es el punto más alto de ${M(`${f(con(x, h), a * a)} + ${f(con(y, k), b * b)} = 1`)}?`, r: [h, k + b], rot: ['Primera', 'Segunda'],
             pistas: ['¿Dónde está el centro?', `El centro es ${M(par(h, k))}. ¿Cuánto se sube?`],
-            err: [[[h, k + a], `Ese es el semieje horizontal. Para subir se usa el que está abajo de ${y}.`], [[-h, -k + b], 'Revisá los signos del centro.'], [[h, k + b * b], 'Falta la raíz del denominador.']],
+            err: [[[h, k + a], `Ese es el semieje horizontal. Para subir se usa el que está abajo de ${y}.`], [[-h, -k + b], 'Revisá los signos del centro.'], [[h, k + b * b], 'Ahora sacá la raíz del denominador.']],
             por: `Desde el centro ${M(par(h, k))} se sube ${b}: ${M(par(h, k + b))}.`
           })
         },
@@ -200,7 +200,7 @@ return {
           make: g => ({
             q: `${M('P')} está en una elipse. El segmento de ${M('P')} a un foco forma ${g}° con la tangente en ${M('P')}. ¿Qué ángulo forman entre sí los segmentos que van de ${M('P')} a los dos focos?`, r: 180 - 2 * g, u: '°',
             pistas: ['¿Qué ángulo forma el otro segmento con la tangente?', `Los dos ángulos con la tangente miden ${g}°. Los tres juntos forman un ángulo llano.`],
-            err: [[2 * g, 'Esa es la suma de los dos ángulos con la tangente. Falta lo del medio.'], [180 - g, `Falta restar el otro ángulo de ${g}°.`], [g, 'Ese es el ángulo del otro segmento con la tangente.']].filter(z => z[0] !== 180 - 2 * g),
+            err: [[2 * g, 'Esa es la suma de los dos ángulos con la tangente. Falta lo del medio.'], [180 - g, `Ahora hay que restar el otro ángulo de ${g}°.`], [g, 'Ese es el ángulo del otro segmento con la tangente.']].filter(z => z[0] !== 180 - 2 * g),
             por: M(`180° − 2 · ${g}° = ${180 - 2 * g}°`) + '.'
           })
         },
@@ -256,7 +256,7 @@ return {
           make: (a, b, c) => ({
             q: `Un vértice de ${M(E(a * a, b * b, '−'))} es ${M(par('<i>v</i>', 0))} y un foco, ${M(par('<i>c</i>', 0))}, los dos positivos. ¿Cuánto valen?`, r: [a, c], rot: ['<i>v</i>', '<i>c</i>'],
             pistas: [`¿Qué número va debajo de ${M(x2)}?`, `${M(`<i>c</i><sup>2</sup> = ${a * a} + ${b * b}`)}.`],
-            err: [[[a, b], `Ese segundo es <i>b</i>. Falta ${M('<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>')}.`], [[a * a, c * c], 'Faltan las raíces.'], [[c, a], 'Están al revés: el foco queda más lejos que el vértice.']],
+            err: [[[a, b], `Ese segundo es <i>b</i>. Falta ${M('<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>')}.`], [[a * a, c * c], 'Ahora sacá las raíces.'], [[c, a], 'Están al revés: el foco queda más lejos que el vértice.']],
             por: `${M(`<i>v</i> = ${a}`)} y ${M(`<i>c</i> = ${raiz(c * c)} = ${c}`)}.`
           })
         },
@@ -265,7 +265,7 @@ return {
           make: (a, b) => ({
             q: `¿Qué pendiente tiene la asíntota creciente de ${M(E(a * a, b * b, '−'))}?`, r: F(b, a),
             pistas: ['Dibujá el rectángulo: ¿cuánto se avanza y cuánto se sube desde el centro hasta una esquina?', `Se avanza ${a} y se sube ${b}.`],
-            err: [[F(a, b), `Diste vuelta la fracción: sube lo que está debajo de ${M(y2)}.`], [F(b * b, a * a), 'Faltan las raíces de los denominadores.']],
+            err: [[F(a, b), `Diste vuelta la fracción: sube lo que está debajo de ${M(y2)}.`], [F(b * b, a * a), 'Ahora sacá las raíces de los denominadores.']],
             por: M(f(b, a)) + '.'
           })
         },
@@ -344,7 +344,7 @@ return {
           tipo: 'op', ini: [3, 5, 0], rnd: () => { let h, c; do { h = azar(1, 6); c = azar(2, 6); } while (false); return [h, c, elegir(0, azar(1, 20), -azar(1, 20))]; },
           make: (h, c, v) => { const ok = v < 0 ? 0 : v ? 1 : 2, G = `Queda ${M(`${con(x, h)} + ${c}${y2} = ${n(v)}`)}: ${['una suma así no puede ser negativa', 'es una elipse', `solo la cumple ${par(h, 0)}`][ok]}.`; const l = h * h - v; return {
             q: `¿Qué puntos cumplen ${M(`${x2} + ${c}${y2} − ${2 * h}${x}${l ? mas(l) : ''} = 0`)}?`, ok, ops: ['Ninguno', 'Los de una elipse', 'Uno solo'],
-            pistas: ['Los coeficientes dicen que puede ser una elipse. Falta confirmarlo.', `Completá el cuadrado con ${x}.`],
+            pistas: ['Los coeficientes dicen que puede ser una elipse. Ahora hay que confirmarlo.', `Completá el cuadrado con ${x}.`],
             err: [0, 1, 2].filter(i => i !== ok).map(i => [i, G]), por: G
           }; }
         },
@@ -353,7 +353,7 @@ return {
           make: (a, b) => ({
             q: `Encontrá el punto común de ${M(`${x2} + ${y2} = ${a * a + b * b}`)} y ${M(`${x2} − ${y2} = ${n(a * a - b * b)}`)} que tiene las dos coordenadas positivas.`, r: [a, b], rot: [x, y],
             pistas: ['Sumá las dos ecuaciones.', `${M(`2${x2} = ${2 * a * a}`)}.`],
-            err: [[[a * a, b * b], 'Faltan las raíces.'], [[b, a], 'Están al revés.']].filter(z => z[0][0] !== a || z[0][1] !== b),
+            err: [[[a * a, b * b], 'Ahora sacá las raíces.'], [[b, a], 'Están al revés.']].filter(z => z[0][0] !== a || z[0][1] !== b),
             por: `${M(`${x2} = ${a * a}`)} y ${M(`${y2} = ${b * b}`)}. Con los signos cambiados hay otros tres puntos.`
           })
         },
@@ -374,7 +374,7 @@ return {
     { t: 'focos', q: 'Una bola sale de un foco de un billar elíptico y rebota. ¿Por dónde pasa?', ok: 0, ops: ['Por el otro foco', 'Por el centro', 'Depende de la dirección'], err: { 1: 'Los segmentos a los focos forman ángulos iguales con la tangente: va al otro foco.', 2: 'Para lo que sale de un foco, no depende.' } },
     { t: 'focos', q: 'De un foco al otro con un rebote, ¿cuál es el camino más corto?', ok: 2, ops: ['El que rebota en una punta', 'El que rebota en el medio', 'Todos miden lo mismo'], err: { 0: 'La suma de distancias es la misma en toda la curva.', 1: 'La suma de distancias es la misma en toda la curva.' } },
     { t: 'hiperbola', q: 'En una hipérbola, ¿cuál es la relación correcta?', ok: 1, ops: [M('<i>a</i><sup>2</sup> = <i>b</i><sup>2</sup> + <i>c</i><sup>2</sup>'), M('<i>c</i><sup>2</sup> = <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>'), M('<i>c</i> = <i>a</i> + <i>b</i>')], err: { 0: 'Esa es la de la elipse. Acá los focos quedan más lejos que los vértices.', 2: 'Se suman los cuadrados.' } },
-    { t: 'hiperbola', q: `¿Cuáles son las asíntotas de ${M(E(4, 25, '−'))}?`, ok: 0, ops: [`Las de pendientes ${M(f(5, 2))} y ${M(`−${f(5, 2)}`)}`, `Las de pendientes ${M(f(2, 5))} y ${M(`−${f(2, 5)}`)}`, `Las de pendientes ${M(f(25, 4))} y ${M(`−${f(25, 4)}`)}`], err: { 1: 'Está dada vuelta: se avanza 2 y se sube 5.', 2: 'Faltan las raíces.' } },
+    { t: 'hiperbola', q: `¿Cuáles son las asíntotas de ${M(E(4, 25, '−'))}?`, ok: 0, ops: [`Las de pendientes ${M(f(5, 2))} y ${M(`−${f(5, 2)}`)}`, `Las de pendientes ${M(f(2, 5))} y ${M(`−${f(2, 5)}`)}`, `Las de pendientes ${M(f(25, 4))} y ${M(`−${f(25, 4)}`)}`], err: { 1: 'Está dada vuelta: se avanza 2 y se sube 5.', 2: 'Ahora sacá las raíces.' } },
     { t: 'conicas', q: `¿Qué curva es ${M(`7${x2} − 2${y2} = 14`)}?`, ok: 2, ops: ['Elipse', 'Parábola', 'Hipérbola'], err: { 0: 'Los cuadrados tienen signo contrario.', 1: 'Hay dos cuadrados, no uno.' } },
     { t: 'conicas', q: 'Un plano corta un cono, paralelo a una generatriz, sin pasar por el vértice. ¿Qué curva queda?', ok: 0, ops: ['Parábola', 'Elipse', 'Circunferencia'], err: { 1: 'Para eso el plano tiene que estar menos inclinado que la generatriz.', 2: 'Para eso el plano tiene que ser perpendicular al eje del cono.' } }
   ],

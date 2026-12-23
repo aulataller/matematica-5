@@ -51,8 +51,8 @@ return {
           tipo: 'num', ini: [.2, 5000, 1500], rnd: () => { let l; do l = [elegir(.1, .2, .25, .3, .4), 1000 * azar(3, 12), 100 * azar(5, 30)]; while (red(l[0] * l[1], 2) === l[2]); return l; },
           make: (a, b, c) => { const r = red(a * b - c, 2); return {
             q: `Jugar cuesta ${$(c)}. Con probabilidad ${n(a)} se cobran ${$(b)}; si no, nada. ¿Cuál es la ganancia esperada? Si se pierde, escribila con signo menos.`, r, u: 'pesos',
-            pistas: ['¿Cuánto se cobra en promedio?', `Se cobran ${$(red(a * b, 2))} en promedio. Falta descontar lo que se paga.`],
-            err: [[red(a * b, 2), 'Falta descontar lo que cuesta jugar.'], [-r, 'Es lo cobrado menos lo pagado: revisá el signo.']],
+            pistas: ['¿Cuánto se cobra en promedio?', `Se cobran ${$(red(a * b, 2))} en promedio. Ahora hay que descontar lo que se paga.`],
+            err: [[red(a * b, 2), 'Ahora hay que descontar lo que cuesta jugar.'], [-r, 'Es lo cobrado menos lo pagado: revisá el signo.']],
             por: M(`${n(b)} · ${n(a)} − ${n(c)} = ${n(r)}`) + '.'
           }; }
         },
@@ -108,7 +108,7 @@ return {
           make: (a, b, c) => ({
             q: `Un celular vale ${$(a)}. La probabilidad de que lo roben en el año es ${n(b)}. El seguro cuesta ${$(c)}. ¿Cuál es la pérdida esperada sin seguro? ¿Cuánto más se paga, en promedio, con seguro?`, r: [red(a * b, 2), red(c - a * b, 2)], rot: ['Sin seguro', 'De más'], u: 'pesos',
             pistas: ['Multiplicá la pérdida por su probabilidad.', `Sin seguro se pierden ${$(red(a * b, 2))} en promedio. Compará con el precio del seguro.`],
-            err: [[[red(a * b, 2), c], 'Lo segundo es el precio entero. Falta restar la pérdida esperada.']],
+            err: [[[red(a * b, 2), c], 'Lo segundo es el precio entero. Ahora hay que restar la pérdida esperada.']],
             por: `${M(`${n(a)} · ${n(b)} = ${n(red(a * b, 2))}`)} y ${M(`${n(c)} − ${n(red(a * b, 2))} = ${n(red(c - a * b, 2))}`)}.`
           })
         },
@@ -134,7 +134,7 @@ return {
           make: (a, b, q1) => { const r = red(a * q1 - b * (1 - q1), 2); return {
             q: `Un negocio gana ${$(a)} con probabilidad ${n(q1)} y pierde ${$(b)} si sale mal. ¿Cuál es el valor esperado?`, r, u: 'pesos',
             pistas: ['¿Qué probabilidad tiene perder?', `Es ${n(red(1 - q1, 2))}. La pérdida se resta.`],
-            err: [[red(a * q1 + b * (1 - q1), 2), 'La pérdida se resta, no se suma.'], [red(a * q1, 2), 'Falta descontar lo que se pierde cuando sale mal.'], [a - b, 'Falta multiplicar cada resultado por su probabilidad.']].filter(z => z[0] !== r),
+            err: [[red(a * q1 + b * (1 - q1), 2), 'La pérdida se resta, no se suma.'], [red(a * q1, 2), 'Ahora hay que descontar lo que se pierde cuando sale mal.'], [a - b, 'Ahora hay que multiplicar cada resultado por su probabilidad.']].filter(z => z[0] !== r),
             por: M(`${n(a)} · ${n(q1)} − ${n(b)} · ${n(red(1 - q1, 2))} = ${n(r)}`) + '.'
           }; }
         },
@@ -174,7 +174,7 @@ return {
           make: a => { const r = 100 / Math.sqrt(a); return {
             q: `¿Qué margen tiene una encuesta por sorteo a ${n(a)} personas? En puntos de porcentaje.`, r, u: 'puntos',
             pistas: [`Calculá ${M(raiz(n(a)))}.`, `Es ${n(Math.sqrt(a))}. Pasá ${M(f(1, n(Math.sqrt(a))))} a porcentaje.`],
-            err: [[Math.sqrt(a), 'Esa es la raíz. Falta hacer 1 sobre ese número.'], [r / 100, 'Eso está en decimal. Falta pasarlo a puntos.']],
+            err: [[Math.sqrt(a), 'Esa es la raíz. Ahora hay que hacer 1 sobre ese número.'], [r / 100, 'Eso está en decimal. Ahora hay que pasarlo a puntos.']],
             por: M(`${f(1, n(Math.sqrt(a)))} = ${n(r / 100)}`) + `: ${n(r)} puntos.`
           }; }
         },
@@ -238,7 +238,7 @@ return {
           make: g => ({
             q: `¿A cuántas personas hay que preguntar para tener un margen de ${n(g)} ${g === 1 ? 'punto' : 'puntos'}?`, r: red((100 / g) ** 2), u: 'personas',
             pistas: [`Escribí ${n(g)} ${g === 1 ? 'punto' : 'puntos'} como decimal.`, `${M(raiz(N) + ` = ${f(1, n(g / 100))} = ${n(100 / g)}`)}. Falta un paso.`],
-            err: [[100 / g, `Esa es la raíz de ${N}. Falta elevar al cuadrado.`]],
+            err: [[100 / g, `Esa es la raíz de ${N}. Ahora hay que elevar al cuadrado.`]],
             por: M(`${pot(n(100 / g), 2)} = ${n(red((100 / g) ** 2))}`) + '.'
           })
         },
@@ -321,7 +321,7 @@ return {
           make: (a, k) => { const s = Math.sqrt(a) / 2; return {
             q: `Una planta brota la mitad de las veces. Con un abono, brotaron ${n(k)} de ${n(a)}. Si el abono no hiciera nada, ¿a cuántos desvíos de la media estaría ese resultado?`, r: (k - a / 2) / s,
             pistas: ['Suponé que el abono no hace nada. ¿Cuántas se esperan? ¿Con qué desvío?', `Se esperan ${n(a / 2)}, con desvío ${n(s)}.`],
-            err: [[k - a / 2, 'Esa es la diferencia. Falta dividir por el desvío.']].filter(z => z[0] !== (k - a / 2) / s),
+            err: [[k - a / 2, 'Esa es la diferencia. Ahora hay que dividir por el desvío.']].filter(z => z[0] !== (k - a / 2) / s),
             por: M(`${f(`${n(k)} − ${n(a / 2)}`, n(s))} = ${n((k - a / 2) / s)}`) + '.'
           }; }
         },
@@ -337,7 +337,7 @@ return {
         },
         {
           tipo: 'txt', q: 'Una crema prometía mejorar la piel. De 100 personas mejoraron 70. ¿Alcanza para decir que la crema sirve? ¿Qué dato falta?',
-          modelo: 'No alcanza. Falta saber cuántas mejoran sin la crema. Si sin crema también mejoran 70 de cada 100, no hizo nada. Lo más seguro es comparar con otro grupo, elegido por sorteo, que no la use.',
+          modelo: 'No alcanza. Ahora hay que saber cuántas mejoran sin la crema. Si sin crema también mejoran 70 de cada 100, no hizo nada. Lo más seguro es comparar con otro grupo, elegido por sorteo, que no la use.',
           mirar: ['Pide la comparación con quienes no la usan.', 'Habla de un sorteo.']
         }
       ]
@@ -412,7 +412,7 @@ return {
     { t: 'riesgo', q: 'Un seguro cuesta más que la pérdida esperada. ¿Puede convenir?', ok: 1, ops: ['No, nunca', 'Sí, si no se podría soportar la pérdida', 'Sí, porque así se gana plata en promedio'], err: { 0: 'Cuando se decide una sola vez, importa también el peor caso.', 2: 'En promedio se pierde. La ventaja es otra.' } },
     { t: 'riesgo', q: 'Duplicás la apuesta cada vez que perdés a cara o ceca. En promedio, ¿qué pasa?', ok: 0, ops: ['No se gana ni se pierde', 'Se gana siempre', 'Se gana un poco'], err: { 1: 'Si se acaba el dinero, se pierde todo lo apostado.', 2: 'Las pocas pérdidas enormes compensan todas las ganancias chicas.' } },
     { t: 'margen', q: '¿Qué margen tiene una encuesta por sorteo a 100 personas?', ok: 1, ops: ['1 punto', '10 puntos', '100 puntos'], err: { 0: `El margen es 1 sobre la raíz de 100, no 1 sobre 100.`, 2: 'El margen es 1 sobre la raíz de 100: 0,1.' } },
-    { t: 'margen', q: 'Una encuesta da 48 % con 3 puntos de margen. ¿Se puede asegurar que no hay mayoría?', ok: 2, ops: ['Sí, porque 48 es menor que 50', 'Sí, con toda certeza', 'No: el 50 % está dentro del intervalo'], err: { 0: 'Falta tener en cuenta el margen: llega hasta 51 %.', 1: 'Una encuesta nunca da certeza.' } },
+    { t: 'margen', q: 'Una encuesta da 48 % con 3 puntos de margen. ¿Se puede asegurar que no hay mayoría?', ok: 2, ops: ['Sí, porque 48 es menor que 50', 'Sí, con toda certeza', 'No: el 50 % está dentro del intervalo'], err: { 0: 'Ahora hay que tener en cuenta el margen: llega hasta 51 %.', 1: 'Una encuesta nunca da certeza.' } },
     { t: 'mitad', q: 'Querés la mitad del margen. ¿A cuántas personas hay que encuestar?', ok: 1, ops: ['Al doble', 'Al cuádruple', 'A la mitad'], err: { 0: 'Con el doble, la raíz no llega a duplicarse.', 2: 'Con menos personas, el margen crece.' } },
     { t: 'mitad', q: 'En una votación web abierta contestan 100.000 personas. ¿Qué margen tiene?', ok: 0, ops: ['No se puede calcular: no hubo sorteo', 'Casi 0', '1 punto'], err: { 1: 'Muchas respuestas no arreglan un mal sorteo.', 2: 'La fórmula vale solo con sorteo.' } },
     { t: 'azar', q: 'Para ver si un resultado fue casualidad, ¿qué se supone primero?', ok: 2, ops: ['Que el efecto existe', 'Que los datos están mal', 'Que no hay ningún efecto'], err: { 0: 'Es al revés: se mira qué daría el azar solo.', 1: 'Se trabaja con los datos obtenidos.' } },

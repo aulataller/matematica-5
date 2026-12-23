@@ -48,7 +48,7 @@ return {
           make: (a, b, c, d, k) => ({
             q: `Calculá ${M(`${par(a, b)} + ${k}${par(c, d)}`)}.`, r: [a + k * c, b + k * d], rot: ['Primera', 'Segunda'],
             pistas: ['Primero multiplicá el segundo vector.', `${M(`${k}${par(c, d)} = ${par(k * c, k * d)}`)}. Ahora sumá coordenada por coordenada.`],
-            err: [[[a + c, b + d], `Falta multiplicar por ${k}.`], [[a + k * c, b + d], `El ${k} multiplica las dos coordenadas.`]],
+            err: [[[a + c, b + d], `Ahora hay que multiplicar por ${k}.`], [[a + k * c, b + d], `El ${k} multiplica las dos coordenadas.`]],
             por: M(`${par(a, b)} + ${par(k * c, k * d)} = ${par(a + k * c, b + k * d)}`) + '.'
           })
         },
@@ -57,7 +57,7 @@ return {
           make: (a, b, c) => ({
             q: `Calculá el módulo de ${M(par(a, b))}.`, r: c,
             pistas: ['Las coordenadas son los catetos de un triángulo rectángulo.', `${M(`${pot(a, 2)} + ${pot(b, 2)} = ${n(c * c)}`)}.`],
-            err: [[Math.abs(a) + Math.abs(b), 'No se suman los catetos: es la hipotenusa.'], [c * c, 'Falta la raíz.'], [Math.abs(a + b), 'Hay que elevar al cuadrado antes de sumar.']],
+            err: [[Math.abs(a) + Math.abs(b), 'No se suman los catetos: es la hipotenusa.'], [c * c, 'Ahora sacá la raíz.'], [Math.abs(a + b), 'Hay que elevar al cuadrado antes de sumar.']],
             por: M(`${raiz(c * c)} = ${c}`) + '.'
           })
         },
@@ -74,7 +74,7 @@ return {
           make: (a, b, c, d, e, g) => ({
             q: `${M(`A = ${par(a, b)}`)}, ${M(`B = ${par(c, d)}`)} y ${M(`C = ${par(e, g)}`)} son vértices del paralelogramo ABCD. Encontrá D.`, r: [a + e - c, b + g - d], rot: ['Primera', 'Segunda'],
             pistas: ['El lado que va de A a D es paralelo e igual al que va de B a C.', `De B a C hay que avanzar ${M(par(e - c, g - d))}. Hacé lo mismo desde A.`],
-            err: [[[e - c, g - d], 'Ese es el desplazamiento de B a C. Falta aplicarlo desde A.'], [[a + c - e, b + d - g], 'Ese es el vector de C a B: va al revés.']].filter(z => z[0][0] !== a + e - c || z[0][1] !== b + g - d),
+            err: [[[e - c, g - d], 'Ese es el desplazamiento de B a C. Ahora hay que aplicarlo desde A.'], [[a + c - e, b + d - g], 'Ese es el vector de C a B: va al revés.']].filter(z => z[0][0] !== a + e - c || z[0][1] !== b + g - d),
             por: M(`${par(a, b)} + ${par(e - c, g - d)} = ${par(a + e - c, b + g - d)}`) + '.'
           })
         },
@@ -113,7 +113,7 @@ return {
           make: (a, b, c, d, k) => ({
             q: `¿Qué punto de la recta ${M(paramet(a, b, c, d))} corresponde a ${M(`${t} = ${n(k)}`)}?`, r: [a + k * c, b + k * d], rot: [x, y],
             pistas: [`Multiplicá la dirección por ${n(k)}.`, `Desde ${M(par(a, b))} avanzás ${M(par(k * c, k * d))}.`],
-            err: [[[k * c, k * d], 'Falta sumar el punto de partida.'], [[k * a + c, k * b + d], `El ${n(k)} multiplica la dirección, no el punto.`]].filter(z => z[0][0] !== a + k * c || z[0][1] !== b + k * d),
+            err: [[[k * c, k * d], 'Ahora hay que sumar el punto de partida.'], [[k * a + c, k * b + d], `El ${n(k)} multiplica la dirección, no el punto.`]].filter(z => z[0][0] !== a + k * c || z[0][1] !== b + k * d),
             por: M(`${par(a, b)} + ${par(k * c, k * d)} = ${par(a + k * c, b + k * d)}`) + '.'
           })
         },
@@ -278,7 +278,7 @@ return {
           make: (a, b, T, X, Y) => ({
             q: `Un dron sale de ${M(par(0, 0))} y avanza ${M(par(a, b))} por segundo. Otro sale a la vez de ${M(par(X, Y))}. ¿Qué tiene que avanzar por segundo para encontrarlo a los ${T} segundos?`, r: [a - X / T, b - Y / T], rot: ['Primera', 'Segunda'],
             pistas: [`¿Dónde está el primero a los ${T} segundos?`, `Está en ${M(par(a * T, b * T))}. ¿Qué vector va del segundo hasta ahí?`],
-            err: [[[a * T - X, b * T - Y], `Ese es todo el recorrido. Falta dividir por ${T}.`]],
+            err: [[[a * T - X, b * T - Y], `Ese es todo el recorrido. Ahora hay que dividir por ${T}.`]],
             por: `Tiene que recorrer ${M(par(a * T - X, b * T - Y))} en ${T} segundos: ${M(par(a - X / T, b - Y / T))} por segundo.`
           })
         },
@@ -317,7 +317,7 @@ return {
           make: (a, b, h, P1, Q, c) => { const e = a * P1 + b * Q - c; return {
             q: `Calculá la distancia de ${M(par(P1, Q))} a la recta ${M(`${rec(a, b)} = ${c}`)}.`, r: F(Math.abs(e), h),
             pistas: ['Reemplazá el punto en el primer miembro y restá el segundo.', `Da ${n(e)}. Tomá el valor absoluto y dividí por ${M(raiz(`${a}² + ${p(b)}²`))}.`],
-            err: [[F(e, h), 'Una distancia no puede ser negativa: falta el valor absoluto.'], [Math.abs(e), 'Falta dividir por el módulo de los coeficientes.'], [F(Math.abs(e + c), h), `Falta restar ${c}.`]].filter(z => (z[0].a ?? z[0]) !== Math.abs(e)|| typeof z[0] === 'number' && e),
+            err: [[F(e, h), 'Una distancia no puede ser negativa: falta el valor absoluto.'], [Math.abs(e), 'Ahora hay que dividir por el módulo de los coeficientes.'], [F(Math.abs(e + c), h), `Ahora hay que restar ${c}.`]].filter(z => (z[0].a ?? z[0]) !== Math.abs(e)|| typeof z[0] === 'number' && e),
             por: `${M(`${f(`|${n(e)}|`, h)}`)}${Math.abs(e) % h === 0 ? `, que es ${Math.abs(e) / h}` : ''}.${e ? '' : ' El punto está en la recta.'}`
           }; }
         },
@@ -326,7 +326,7 @@ return {
           make: (a, b, h, c, d) => ({
             q: `¿Qué distancia hay entre las paralelas ${M(`${rec(a, b)} = ${n(c)}`)} y ${M(`${rec(a, b)} = ${n(d)}`)}?`, r: (d - c) / h,
             pistas: ['Tomá un punto de una y medí hasta la otra.', `Un punto de la primera cumple ${M(`${rec(a, b)} = ${n(c)}`)}. Al restar ${n(d)} queda ${n(c - d)}.`],
-            err: [[d - c, 'Falta dividir por el módulo de los coeficientes.']],
+            err: [[d - c, 'Ahora hay que dividir por el módulo de los coeficientes.']],
             por: M(`${f(d - c, h)} = ${n((d - c) / h)}`) + '.'
           })
         },
@@ -335,7 +335,7 @@ return {
           make: (a, b, h, k) => ({
             q: `¿A qué distancia del origen está la recta ${M(`${y} = ${f(a, b)}${x} + ${k}`)}?`, r: F(b * k, h),
             pistas: [`Multiplicá todo por ${b} y pasá a la forma general.`, `Queda ${M(`${rec(a, -b)} = ${n(-b * k)}`)}. El origen es ${M(par(0, 0))}.`],
-            err: [[k, `${k} es la altura en el eje ${y}. No es el camino perpendicular.`], [F(k, h), `Falta multiplicar por ${b} también el ${k}.`]],
+            err: [[k, `${k} es la altura en el eje ${y}. No es el camino perpendicular.`], [F(k, h), `Ahora hay que multiplicar por ${b} también el ${k}.`]],
             por: `${M(f(b * k, h))}${b * k % h ? '' : `, que es ${b * k / h}`}.`
           })
         },
@@ -363,11 +363,11 @@ return {
     { t: 'parametro', q: `¿Cuál es una dirección de la recta ${M(paramet(4, 1, 2, -7))}?`, ok: 0, ops: [M(par(2, -7)), M(par(4, 1)), M(par(6, -6))], err: { 1: `Ese es un punto: el de ${M(`${t} = 0`)}.`, 2: `Ese es otro punto: el de ${M(`${t} = 1`)}.` } },
     { t: 'parametro', q: `¿Cuál de estos puntos está en ${M(`2${x} + 5${y} = 20`)}?`, ok: 2, ops: [M(par(2, 5)), M(par(4, 2)), M(par(5, 2))], err: { 0: `Da ${M('2 · 2 + 5 · 5 = 29')}. Esos son los coeficientes.`, 1: `Da ${M('2 · 4 + 5 · 2 = 18')}.` } },
     { t: 'escalar', q: '¿Cuándo son perpendiculares dos vectores no nulos?', ok: 1, ops: ['Cuando tienen igual módulo', 'Cuando su producto escalar es 0', 'Cuando uno es el otro por −1'], err: { 0: 'El largo no dice nada del ángulo.', 2: 'Esos son opuestos: tienen la misma dirección.' } },
-    { t: 'escalar', q: `¿Cuánto es ${M(`${par(3, -1)} · ${par(2, 5)}`)}?`, ok: 0, ops: ['1', M(par(6, -5)), '13'], err: { 1: 'Falta sumar los dos productos: el resultado es un número.', 2: 'Cruzaste las coordenadas.' } },
+    { t: 'escalar', q: `¿Cuánto es ${M(`${par(3, -1)} · ${par(2, 5)}`)}?`, ok: 0, ops: ['1', M(par(6, -5)), '13'], err: { 1: 'Ahora hay que sumar los dos productos: el resultado es un número.', 2: 'Cruzaste las coordenadas.' } },
     { t: 'cruce', q: 'Los caminos de dos barcos se cruzan. ¿Chocan?', ok: 2, ops: ['Sí, siempre', 'No, nunca', 'Solo si pasan por el cruce al mismo tiempo'], err: { 0: 'Pueden pasar en momentos distintos.', 1: 'Puede pasar, si llegan a la vez.' } },
     { t: 'cruce', q: '¿Por qué se usan dos letras distintas para buscar el cruce de dos caminos?', ok: 1, ops: ['Porque las rectas son distintas', 'Porque cada uno puede pasar por ahí en otro momento', 'Porque el sistema tiene dos ecuaciones'], err: { 0: 'La razón es el tiempo: cada letra es el reloj de uno.', 2: 'Las dos ecuaciones salen de las dos coordenadas.' } },
     { t: 'distancia', q: '¿Por qué camino se mide la distancia de un punto a una recta?', ok: 0, ops: ['Por el perpendicular a la recta', 'Por el vertical', 'Por cualquiera que llegue a la recta'], err: { 1: 'Solo sirve si la recta es horizontal.', 2: 'Los demás son más largos.' } },
-    { t: 'distancia', q: `¿A qué distancia está ${M(par(0, 0))} de ${M(`6${x} + 8${y} = 30`)}?`, ok: 2, ops: ['30', '5', '3'], err: { 0: `Falta dividir por ${M(`${raiz('6² + 8²')} = 10`)}.`, 1: '5 es donde la recta corta al eje horizontal.' } }
+    { t: 'distancia', q: `¿A qué distancia está ${M(par(0, 0))} de ${M(`6${x} + 8${y} = 30`)}?`, ok: 2, ops: ['30', '5', '3'], err: { 0: `Ahora hay que dividir por ${M(`${raiz('6² + 8²')} = 10`)}.`, 1: '5 es donde la recta corta al eje horizontal.' } }
   ],
 
   examen: [

@@ -50,7 +50,7 @@ return {
           make: (a, b) => ({
             q: `Pasá ${m(pf(a, b))} a grados.`, r: a * 180 / b, u: '°',
             pistas: ['Reemplazá π por 180°.', `Dividí 180 por ${b}.`],
-            err: [[a * 360 / b, 'π son 180°, no 360°.'], [180 / b, `Eso es ${m(pf(1, b))}. Falta multiplicar por ${a}.`]].filter(z => z[0] !== a * 180 / b),
+            err: [[a * 360 / b, 'π son 180°, no 360°.'], [180 / b, `Eso es ${m(pf(1, b))}. Ahora hay que multiplicar por ${a}.`]].filter(z => z[0] !== a * 180 / b),
             por: `${m(`${fr(180, b)}${a > 1 ? ` · ${a}` : ''} = ${a * 180 / b}`)}.`
           })
         },
@@ -115,7 +115,7 @@ return {
         {
           tipo: 'op', ini: [0.4], rnd: () => [azar(2, 9) / 10],
           make: v => ({
-            q: `${m(`${sen}${x} = ${n(v)}`)}. ¿Cuánto vale ${m(`${sen}(${x} + 2π)`)}?`, ok: 0, ops: [n(v), n(-v), 'Falta saber cuánto es ' + x],
+            q: `${m(`${sen}${x} = ${n(v)}`)}. ¿Cuánto vale ${m(`${sen}(${x} + 2π)`)}?`, ok: 0, ops: [n(v), n(-v), 'Ahora hay que saber cuánto es ' + x],
             pistas: ['¿Dónde queda el punto después de una vuelta más?', 'En el mismo lugar.'],
             err: [[1, 'El signo cambia con media vuelta, no con una entera.'], [2, 'No hace falta: una vuelta entera deja el punto donde estaba.']],
             por: 'El período es 2π: el punto vuelve al mismo lugar.'
@@ -406,10 +406,10 @@ return {
     { t: 'radian', q: 'Un arco mide 12 cm y el radio, 4 cm. ¿Cuánto mide el ángulo?', ok: 0, ops: ['3 radianes', '48 radianes', '3°'], err: { 1: 'Se divide el arco por el radio, no se multiplica.', 2: 'Arco sobre radio da radianes, no grados.' } },
     { t: 'seno', q: '¿Cuánto vale cos π?', ok: 1, ops: ['0', '−1', '1'], err: { 0: 'Ese es el seno. El coseno es la abscisa del punto.', 2: 'Después de media vuelta el punto está del lado izquierdo.' } },
     { t: 'seno', q: `Si ${m(`${sen}${x} = 0,8`)}, ¿cuánto vale ${m(`${sen}(−${x})`)}?`, ok: 2, ops: ['0,8', '0,2', '−0,8'], err: { 0: 'Eso le pasa al coseno. La altura cambia de signo.', 1: 'Recorrer para el otro lado lleva a la altura opuesta.' } },
-    { t: 'onda', q: `¿Cuál es el máximo de ${m(`3 ${sen}(5${x}) + 2`)}?`, ok: 1, ops: ['3', '5', '17'], err: { 0: 'Esa es la amplitud. Falta sumar la línea media.', 2: 'El 5 cambia el período, no la altura.' } },
+    { t: 'onda', q: `¿Cuál es el máximo de ${m(`3 ${sen}(5${x}) + 2`)}?`, ok: 1, ops: ['3', '5', '17'], err: { 0: 'Esa es la amplitud. Ahora hay que sumar la línea media.', 2: 'El 5 cambia el período, no la altura.' } },
     { t: 'onda', q: `¿Cuál es el período de ${m(`${sen}(4${x})`)}?`, ok: 0, ops: [m(fr('π', 2)), m('8π'), m('2π')], err: { 1: 'El 4 acorta la onda: se divide, no se multiplica.', 2: 'Ese es el del seno sin el 4.' } },
     { t: 'suma', q: `¿A qué es igual ${m(`${sen}(${al} + ${be})`)}?`, ok: 1, ops: [m(`${sen}${al} + ${sen}${be}`), m(`${sen}${al} ${cos}${be} + ${cos}${al} ${sen}${be}`), m(`${sen}${al} ${sen}${be}`)], err: { 0: 'Probá con 90° y 90°: daría 2, y un seno no pasa de 1.', 2: 'Hay que mezclar senos y cosenos.' } },
-    { t: 'suma', q: `Un ángulo tiene seno 0,6 y coseno 0,8. ¿Cuál es el seno del doble?`, ok: 0, ops: ['0,96', '1,2', '0,48'], err: { 1: 'Un seno no pasa de 1. Duplicar el ángulo no duplica el seno.', 2: 'Falta multiplicar por 2.' } },
+    { t: 'suma', q: `Un ángulo tiene seno 0,6 y coseno 0,8. ¿Cuál es el seno del doble?`, ok: 0, ops: ['0,96', '1,2', '0,48'], err: { 1: 'Un seno no pasa de 1. Duplicar el ángulo no duplica el seno.', 2: 'Ahora hay que multiplicar por 2.' } },
     { t: 'modelo', q: 'Una cantidad va de 10 a 18 y vuelve. ¿Qué amplitud tiene la onda?', ok: 2, ops: ['8', '14', '4'], err: { 0: 'Esa es la distancia entera. La amplitud es la mitad.', 1: 'Esa es la línea media.' } },
     { t: 'modelo', q: 'Algo se repite cada 6 horas. ¿Qué número multiplica a t adentro del coseno?', ok: 1, ops: ['6', m(fr('π', 3)), m('12π')], err: { 0: 'Ese es el período. Adentro va 2π dividido el período.', 2: 'Hay que dividir 2π por 6, no multiplicar.' } },
     { t: 'ecuaciones', q: `¿Cuántas soluciones tiene ${m(`${sen}${x} = 0,4`)} en todos los reales?`, ok: 0, ops: ['Infinitas', 'Dos', 'Una'], err: { 1: 'Esas son las de una vuelta. En cada vuelta se repiten.', 2: 'La calculadora da una, pero hay otra a la misma altura, y además se repiten.' } },

@@ -66,7 +66,7 @@ return {
           make: (v, c, t) => ({
             q: `Una canilla larga ${v} litros por minuto. Cada litro cuesta ${m('$' + c)}. Escribí en tu hoja el costo en función del tiempo. ¿Cuánto cuesta dejarla abierta ${t} minutos?`, r: v * c * t, u: 'pesos',
             pistas: ['Primero, los litros a partir del tiempo. Después, el costo a partir de los litros.', `En ${t} minutos salen ${v * t} litros.`],
-            err: [[v * t, 'Esos son los litros. Falta el costo.'], [c * t, 'Falta pasar los minutos a litros.']],
+            err: [[v * t, 'Esos son los litros. Falta el costo.'], [c * t, 'Ahora hay que pasar los minutos a litros.']],
             por: `La compuesta es ${m(`${c} · ${v}t = ${v * c}t`)}. Con ${t} minutos, ${m(`${v * c} · ${t} = ${n(v * c * t)}`)}.`
           })
         },
@@ -103,7 +103,7 @@ return {
           make: (a, b) => ({
             q: `¿Cuál es la menor entrada que acepta ${m(raiz(`${a}${x}${mas(-b)}`))}?`, r: b / a,
             pistas: ['Lo de adentro tiene que ser mayor o igual que 0.', `Resolvé ${m(`${a}${x}${mas(-b)} = 0`)}.`],
-            err: [[-b / a, 'Revisá el signo: reemplazá y fijate qué queda adentro.'], [b, `Falta dividir por ${a}.`], [0, `Con 0 queda ${n(-b)} adentro de la raíz.`]].filter(z => z[0] !== b / a),
+            err: [[-b / a, 'Revisá el signo: reemplazá y fijate qué queda adentro.'], [b, `Ahora hay que dividir por ${a}.`], [0, `Con 0 queda ${n(-b)} adentro de la raíz.`]].filter(z => z[0] !== b / a),
             por: `${m(`${a}${x} ≥ ${n(b)}`)}, así que ${m(`${x} ≥ ${n(b / a)}`)}. La menor es ${n(b / a)}, que da raíz de 0.`
           })
         },
@@ -161,7 +161,7 @@ return {
           make: (a, b, v) => ({
             q: `${m(`f(${x}) = ${lin(a, b)}`)}. Calculá ${m(`${inv('f')}(${n(a * v + b)})`)}.`, r: v,
             pistas: [`¿Qué entrada tiene salida ${n(a * v + b)}?`, `Resolvé ${m(`${lin(a, b)} = ${n(a * v + b)}`)}.`],
-            err: [[a * (a * v + b) + b, `Aplicaste ${m('f')} otra vez. Hay que volver.`], [a * v, `Falta dividir por ${a}.`]].filter(z => z[0] !== v),
+            err: [[a * (a * v + b) + b, `Aplicaste ${m('f')} otra vez. Hay que volver.`], [a * v, `Ahora hay que dividir por ${a}.`]].filter(z => z[0] !== v),
             por: `${m(`${a}${x} = ${n(a * v)}`)}, así que ${m(`${x} = ${n(v)}`)}. Control: ${m(`f(${n(v)}) = ${n(a * v + b)}`)}.`
           })
         },
@@ -188,7 +188,7 @@ return {
           make: (f, c, k) => ({
             q: `Un flete cobra ${m('$' + n(f))} fijos y ${m('$' + n(c))} por kilómetro. Escribí en tu hoja los kilómetros en función del precio. ¿Cuántos se hicieron si costó ${m('$' + n(f + c * k))}?`, r: k, u: 'km',
             pistas: [`Al precio se le resta primero lo fijo.`, `Queda ${m('$' + n(c * k))}. Dividí por lo que cuesta cada kilómetro.`],
-            err: [[c * k, `Eso es lo que se pagó por los kilómetros. Falta dividir por ${n(c)}.`]],
+            err: [[c * k, `Eso es lo que se pagó por los kilómetros. Ahora hay que dividir por ${n(c)}.`]],
             por: `${m(`${fr(`${n(f + c * k)} − ${n(f)}`, c)} = ${k}`)}.`
           })
         },
