@@ -2,7 +2,7 @@
 CAPS[6] = (() => {
 const f = fr, h = '<i>h</i>', t = '<i>t</i>', d = v => `f ′(${v})`, x2 = pot(x, 2);
 return {
-  num: 6, titulo: 'Ritmo de cambio: la derivada', corto: 'la derivada', neg: true,
+  num: 6, titulo: 'La derivada: ritmo de cambio y optimización', corto: 'la derivada', neg: true,
   mapa: [['instante'], ['derivada'], ['reglas'], ['signo'], ['optimo']],
   fuera: `Quedan fuera la prueba de la regla de ${m('<i>x</i><sup><i>n</i></sup>')} con el binomio de Newton (sección 3, página 79) y la tabla de la raíz cúbica (sección 2.2, página 78): si entran, estudialas del libro.`,
   previo: 'Este capítulo usa <a href="#5/hueco">los límites con 0 sobre 0</a> (capítulo 5). También la pendiente de una recta (Matemática 2, capítulo 6).',
@@ -74,7 +74,7 @@ return {
       ]
     },
     {
-      id: 'derivada', t: 'La derivada y la tangente', sec: 'Sección 2', pag: '76 a 78', antes: ['instante'],
+      id: 'derivada', t: 'Derivada y recta tangente', sec: 'Sección 2', pag: '76 a 78', antes: ['instante'],
       meta: 'Calcular una derivada con la definición, escribir la recta tangente y reconocer dónde no hay derivada.',
       esencial: [
         ['La derivada en un punto es el límite de las pendientes de las secantes.', m(`${d(A)} = lím ${f(`f(${A} + ${h}) − f(${A})`, h)}`) + `, cuando ${h} tiende a 0.`],
@@ -206,7 +206,7 @@ return {
       ]
     },
     {
-      id: 'signo', t: 'Crecer, decrecer y detenerse', sec: 'Sección 4', pag: '80 a 82', antes: ['reglas'],
+      id: 'signo', t: 'Crecimiento, decrecimiento y extremos', sec: 'Sección 4', pag: '80 a 82', antes: ['reglas'],
       meta: 'Usar el signo de la derivada para saber dónde crece una función y encontrar sus máximos y mínimos locales.',
       esencial: [
         ['Donde la derivada es positiva, la función crece. Donde es negativa, decrece.', 'El libro lo admite sin prueba.'],
@@ -271,7 +271,7 @@ return {
       ]
     },
     {
-      id: 'optimo', t: 'Encontrar lo mejor', sec: 'Sección 5', pag: '82 a 84', antes: ['signo'],
+      id: 'optimo', t: 'Problemas de optimización', sec: 'Sección 5', pag: '82 a 84', antes: ['signo'],
       meta: 'Usar la derivada para encontrar el valor que hace máxima o mínima una cantidad.',
       esencial: [
         ['Elegí la variable: qué podés cambiar y entre qué valores.', ''],

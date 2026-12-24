@@ -1,17 +1,17 @@
-// Capítulo 4. Sucesiones y límite
+// Capítulo 4. Límite de sucesiones
 CAPS[4] = (() => {
 const k = N, an = `${A}<sub>${N}</sub>`;
 const puntosDe = (f, h, d = 1) => Array.from({ length: h - d + 1 }, (_, i) => [i + d, f(i + d)]);
 const poli = (a, g, c) => `${a === 1 ? '' : n(a)}${k}${g > 1 ? `<sup>${g}</sup>` : ''}${c ? mas(c) : ''}`;
 return {
-  num: 4, titulo: 'Sucesiones que se acercan: el límite', corto: 'límite de sucesiones', neg: true,
+  num: 4, titulo: 'Límite de sucesiones: series y el número e', corto: 'límite de sucesiones', neg: true,
   mapa: [['limite'], ['cociente', 'serie'], ['tope', 'armonica']],
   fuera: 'Quedan fuera la diferencia de raíces (sección 2, página 51) y la propiedad de encierro (sección 4.2, página 57): si entran, estudialas del libro.',
   pregunta: 'si a Aquiles siempre le queda un tramo por correr, ¿alcanza a la tortuga?',
 
   temas: [
     {
-      id: 'limite', t: 'Tan cerca como se quiera', sec: 'Sección 1', pag: '48 a 50', antes: [],
+      id: 'limite', t: 'Límite de una sucesión', sec: 'Sección 1', pag: '48 a 50', antes: [],
       meta: 'Decir a qué se acerca una sucesión y desde qué lugar está dentro de un margen.',
       esencial: [
         ['Una sucesión tiene límite L si, para cada margen, desde algún lugar todos los términos están a menos de ese margen de L.', 'El margen puede ser tan chico como se quiera.'],
@@ -76,7 +76,7 @@ return {
       ]
     },
     {
-      id: 'cociente', t: 'Calcular límites', sec: 'Sección 2', pag: '50 a 52', antes: ['limite'],
+      id: 'cociente', t: 'Cálculo de límites', sec: 'Sección 2', pag: '50 a 52', antes: ['limite'],
       meta: 'Encontrar el límite de un cociente dividiendo por la mayor potencia del denominador.',
       esencial: [
         ['Si arriba y abajo crecen sin tope, dividí los dos por la mayor potencia del denominador.', 'Lo que queda sobre n tiende a 0.'],
@@ -139,7 +139,7 @@ return {
       ]
     },
     {
-      id: 'serie', t: 'Sumar sin terminar', sec: 'Sección 3', pag: '52 y 53', antes: ['limite'],
+      id: 'serie', t: 'Series: sumas de infinitos términos', sec: 'Sección 3', pag: '52 y 53', antes: ['limite'],
       meta: 'Calcular la suma de una serie geométrica cuando tiene suma.',
       esencial: [
         ['Una suma de infinitos términos se llama serie.', 'Su suma es el límite de las sumas parciales, si existe.'],
@@ -204,7 +204,7 @@ return {
       ]
     },
     {
-      id: 'tope', t: 'Crecer con un tope: el número e', sec: 'Sección 4', pag: '55 a 58', antes: ['cociente'],
+      id: 'tope', t: 'Sucesiones crecientes y acotadas: el número e', sec: 'Sección 4', pag: '55 a 58', antes: ['cociente'],
       meta: 'Reconocer cuándo una sucesión creciente tiene límite y qué es el número e.',
       esencial: [
         ['Si una sucesión nunca baja y no pasa de cierto número, tiene límite.', 'Lo mismo si nunca sube y no baja de cierto número. El libro lo admite sin prueba.'],
@@ -270,7 +270,7 @@ return {
       ]
     },
     {
-      id: 'armonica', t: 'Que se achiquen no alcanza', sec: 'Subsección 3.1', pag: '54', antes: ['serie'],
+      id: 'armonica', t: 'La serie armónica', sec: 'Subsección 3.1', pag: '54', antes: ['serie'],
       meta: 'Entender por qué una serie puede no tener suma aunque sus términos tiendan a 0.',
       esencial: [
         ['Para que una serie tenga suma, los términos tienen que tender a 0.', 'Si no, siempre se agrega algo que no se achica.'],

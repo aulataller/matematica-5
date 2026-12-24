@@ -1,4 +1,4 @@
-// Capítulo 13. Decidir con probabilidades
+// Capítulo 13. Valor esperado y muestreo
 CAPS[13] = (() => {
 const f = fr, M = m, $ = v => (v < 0 ? '−' : '') + '$' + n(Math.abs(v)), p_ = '<i>p</i>', z_ = '<i>z</i>';
 const Z = { 0: .5, .5: .6915, 1: .8413, 1.5: .9332, 1.64: .9495, 1.9: .9713, 1.96: .975, 2: .9772, 2.1: .9821, 2.5: .9938, 3: .9987, 3.5: .9998 };
@@ -8,7 +8,7 @@ const ENC = [[256, 6.25], [400, 5], [625, 4], [1600, 2.5], [2500, 2], [10000, 1]
 // Un segmento con su punto, en porcentaje (de 35 a 65)
 const seg = (y, c, w, cl) => { const X = v => 20 + (v - 35) * 10; return L(X(c - w), y, X(c + w), y, cl || 'gr') + L(X(c - w), y - 4, X(c - w), y + 4) + L(X(c + w), y - 4, X(c + w), y + 4) + C(X(c), y, 4, 'n'); };
 return {
-  num: 13, titulo: 'Decidir con probabilidades: juegos, seguros y encuestas', corto: 'decidir con probabilidades', neg: true,
+  num: 13, titulo: 'Valor esperado y muestreo: juegos, seguros y encuestas', corto: 'valor esperado y muestreo', neg: true,
   mapa: [['esperado'], ['riesgo'], ['margen', 'azar'], ['mitad', 'errores']],
   fuera: `Queda fuera la prueba con letras de que duplicar la apuesta no da ganancia (sección 2, página 159): si entra, estudiala del libro.`,
   previo: 'Este capítulo usa la media y el desvío de una cantidad de éxitos y la tabla de la normal (capítulo 12).',
@@ -16,7 +16,7 @@ return {
 
   temas: [
     {
-      id: 'esperado', t: 'Cuánto se gana en promedio', sec: 'Sección 1', pag: '158', antes: [],
+      id: 'esperado', t: 'Valor esperado', sec: 'Sección 1', pag: '158', antes: [],
       meta: 'Calcular el valor esperado y decidir si un juego es justo.',
       esencial: [
         ['El valor esperado es el promedio a la larga.', 'Puede ser un número que nunca sale en una sola jugada.'],
@@ -81,7 +81,7 @@ return {
       ]
     },
     {
-      id: 'riesgo', t: 'El promedio no es todo', sec: 'Sección 2', pag: '158 a 160', antes: ['esperado'],
+      id: 'riesgo', t: 'Valor esperado y riesgo', sec: 'Sección 2', pag: '158 a 160', antes: ['esperado'],
       meta: 'Comparar decisiones mirando el promedio y también lo peor que puede pasar.',
       esencial: [
         ['El promedio manda si la decisión se repite muchas veces y ninguna pérdida es grave.', 'Es el caso de una compañía de seguros.'],
@@ -212,7 +212,7 @@ return {
       ]
     },
     {
-      id: 'mitad', t: 'Más no siempre es mejor', sec: 'Sección 3.1', pag: '162 y 163', antes: ['margen'],
+      id: 'mitad', t: 'Tamaño y elección de la muestra', sec: 'Sección 3.1', pag: '162 y 163', antes: ['margen'],
       meta: 'Decidir a cuántas personas preguntar y reconocer cuándo el sorteo falla.',
       esencial: [
         ['Para la mitad del margen hacen falta 4 veces más personas.', `Porque ${M(`${raiz('4<i>n</i>')} = 2${raiz(N)}`)}.`],
@@ -276,7 +276,7 @@ return {
       ]
     },
     {
-      id: 'azar', t: '¿Casualidad o no?', sec: 'Sección 4', pag: '163 y 164', antes: ['riesgo'],
+      id: 'azar', t: 'Prueba de hipótesis', sec: 'Sección 4', pag: '163 y 164', antes: ['riesgo'],
       meta: 'Decidir si un resultado se puede explicar por azar.',
       esencial: [
         ['Fijá el límite antes de mirar los datos.', 'Es común el 5 %.'],
@@ -343,7 +343,7 @@ return {
       ]
     },
     {
-      id: 'errores', t: 'Los dos errores', sec: 'Sección 4.1', pag: '164 y 165', antes: ['azar'],
+      id: 'errores', t: 'Los dos tipos de error', sec: 'Sección 4.1', pag: '164 y 165', antes: ['azar'],
       meta: 'Distinguir falsa alarma de oportunidad perdida y no caer en la trampa de probar muchas veces.',
       esencial: [
         ['Falsa alarma: decir que hay efecto cuando fue azar.', ''],
