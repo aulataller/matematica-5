@@ -7,7 +7,7 @@ const pc = (a, b) => a && b || b < 0 || a < 0 ? `(${cx(a, b)})` : cx(a, b);
 const TER = [[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [12, 5, 13], [9, 12, 15], [15, 8, 17], [8, 15, 17], [12, 16, 20], [24, 7, 25]];
 const P2 = ['Parte real', 'Parte imaginaria'];
 return {
-  num: 10, titulo: 'Números complejos: multiplicar es girar', corto: 'números complejos', neg: true,
+  num: 10, titulo: 'Números complejos: operaciones y ecuaciones', corto: 'números complejos', neg: true,
   mapa: [['operar'], ['plano', 'ecuaciones'], ['producto'], ['raices']],
   fuera: 'Quedan fuera la prueba del producto con las fórmulas del seno y del coseno de una suma (sección 3, página 130) y el teorema fundamental del álgebra (sección 4, página 132): si entran, estudialos del libro.',
   previo: 'Este capítulo usa el <a href="#7/vector">módulo de un vector</a> (capítulo 7), el seno y el coseno de cualquier ángulo (capítulo 3) y la fórmula resolvente (Matemática 3, capítulo 7).',
@@ -15,7 +15,7 @@ return {
 
   temas: [
     {
-      id: 'operar', t: 'Un número nuevo', sec: 'Sección 1', pag: '126 y 127', antes: [],
+      id: 'operar', t: 'Números complejos y operaciones', sec: 'Sección 1', pag: '126 y 127', antes: [],
       meta: `Sumar, multiplicar y dividir números complejos.`,
       esencial: [
         [`${i_} es un número que cumple ${M(`${pot(i_, 2)} = −1`)}.`, 'Las demás reglas de la suma y del producto siguen valiendo.'],
@@ -165,7 +165,7 @@ return {
       ]
     },
     {
-      id: 'ecuaciones', t: 'Ecuaciones con todas sus soluciones', sec: 'Sección 4', pag: '131 y 132', antes: ['operar'],
+      id: 'ecuaciones', t: 'Ecuaciones con soluciones complejas', sec: 'Sección 4', pag: '131 y 132', antes: ['operar'],
       meta: 'Resolver ecuaciones cuadráticas con discriminante negativo.',
       esencial: [
         ['Un número negativo tiene dos raíces cuadradas complejas.', `Las de −16 son ${M(`4${i_}`)} y ${M(`−4${i_}`)}.`],

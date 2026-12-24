@@ -7,7 +7,7 @@ const con = (l, k) => k ? pot(`(${l}${mas(-k)})`, 2) : pot(l, 2);
 const E = (p1, p2, s = '+') => `${f(x2, p1)} ${s} ${f(y2, p2)} = 1`;
 const cz = (k, l) => (k === 1 ? '' : k) + l;
 return {
-  num: 9, titulo: 'Elipse e hipérbola: sumar y restar distancias', corto: 'elipse e hipérbola', neg: true,
+  num: 9, titulo: 'Elipse e hipérbola: focos, ecuaciones y cónicas', corto: 'elipse e hipérbola', neg: true,
   mapa: [['hilo'], ['ecuacion', 'focos'], ['hiperbola'], ['conicas']],
   fuera: 'Quedan fuera las deducciones de las ecuaciones con raíces (secciones 1.1 y 3, páginas 113 y 118) y la hipérbola <span class="m"><i>xy</i> = <i>k</i></span> con los ejes girados (sección 3.1, página 120): si entran, estudialas del libro.',
   previo: 'Este capítulo usa <a href="#8/circ">completar cuadrados</a> (capítulo 8), Pitágoras y las asíntotas (capítulo 5).',
@@ -15,7 +15,7 @@ return {
 
   temas: [
     {
-      id: 'hilo', t: 'Una elipse con un hilo', sec: 'Sección 1', pag: '112 a 114', antes: [],
+      id: 'hilo', t: 'La elipse', sec: 'Sección 1', pag: '112 a 114', antes: [],
       meta: 'Reconocer una elipse por la suma de distancias y relacionar sus semiejes con los focos.',
       esencial: [
         ['En todos los puntos de una elipse, las distancias a los dos focos suman lo mismo.', 'Es el largo del hilo.'],
@@ -90,7 +90,7 @@ return {
       ]
     },
     {
-      id: 'ecuacion', t: 'La ecuación de la elipse', sec: 'Sección 1.1', pag: '113 y 114', antes: ['hilo'],
+      id: 'ecuacion', t: 'Ecuación de la elipse', sec: 'Sección 1.1', pag: '113 y 114', antes: ['hilo'],
       meta: 'Leer en la ecuación los semiejes, los focos y el centro, y escribirla a partir de esos datos.',
       esencial: [
         [`Con centro en el origen: ${M(E(pot(A, 2), pot(B, 2)))}.`, 'Abajo están los cuadrados de los semiejes.'],
@@ -165,7 +165,7 @@ return {
       ]
     },
     {
-      id: 'focos', t: 'De un foco al otro', sec: 'Sección 2', pag: '115 a 117', antes: ['hilo'],
+      id: 'focos', t: 'Propiedad de los focos de la elipse', sec: 'Sección 2', pag: '115 a 117', antes: ['hilo'],
       meta: 'Usar que lo que sale de un foco se refleja hacia el otro.',
       esencial: [
         ['Lo que sale de un foco y se refleja en la elipse pasa por el otro foco.', 'No importa para qué lado salga.'],

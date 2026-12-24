@@ -4,7 +4,7 @@ const f = fr, t = '<i>t</i>', s = '<i>s</i>', y = '<i>y</i>', u = vec('u'), v = 
 const paramet = (a, b, c, d, l = t) => `${par(a, b)} + ${l}${par(c, d)}`;
 const TER = [[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13], [8, 15, 17]];
 return {
-  num: 7, titulo: 'Vectores y rectas: moverse con coordenadas', corto: 'vectores y rectas', neg: true,
+  num: 7, titulo: 'Vectores y rectas: ángulos y distancias', corto: 'vectores y rectas', neg: true,
   mapa: [['vector'], ['parametro', 'escalar'], ['cruce', 'distancia']],
   fuera: 'Quedan fuera la prueba del paralelogramo de los puntos medios (sección 1.1, página 90) y la deducción de la fórmula de la distancia (sección 4, página 97): si entran, estudialas del libro.',
   previo: 'Este capítulo usa la distancia entre dos puntos con coordenadas (Matemática 3, capítulo 8) y la recta con su pendiente (Matemática 2, capítulo 6).',
@@ -12,7 +12,7 @@ return {
 
   temas: [
     {
-      id: 'vector', t: 'Desplazamientos', sec: 'Sección 1', pag: '89 a 91', antes: [],
+      id: 'vector', t: 'Vectores en el plano', sec: 'Sección 1', pag: '89 a 91', antes: [],
       meta: 'Describir un desplazamiento con un vector, sumar vectores y calcular su módulo.',
       esencial: [
         ['Un vector es un par que dice cuánto se avanza y cuánto se sube.', `${M(par(5, -2))}: 5 a la derecha y 2 hacia abajo.`],
@@ -86,7 +86,7 @@ return {
       ]
     },
     {
-      id: 'parametro', t: 'Una recta con un punto y una dirección', sec: 'Sección 2', pag: '91 y 92', antes: ['vector'],
+      id: 'parametro', t: 'Ecuaciones de la recta', sec: 'Sección 2', pag: '91 y 92', antes: ['vector'],
       meta: 'Escribir una recta con un parámetro y pasar de una forma a otra.',
       esencial: [
         ['Una recta queda determinada por un punto y una dirección.', `Se parte del punto y se avanza ${t} veces el vector.`],
@@ -226,7 +226,7 @@ return {
       ]
     },
     {
-      id: 'cruce', t: 'Cruzarse no es encontrarse', sec: 'Sección 2.1', pag: '92 y 93', antes: ['parametro'],
+      id: 'cruce', t: 'Intersección de dos trayectorias', sec: 'Sección 2.1', pag: '92 y 93', antes: ['parametro'],
       meta: 'Encontrar dónde se cruzan dos caminos y decidir si los móviles se encuentran.',
       esencial: [
         ['Cada móvil tiene su propio reloj.', `Usá ${t} para uno y ${s} para el otro.`],
@@ -290,7 +290,7 @@ return {
       ]
     },
     {
-      id: 'distancia', t: 'La distancia a una recta', sec: 'Sección 4', pag: '96 a 98', antes: ['escalar'],
+      id: 'distancia', t: 'Distancia de un punto a una recta', sec: 'Sección 4', pag: '96 a 98', antes: ['escalar'],
       meta: 'Calcular la distancia de un punto a una recta por el camino más corto.',
       esencial: [
         ['El camino más corto es el perpendicular a la recta.', 'Cualquier otro es la hipotenusa de un triángulo rectángulo.'],

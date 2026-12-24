@@ -1,14 +1,14 @@
 // Capítulo 1. Funciones por partes
 CAPS[1] = (() => {
 return {
-  num: 1, titulo: 'Funciones por partes: reglas que cambian', corto: 'funciones por partes', neg: true,
+  num: 1, titulo: 'Funciones por partes: valor absoluto y parte entera', corto: 'funciones por partes', neg: true,
   mapa: [['partes'], ['salto', 'modulo'], ['entera', 'distancias']],
   fuera: 'Quedan fuera el redondeo con parte entera (sección 4.1, página 14) y los problemas de tarifas con tres tramos (página 10): si entran, estudialos del libro.',
   pregunta: 'si pasar de cierto sueldo hace pagar un impuesto, ¿conviene siempre aceptar un aumento?',
 
   temas: [
     {
-      id: 'partes', t: 'Una regla para cada tramo', sec: 'Sección 1', pag: '7 y 8', antes: [],
+      id: 'partes', t: 'Funciones definidas por partes', sec: 'Sección 1', pag: '7 y 8', antes: [],
       meta: 'Calcular salidas y entradas de una función que cambia de regla.',
       esencial: [
         ['Una función por partes tiene su dominio dividido en tramos, con una regla en cada uno.', 'Sigue siendo una sola función: cada entrada está en un solo tramo y tiene una sola salida.'],
@@ -74,7 +74,7 @@ return {
       ]
     },
     {
-      id: 'salto', t: 'Cuando hay un salto', sec: 'Sección 2', pag: '8 a 10', antes: ['partes'],
+      id: 'salto', t: 'Saltos en una función por partes', sec: 'Sección 2', pag: '8 a 10', antes: ['partes'],
       meta: 'Decidir si dos tramos se unen y medir el salto si no se unen.',
       esencial: [
         ['En la frontera se calculan las dos reglas, también la que no se usa ahí.', 'Si dan lo mismo, los tramos se unen. Si dan distinto, hay un salto.'],
@@ -139,7 +139,7 @@ return {
       ]
     },
     {
-      id: 'modulo', t: 'El valor absoluto, por partes', sec: 'Sección 3', pag: '10 y 11', antes: ['partes'],
+      id: 'modulo', t: 'Función valor absoluto', sec: 'Sección 3', pag: '10 y 11', antes: ['partes'],
       meta: 'Escribir sin barras una expresión con valor absoluto y resolver ecuaciones con barras.',
       esencial: [
         [`El valor absoluto deja igual a los positivos y al 0, y cambia el signo de los negativos.`, `${m('|7| = 7')} y ${m('|−7| = 7')}.`],
@@ -204,7 +204,7 @@ return {
       ]
     },
     {
-      id: 'entera', t: 'La parte entera', sec: 'Sección 4', pag: '13 y 14', antes: ['salto'],
+      id: 'entera', t: 'Función parte entera', sec: 'Sección 4', pag: '13 y 14', antes: ['salto'],
       meta: 'Calcular la parte entera, contar grupos completos y saber cuándo hay que redondear hacia arriba.',
       esencial: [
         [`La parte entera ${m(`[${x}]`)} es el mayor entero que no supera a ${x}.`, `${m('[4,7] = 4')} y ${m('[6] = 6')}.`],
@@ -270,7 +270,7 @@ return {
       ]
     },
     {
-      id: 'distancias', t: 'Suma de distancias', sec: 'Subsección 3.1', pag: '11 y 12', antes: ['modulo'],
+      id: 'distancias', t: 'Suma de valores absolutos', sec: 'Subsección 3.1', pag: '11 y 12', antes: ['modulo'],
       meta: 'Escribir una suma de valores absolutos por tramos y leer dónde es mínima.',
       esencial: [
         [`${m(`|${x} − 1| + |${x} − 6|`)} es la distancia a 1 más la distancia a 6.`, 'Pensalo como un punto sobre una ruta.'],

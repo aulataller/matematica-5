@@ -1,4 +1,4 @@
-// Capítulo 11. Dos variables
+// Capítulo 11. Estadística de dos variables
 CAPS[11] = (() => {
 const f = fr, y = '<i>y</i>', M = m, r_ = '<i>r</i>', X4 = [3, 5, 7, 9], Y4 = [10, 9, 5, 4];
 const DX = [[-3, -1, 1, 3], [-2, -1, 1, 2], [-2, 0, 0, 2], [-4, -2, 2, 4]], DY = [[-3, -1, 1, 3], [-4, 0, 1, 3], [-3, -2, 1, 4], [-5, 1, 2, 2], [-2, -2, 1, 3]];
@@ -13,7 +13,7 @@ const casos = [
   ['Quienes usan más el paraguas en el año viven en ciudades con más plantas en la calle.', 2, ['Los paraguas ayudan a las plantas', 'Las plantas hacen comprar paraguas', 'La lluvia hace crecer las dos cosas'], 'Donde llueve más se usa más el paraguas y crecen más plantas.']
 ];
 return {
-  num: 11, titulo: 'Dos variables: cuando una acompaña a la otra', corto: 'dos variables', neg: true,
+  num: 11, titulo: 'Estadística de dos variables: correlación y regresión', corto: 'estadística de dos variables', neg: true,
   mapa: [['nube'], ['corr', 'recta'], ['usar'], ['causa']],
   fuera: `Quedan fuera las pruebas de que la correlación está entre −1 y 1 (sección 2, página 140) y de la mejor pendiente (sección 3, página 142): si entran, estudialas del libro.`,
   previo: 'Este capítulo usa la media, la varianza y el desvío estándar (Matemática 4, capítulo 10) y la recta con su pendiente (Matemática 2, capítulo 6).',
@@ -21,7 +21,7 @@ return {
 
   temas: [
     {
-      id: 'nube', t: 'La nube y su centro', sec: 'Sección 1', pag: '138 y 139', antes: [],
+      id: 'nube', t: 'Nube de puntos y covarianza', sec: 'Sección 1', pag: '138 y 139', antes: [],
       meta: 'Ver en una nube de puntos si dos variables se acompañan y calcular la covarianza.',
       esencial: [
         ['Cada dato es un punto, con una variable en cada eje.', ''],
@@ -84,7 +84,7 @@ return {
       ]
     },
     {
-      id: 'corr', t: 'Un número sin unidad', sec: 'Sección 2', pag: '139 a 141', antes: ['nube'],
+      id: 'corr', t: 'Coeficiente de correlación', sec: 'Sección 2', pag: '139 a 141', antes: ['nube'],
       meta: 'Calcular la correlación e interpretar su valor.',
       esencial: [
         ['La correlación es la covarianza dividida por el producto de los dos desvíos.', M(`${r_} = ${f('covarianza', 'σ<sub><i>x</i></sub> · σ<sub><i>y</i></sub>')}`)],
@@ -158,7 +158,7 @@ return {
       ]
     },
     {
-      id: 'recta', t: 'La recta que mejor sigue a los datos', sec: 'Sección 3', pag: '141 a 143', antes: ['nube'],
+      id: 'recta', t: 'Recta de regresión', sec: 'Sección 3', pag: '141 a 143', antes: ['nube'],
       meta: 'Encontrar la recta de mínimos cuadrados.',
       esencial: [
         ['En cada punto, el error es lo que le falta a la recta en vertical.', 'Dato real menos lo que anticipa la recta.'],
@@ -224,7 +224,7 @@ return {
       ]
     },
     {
-      id: 'usar', t: 'Cuánto explica y hasta dónde', sec: 'Sección 3.1', pag: '143', antes: ['recta'],
+      id: 'usar', t: 'Calidad del ajuste y extrapolación', sec: 'Sección 3.1', pag: '143', antes: ['recta'],
       meta: 'Usar la recta para anticipar, medir cuánto mejora y saber hasta dónde confiar.',
       esencial: [
         [`Para anticipar, reemplazá ${x} en la recta.`, 'El error es el dato real menos lo anticipado.'],
@@ -297,7 +297,7 @@ return {
       ]
     },
     {
-      id: 'causa', t: 'Acompañar no es causar', sec: 'Sección 4', pag: '143 a 145', antes: ['usar'],
+      id: 'causa', t: 'Correlación y causalidad', sec: 'Sección 4', pag: '143 a 145', antes: ['usar'],
       meta: 'Buscar otras explicaciones para una correlación y saber cómo se prueba una causa.',
       esencial: [
         ['Que dos variables se acompañen no prueba que una cause a la otra.', ''],

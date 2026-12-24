@@ -1,10 +1,10 @@
-// Capítulo 2. Componer e invertir
+// Capítulo 2. Composición de funciones y función inversa
 CAPS[2] = (() => {
 const cadena = (l, rot) => { const w = 340 / l.length; return svg(340, 62, l.map(([t, f], i) => R(i * w + 6, 8, w - 44, 30, i % 2 ? 'b' : 'g') + T(i * w + 6 + (w - 44) / 2, 28, t, 'f') + (f ? L(i * w + w - 36, 23, i * w + w + 3, 23).replace('/>', ` ${PUNTA}/>`) + T(i * w + w - 17, 54, f) : '')).join(''), rot); };
 const lin = (a, b) => `${a === 1 ? '' : a === -1 ? '−' : n(a)}${x}${b ? mas(b) : ''}`;
 const inv = f => `${f}<sup>−1</sup>`;
 return {
-  num: 2, titulo: 'Componer e invertir: encadenar y deshacer', corto: 'componer e invertir', neg: true,
+  num: 2, titulo: 'Composición de funciones y función inversa', corto: 'composición de funciones y función inversa', neg: true,
   mapa: [['componer'], ['dominio', 'inversa'], ['grafico'], ['log']],
   fuera: 'Quedan fuera la inversa de una función homográfica (sección 2.2, página 21) y el cambio a base 10 de una exponencial (problemas de la sección 4, página 27): si entran, estudialos del libro.',
   previo: 'Este capítulo usa la idea de <a href="#1/partes">función</a> y dominio (capítulo 1).',
@@ -12,7 +12,7 @@ return {
 
   temas: [
     {
-      id: 'componer', t: 'Una función después de otra', sec: 'Secciones 1 y 1.1', pag: '18 y 19', antes: [],
+      id: 'componer', t: 'Composición de funciones', sec: 'Secciones 1 y 1.1', pag: '18 y 19', antes: [],
       meta: 'Aplicar dos funciones, una después de la otra, y escribir la fórmula de la compuesta.',
       esencial: [
         [`Componer es aplicar una función y, a lo que sale, aplicarle otra.`, `Si primero va ${m('f')} y después ${m('g')}, se escribe ${m(`g(f(${x}))`)}, o ${m(`(g ∘ f)(${x})`)}.`],
@@ -133,7 +133,7 @@ return {
       ]
     },
     {
-      id: 'inversa', t: 'Deshacer lo hecho', sec: 'Sección 2', pag: '20 a 22', antes: ['componer'],
+      id: 'inversa', t: 'Función inversa', sec: 'Sección 2', pag: '20 a 22', antes: ['componer'],
       meta: 'Decidir si una función se puede deshacer y encontrar su inversa.',
       esencial: [
         ['La inversa va de la salida a la entrada.', `Si ${m('f(3) = 11')}, entonces ${m(`${inv('f')}(11) = 3`)}.`],

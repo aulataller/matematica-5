@@ -8,7 +8,7 @@ const des = (D, E, G) => `${x2} + ${y2}` + [[D, x], [E, y], [G, '']].map(([k, l]
 const aro = (a, b, r) => Array.from({ length: 73 }, (_, i) => [a + r * Math.cos(i * Math.PI / 36), b + r * Math.sin(i * Math.PI / 36)]);
 const arco = (a, b, r, g1, g2) => Array.from({ length: 41 }, (_, i) => { const g = (g1 + (g2 - g1) * i / 40) * Math.PI / 180; return [a + r * Math.cos(g), b + r * Math.sin(g)]; });
 return {
-  num: 8, titulo: 'Circunferencia y parábola: cuando una recta las encuentra', corto: 'circunferencia y parábola', neg: true,
+  num: 8, titulo: 'Circunferencia y parábola: ecuaciones e intersecciones', corto: 'circunferencia y parábola', neg: true,
   mapa: [['circ'], ['recta', 'faros'], ['foco'], ['tangente']],
   fuera: 'Quedan fuera los puntos que están al doble de distancia de uno que de otro (sección 1.1, página 102): si entran, estudialos del libro. En el primer tema tenés el video.',
   previo: 'Este capítulo usa <a href="#7/distancia">la distancia de un punto a una recta</a> (capítulo 7). También completar cuadrados y el discriminante (Matemática 3, capítulo 7).',
@@ -16,7 +16,7 @@ return {
 
   temas: [
     {
-      id: 'circ', t: 'Una circunferencia escondida', sec: 'Sección 1', pag: '101 a 103', antes: [],
+      id: 'circ', t: 'Ecuación de la circunferencia', sec: 'Sección 1', pag: '101 a 103', antes: [],
       meta: 'Encontrar el centro y el radio en una ecuación desarrollada.',
       esencial: [
         [`${M(`(${x} − ${A})<sup>2</sup> + (${y} − ${B})<sup>2</sup> = <i>r</i><sup>2</sup>`)} es la circunferencia de centro ${M(par(A, B))} y radio <i>r</i>.`, 'Es Pitágoras: todos los puntos a distancia <i>r</i> del centro.'],
@@ -145,7 +145,7 @@ return {
       ]
     },
     {
-      id: 'faros', t: 'Ubicarse con distancias', sec: 'Sección 3', pag: '104 a 106', antes: ['circ'],
+      id: 'faros', t: 'Intersección de circunferencias', sec: 'Sección 3', pag: '104 a 106', antes: ['circ'],
       meta: 'Encontrar un punto a partir de sus distancias a otros tres.',
       esencial: [
         ['Cada distancia da una circunferencia.', 'El punto está en todas a la vez.'],
