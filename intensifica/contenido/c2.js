@@ -6,7 +6,7 @@ const inv = f => `${f}<sup>−1</sup>`;
 return {
   num: 2, titulo: 'Composición de funciones y función inversa', corto: 'composición de funciones y función inversa', neg: true,
   mapa: [['componer'], ['dominio', 'inversa'], ['grafico'], ['log']],
-  fuera: 'Quedan fuera la inversa de una función homográfica (sección 2.2, página 21) y el cambio a base 10 de una exponencial (problemas de la sección 4, página 27): si entran, estudialos del libro.',
+  fuera: 'Quedan fuera la inversa de una función homográfica (sección 2.2, página 23) y el cambio a base 10 de una exponencial (problemas de la sección 4, página 29): si entran, estudialos del libro.',
   previo: 'Este capítulo usa la idea de <a href="#1/partes">función</a> y dominio (capítulo 1).',
   pregunta: 'un descuento y un impuesto, ¿dan lo mismo en cualquier orden?',
 
@@ -78,7 +78,7 @@ return {
       ]
     },
     {
-      id: 'dominio', t: 'Qué entradas sirven', sec: 'Sección 1.2', pag: '19 y 20', antes: ['componer'],
+      id: 'dominio', t: 'Qué entradas sirven', sec: 'Sección 1.2', pag: '20', antes: ['componer'],
       meta: 'Encontrar el dominio de una función compuesta.',
       esencial: [
         ['Una entrada sirve si pasa los dos controles.', 'La primera función la tiene que aceptar, y la segunda tiene que aceptar lo que sale de la primera.'],
@@ -133,7 +133,7 @@ return {
       ]
     },
     {
-      id: 'inversa', t: 'Función inversa', sec: 'Sección 2', pag: '20 a 22', antes: ['componer'],
+      id: 'inversa', t: 'Función inversa', sec: 'Sección 2', pag: '20 a 23', antes: ['componer'],
       meta: 'Decidir si una función se puede deshacer y encontrar su inversa.',
       esencial: [
         ['La inversa va de la salida a la entrada.', `Si ${m('f(3) = 11')}, entonces ${m(`${inv('f')}(11) = 3`)}.`],
@@ -200,7 +200,7 @@ return {
       ]
     },
     {
-      id: 'grafico', t: 'El gráfico de la inversa', sec: 'Sección 3', pag: '22 a 24', antes: ['inversa'],
+      id: 'grafico', t: 'El gráfico de la inversa', sec: 'Sección 3', pag: '24 a 26', antes: ['inversa'],
       meta: 'Obtener el gráfico de la inversa y elegir una parte del dominio cuando no hay inversa.',
       esencial: [
         [`Si (2; 7) está en el gráfico de ${m('f')}, (7; 2) está en el de ${m(inv('f'))}.`, 'Se cambia el orden de las coordenadas.'],
@@ -266,7 +266,7 @@ return {
       ]
     },
     {
-      id: 'log', t: 'El logaritmo deshace la potencia', sec: 'Sección 4', pag: '24 a 27', antes: ['grafico'],
+      id: 'log', t: 'El logaritmo deshace la potencia', sec: 'Sección 4', pag: '26 a 29', antes: ['grafico'],
       meta: 'Usar el logaritmo como inversa de la exponencial para averiguar el tiempo.',
       esencial: [
         [`El logaritmo de base ${m('a')} es la inversa de ${m(`${A}<sup>${x}</sup>`)}.`, `${m(`${pot(2, 5)} = 32`)} dice lo mismo que ${m('log<sub>2</sub> 32 = 5')}.`],
