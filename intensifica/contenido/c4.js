@@ -204,7 +204,7 @@ return {
       ]
     },
     {
-      id: 'tope', t: 'Sucesiones crecientes y acotadas: el número e', sec: 'Sección 4', pag: '55 a 58', antes: ['cociente'],
+      id: 'tope', t: 'Sucesiones crecientes y acotadas: el número e', sec: 'Sección 4', pag: '55 a 58', antes: ['cociente'],
       meta: 'Reconocer cuándo una sucesión creciente tiene límite y qué es el número e.',
       esencial: [
         ['Si una sucesión nunca baja y no pasa de cierto número, tiene límite.', 'Lo mismo si nunca sube y no baja de cierto número. El libro lo admite sin prueba.'],
