@@ -74,7 +74,7 @@ return {
       ]
     },
     {
-      id: 'salto', t: 'Saltos en una función por partes', sec: 'Sección 2', pag: '8 a 10', antes: ['partes'],
+      id: 'salto', t: 'Saltos en una función por partes', sec: 'Sección 2', pag: '9 y 10', antes: ['partes'],
       meta: 'Decidir si dos tramos se unen y medir el salto si no se unen.',
       esencial: [
         ['En la frontera se calculan las dos reglas, también la que no se usa ahí.', 'Si dan lo mismo, los tramos se unen. Si dan distinto, hay un salto.'],
