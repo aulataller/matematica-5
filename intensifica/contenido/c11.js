@@ -15,13 +15,13 @@ const casos = [
 return {
   num: 11, titulo: 'Estadística de dos variables: correlación y regresión', corto: 'estadística de dos variables', neg: true,
   mapa: [['nube'], ['corr', 'recta'], ['usar'], ['causa']],
-  fuera: `Quedan fuera las pruebas de que la correlación está entre −1 y 1 (sección 2, página 152) y de la mejor pendiente (sección 3, página 154): si entran, estudialas del libro.`,
+  fuera: `Quedan fuera las pruebas de que la correlación está entre −1 y 1 (sección 2, página 157) y de la mejor pendiente (sección 3, página 159): si entran, estudialas del libro.`,
   previo: 'Este capítulo usa la media, la varianza y el desvío estándar (Matemática 4, capítulo 10) y la recta con su pendiente (Matemática 2, capítulo 6).',
   pregunta: 'cuando se venden más helados hay más rescates en el mar. ¿Habría que prohibir los helados?',
 
   temas: [
     {
-      id: 'nube', t: 'Nube de puntos y covarianza', sec: 'Sección 1', pag: '149 y 150', antes: [],
+      id: 'nube', t: 'Nube de puntos y covarianza', sec: 'Sección 1', pag: '154 y 155', antes: [],
       meta: 'Ver en una nube de puntos si dos variables se acompañan y calcular la covarianza.',
       esencial: [
         ['Cada dato es un punto, con una variable en cada eje.', ''],
@@ -84,7 +84,7 @@ return {
       ]
     },
     {
-      id: 'corr', t: 'Coeficiente de correlación', sec: 'Sección 2', pag: '151 a 153', antes: ['nube'],
+      id: 'corr', t: 'Coeficiente de correlación', sec: 'Sección 2', pag: '156 a 158', antes: ['nube'],
       meta: 'Calcular la correlación e interpretar su valor.',
       esencial: [
         ['La correlación es la covarianza dividida por el producto de los dos desvíos.', M(`${r_} = ${f('covarianza', 'σ<sub><i>x</i></sub> · σ<sub><i>y</i></sub>')}`)],
@@ -158,7 +158,7 @@ return {
       ]
     },
     {
-      id: 'recta', t: 'Recta de regresión', sec: 'Sección 3', pag: '153 y 154', antes: ['nube'],
+      id: 'recta', t: 'Recta de regresión', sec: 'Sección 3', pag: '158 y 159', antes: ['nube'],
       meta: 'Encontrar la recta de mínimos cuadrados.',
       esencial: [
         ['En cada punto, el error es lo que le falta a la recta en vertical.', 'Dato real menos lo que anticipa la recta.'],
@@ -224,7 +224,7 @@ return {
       ]
     },
     {
-      id: 'usar', t: 'Calidad del ajuste y extrapolación', sec: 'Sección 3.1', pag: '155', antes: ['recta'],
+      id: 'usar', t: 'Calidad del ajuste y extrapolación', sec: 'Sección 3.1', pag: '160', antes: ['recta'],
       meta: 'Usar la recta para anticipar, medir cuánto mejora y saber hasta dónde confiar.',
       esencial: [
         [`Para anticipar, reemplazá ${x} en la recta.`, 'El error es el dato real menos lo anticipado.'],
@@ -297,7 +297,7 @@ return {
       ]
     },
     {
-      id: 'causa', t: 'Correlación y causalidad', sec: 'Sección 4', pag: '155 a 157', antes: ['usar'],
+      id: 'causa', t: 'Correlación y causalidad', sec: 'Sección 4', pag: '160 a 162', antes: ['usar'],
       meta: 'Buscar otras explicaciones para una correlación y saber cómo se prueba una causa.',
       esencial: [
         ['Que dos variables se acompañen no prueba que una cause a la otra.', ''],

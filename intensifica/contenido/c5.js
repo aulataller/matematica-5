@@ -4,13 +4,13 @@ const sen = 'sen ', cos = 'cos ', x2 = pot(x, 2), f = fr;
 return {
   num: 5, titulo: 'Límite de funciones: asíntotas y continuidad', corto: 'límite de funciones', neg: true,
   mapa: [['hueco'], ['laterales', 'lejos'], ['continua', 'seno']],
-  fuera: 'Quedan fuera los límites con raíces (sección 1.1, página 68) y la prueba del seno sobre el arco con áreas (sección 4, páginas 73 y 74): si entran, estudialos del libro.',
+  fuera: 'Quedan fuera los límites con raíces (sección 1.1, página 71) y la prueba del seno sobre el arco con áreas (sección 4, páginas 77 y 78): si entran, estudialos del libro.',
   previo: 'Este capítulo usa el <a href="#4/limite">límite de una sucesión</a> (capítulo 4), las <a href="#1/salto">funciones por partes</a> (capítulo 1) y los <a href="#3/radian">radianes</a> (capítulo 3).',
   pregunta: 'si subís y bajás un cerro por el mismo sendero, ¿hay un punto por el que pasaste a la misma hora los dos días?',
 
   temas: [
     {
-      id: 'hueco', t: 'Límite de una función en un punto', sec: 'Sección 1', pag: '67 a 69', antes: [],
+      id: 'hueco', t: 'Límite de una función en un punto', sec: 'Sección 1', pag: '70 a 72', antes: [],
       meta: 'Encontrar el límite de una función en un punto, aunque ahí no exista.',
       esencial: [
         ['El límite dice a qué se acercan las salidas cuando la entrada se acerca a un valor, por los dos lados.', 'No mira qué pasa justo en ese valor.'],
@@ -76,7 +76,7 @@ return {
       ]
     },
     {
-      id: 'laterales', t: 'Límites laterales', sec: 'Sección 2', pag: '69 y 70', antes: ['hueco'],
+      id: 'laterales', t: 'Límites laterales', sec: 'Sección 2', pag: '72 y 73', antes: ['hueco'],
       meta: 'Comparar los límites por izquierda y por derecha, y reconocer asíntotas verticales.',
       esencial: [
         ['El límite por la izquierda mira solo las entradas menores. El de la derecha, solo las mayores.', `Se escriben con ${m(`${x} → a<sup>−</sup>`)} y ${m(`${x} → a<sup>+</sup>`)}.`],
@@ -141,7 +141,7 @@ return {
       ]
     },
     {
-      id: 'lejos', t: 'Límites en el infinito y asíntotas', sec: 'Sección 3', pag: '71 a 73', antes: ['hueco'],
+      id: 'lejos', t: 'Límites en el infinito y asíntotas', sec: 'Sección 3', pag: '74 a 76', antes: ['hueco'],
       meta: 'Ver qué hace una función cuando la entrada crece sin tope y encontrar sus asíntotas.',
       esencial: [
         ['Se trabaja como con las sucesiones: dividí arriba y abajo por la mayor potencia del denominador.', ''],
@@ -206,7 +206,7 @@ return {
       ]
     },
     {
-      id: 'continua', t: 'Funciones continuas', sec: 'Sección 5', pag: '75 a 77', antes: ['laterales'],
+      id: 'continua', t: 'Funciones continuas', sec: 'Sección 5', pag: '78 a 80', antes: ['laterales'],
       meta: 'Decidir si una función es continua y usarlo para asegurar que una ecuación tiene solución.',
       esencial: [
         ['Una función es continua en un punto si existe ahí, tiene límite y los dos números coinciden.', ''],
@@ -272,7 +272,7 @@ return {
       ]
     },
     {
-      id: 'seno', t: 'Límite del seno sobre el arco', sec: 'Sección 4', pag: '73 y 74', antes: ['lejos'],
+      id: 'seno', t: 'Límite del seno sobre el arco', sec: 'Sección 4', pag: '77 y 78', antes: ['lejos'],
       meta: `Usar que el seno de un ángulo chico y el ángulo se parecen.`,
       esencial: [
         [`Con ${x} en radianes, ${m(f(`${sen}${x}`, x))} tiende a 1 cuando ${x} tiende a 0.`, `Al reemplazar queda 0 sobre 0, y no hay nada para factorizar.`],
