@@ -9,13 +9,13 @@ const cz = (k, l) => (k === 1 ? '' : k) + l;
 return {
   num: 9, titulo: 'Elipse e hipérbola: focos, ecuaciones y cónicas', corto: 'elipse e hipérbola', neg: true,
   mapa: [['hilo'], ['ecuacion', 'focos'], ['hiperbola'], ['conicas']],
-  fuera: 'Quedan fuera las deducciones de las ecuaciones con raíces (secciones 1.1 y 3, páginas 128 y 135) y la hipérbola <span class="m"><i>xy</i> = <i>k</i></span> con los ejes girados (sección 3.1, página 136): si entran, estudialas del libro.',
+  fuera: 'Quedan fuera las deducciones de las ecuaciones con raíces (secciones 1.1 y 3, páginas 133, 138 y 139) y la hipérbola <span class="m"><i>xy</i> = <i>k</i></span> con los ejes girados (sección 3.1, página 141): si entran, estudialas del libro.',
   previo: 'Este capítulo usa <a href="#8/circ">completar cuadrados</a> (capítulo 8), Pitágoras y las asíntotas (capítulo 5).',
   pregunta: '¿dónde tienen que pararse dos personas en una sala de techo curvo para oírse en voz muy baja?',
 
   temas: [
     {
-      id: 'hilo', t: 'La elipse', sec: 'Sección 1', pag: '127 a 129', antes: [],
+      id: 'hilo', t: 'La elipse', sec: 'Sección 1', pag: '132 a 134', antes: [],
       meta: 'Reconocer una elipse por la suma de distancias y relacionar sus semiejes con los focos.',
       esencial: [
         ['En todos los puntos de una elipse, las distancias a los dos focos suman lo mismo.', 'Es el largo del hilo.'],
@@ -90,7 +90,7 @@ return {
       ]
     },
     {
-      id: 'ecuacion', t: 'Ecuación de la elipse', sec: 'Sección 1.1', pag: '128 y 129', antes: ['hilo'],
+      id: 'ecuacion', t: 'Ecuación de la elipse', sec: 'Sección 1.1', pag: '133 y 134', antes: ['hilo'],
       meta: 'Leer en la ecuación los semiejes, los focos y el centro, y escribirla a partir de esos datos.',
       esencial: [
         [`Con centro en el origen: ${M(E(pot(A, 2), pot(B, 2)))}.`, 'Abajo están los cuadrados de los semiejes.'],
@@ -165,7 +165,7 @@ return {
       ]
     },
     {
-      id: 'focos', t: 'Propiedad de los focos de la elipse', sec: 'Sección 2', pag: '130 a 133', antes: ['hilo'],
+      id: 'focos', t: 'Propiedad de los focos de la elipse', sec: 'Sección 2', pag: '135 a 137', antes: ['hilo'],
       meta: 'Usar que lo que sale de un foco se refleja hacia el otro.',
       esencial: [
         ['Lo que sale de un foco y se refleja en la elipse pasa por el otro foco.', 'No importa para qué lado salga.'],
@@ -229,7 +229,7 @@ return {
       ]
     },
     {
-      id: 'hiperbola', t: 'La hipérbola', sec: 'Sección 3', pag: '134 a 136', antes: ['ecuacion'],
+      id: 'hiperbola', t: 'La hipérbola', sec: 'Sección 3', pag: '137 a 140', antes: ['ecuacion'],
       meta: 'Reconocer una hipérbola por la diferencia de distancias y encontrar vértices, focos y asíntotas.',
       esencial: [
         ['En todos los puntos de una hipérbola, las distancias a los focos se diferencian en lo mismo.', 'Tiene dos ramas: en cada una queda más cerca un foco.'],
@@ -303,7 +303,7 @@ return {
       ]
     },
     {
-      id: 'conicas', t: 'Reconocer las cónicas', sec: 'Sección 4', pag: '138 y 139', antes: ['hiperbola'],
+      id: 'conicas', t: 'Reconocer las cónicas', sec: 'Sección 4', pag: '142 y 143', antes: ['hiperbola'],
       meta: 'Decir qué curva es a partir de su ecuación o del corte de un cono.',
       esencial: [
         ['Circunferencia, elipse, parábola e hipérbola son cortes de un cono con un plano que no pasa por el vértice.', 'El libro admite que son las mismas curvas de las distancias.'],
