@@ -133,7 +133,7 @@ return {
       ]
     },
     {
-      id: 'inversa', t: 'Función inversa', sec: 'Sección 2', pag: '21 a 23', antes: ['componer'],
+      id: 'inversa', t: 'Función inversa', sec: 'Sección 2', pag: '21 a 24', antes: ['componer'],
       meta: 'Decidir si una función se puede deshacer y encontrar su inversa.',
       esencial: [
         ['La inversa va de la salida a la entrada.', `Si ${m('f(3) = 11')}, entonces ${m(`${inv('f')}(11) = 3`)}.`],
@@ -266,7 +266,7 @@ return {
       ]
     },
     {
-      id: 'log', t: 'El logaritmo deshace la potencia', sec: 'Sección 4', pag: '27 a 30', antes: ['grafico'],
+      id: 'log', t: 'El logaritmo deshace la potencia', sec: 'Sección 4', pag: '27 a 29', antes: ['grafico'],
       meta: 'Usar el logaritmo como inversa de la exponencial para averiguar el tiempo.',
       esencial: [
         [`El logaritmo de base ${m('a')} es la inversa de ${m(`${A}<sup>${x}</sup>`)}.`, `${m(`${pot(2, 5)} = 32`)} dice lo mismo que ${m('log<sub>2</sub> 32 = 5')}.`],

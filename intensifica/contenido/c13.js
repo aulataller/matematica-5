@@ -10,13 +10,13 @@ const seg = (y, c, w, cl) => { const X = v => 20 + (v - 35) * 10; return L(X(c -
 return {
   num: 13, titulo: 'Valor esperado y muestreo: juegos, seguros y encuestas', corto: 'valor esperado y muestreo', neg: true,
   mapa: [['esperado'], ['riesgo'], ['margen', 'azar'], ['mitad', 'errores']],
-  fuera: `Queda fuera la prueba con letras de que duplicar la apuesta no da ganancia (sección 2, página 176): si entra, estudiala del libro.`,
+  fuera: `Queda fuera la prueba con letras de que duplicar la apuesta no da ganancia (sección 2, página 185): si entra, estudiala del libro.`,
   previo: 'Este capítulo usa la media y el desvío de una cantidad de éxitos y la tabla de la normal (capítulo 12).',
   pregunta: 'una encuesta da 52 % y otra, a la semana, da 50 %. ¿Cambió algo?',
 
   temas: [
     {
-      id: 'esperado', t: 'Valor esperado', sec: 'Sección 1', pag: '175', antes: [],
+      id: 'esperado', t: 'Valor esperado', sec: 'Sección 1', pag: '184', antes: [],
       meta: 'Calcular el valor esperado y decidir si un juego es justo.',
       esencial: [
         ['El valor esperado es el promedio a la larga.', 'Puede ser un número que nunca sale en una sola jugada.'],
@@ -81,7 +81,7 @@ return {
       ]
     },
     {
-      id: 'riesgo', t: 'Valor esperado y riesgo', sec: 'Sección 2', pag: '175 a 177', antes: ['esperado'],
+      id: 'riesgo', t: 'Valor esperado y riesgo', sec: 'Sección 2', pag: '185 y 186', antes: ['esperado'],
       meta: 'Comparar decisiones mirando el promedio y también lo peor que puede pasar.',
       esencial: [
         ['El promedio manda si la decisión se repite muchas veces y ninguna pérdida es grave.', 'Es el caso de una compañía de seguros.'],
@@ -146,7 +146,7 @@ return {
       ]
     },
     {
-      id: 'margen', t: 'El margen de una encuesta', sec: 'Sección 3', pag: '177 y 178', antes: ['riesgo'],
+      id: 'margen', t: 'El margen de una encuesta', sec: 'Sección 3', pag: '187 y 188', antes: ['riesgo'],
       meta: 'Calcular el margen de una encuesta por sorteo y decir qué se puede concluir.',
       esencial: [
         ['Una encuesta pregunta a una parte, la muestra, para saber algo de toda la población.', 'La muestra se elige por sorteo.'],
@@ -212,7 +212,7 @@ return {
       ]
     },
     {
-      id: 'mitad', t: 'Tamaño y elección de la muestra', sec: 'Sección 3.1', pag: '179', antes: ['margen'],
+      id: 'mitad', t: 'Tamaño y elección de la muestra', sec: 'Sección 3.1', pag: '188 y 189', antes: ['margen'],
       meta: 'Decidir a cuántas personas preguntar y reconocer cuándo el sorteo falla.',
       esencial: [
         ['Para la mitad del margen hacen falta 4 veces más personas.', `Porque ${M(`${raiz('4<i>n</i>')} = 2${raiz(N)}`)}.`],
@@ -276,7 +276,7 @@ return {
       ]
     },
     {
-      id: 'azar', t: 'Prueba de hipótesis', sec: 'Sección 4', pag: '180', antes: ['riesgo'],
+      id: 'azar', t: 'Prueba de hipótesis', sec: 'Sección 4', pag: '189 y 190', antes: ['riesgo'],
       meta: 'Decidir si un resultado se puede explicar por azar.',
       esencial: [
         ['Fijá el límite antes de mirar los datos.', 'Es común el 5 %.'],
@@ -343,7 +343,7 @@ return {
       ]
     },
     {
-      id: 'errores', t: 'Los dos tipos de error', sec: 'Sección 4.1', pag: '180 y 181', antes: ['azar'],
+      id: 'errores', t: 'Los dos tipos de error', sec: 'Sección 4.1', pag: '190 y 191', antes: ['azar'],
       meta: 'Distinguir falsa alarma de oportunidad perdida y no caer en la trampa de probar muchas veces.',
       esencial: [
         ['Falsa alarma: decir que hay efecto cuando fue azar.', ''],

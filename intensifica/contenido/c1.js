@@ -3,7 +3,7 @@ CAPS[1] = (() => {
 return {
   num: 1, titulo: 'Funciones por partes: valor absoluto y parte entera', corto: 'funciones por partes', neg: true,
   mapa: [['partes'], ['salto', 'modulo'], ['entera', 'distancias']],
-  fuera: 'Quedan fuera el redondeo con parte entera (sección 4.1, página 14) y los problemas de tarifas con tres tramos (página 10): si entran, estudialos del libro.',
+  fuera: 'Quedan fuera el redondeo con parte entera (sección 4.1, páginas 14 y 15) y los problemas de tarifas con tres tramos (página 10): si entran, estudialos del libro.',
   pregunta: 'si pasar de cierto sueldo hace pagar un impuesto, ¿conviene siempre aceptar un aumento?',
 
   temas: [
@@ -74,7 +74,7 @@ return {
       ]
     },
     {
-      id: 'salto', t: 'Saltos en una función por partes', sec: 'Sección 2', pag: '9 y 10', antes: ['partes'],
+      id: 'salto', t: 'Saltos en una función por partes', sec: 'Sección 2', pag: '8 a 10', antes: ['partes'],
       meta: 'Decidir si dos tramos se unen y medir el salto si no se unen.',
       esencial: [
         ['En la frontera se calculan las dos reglas, también la que no se usa ahí.', 'Si dan lo mismo, los tramos se unen. Si dan distinto, hay un salto.'],
@@ -204,7 +204,7 @@ return {
       ]
     },
     {
-      id: 'entera', t: 'Función parte entera', sec: 'Sección 4', pag: '13 y 14', antes: ['salto'],
+      id: 'entera', t: 'Función parte entera', sec: 'Sección 4', pag: '13 a 15', antes: ['salto'],
       meta: 'Calcular la parte entera, contar grupos completos y saber cuándo hay que redondear hacia arriba.',
       esencial: [
         [`La parte entera ${m(`[${x}]`)} es el mayor entero que no supera a ${x}.`, `${m('[4,7] = 4')} y ${m('[6] = 6')}.`],

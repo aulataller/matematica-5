@@ -11,13 +11,13 @@ const campana = (o) => ejes(Object.assign({ ex: [-3.5, 3.5, 1, v => { const w = 
 return {
   num: 12, titulo: 'Distribución binomial y distribución normal', corto: 'distribución binomial y distribución normal', neg: true,
   mapa: [['media'], ['curva'], ['tres', 'tabla'], ['barras', 'cuando']],
-  fuera: `Quedan fuera las pruebas de la media y la varianza con ${N} pruebas (secciones 1 y 1.1, páginas 166 y 167) y la fórmula de la curva normal (sección 2, página 168): si entran, estudialas del libro.`,
+  fuera: `Quedan fuera las pruebas de la media y la varianza con ${N} pruebas (secciones 1 y 1.1, páginas 173 a 175) y la fórmula de la curva normal (sección 2, página 176): si entran, estudialas del libro.`,
   previo: 'Este capítulo usa la probabilidad de una cantidad exacta de éxitos (Matemática 4, capítulo 12) y estandarizar (Matemática 4, capítulo 10).',
   pregunta: 'tiraste una moneda 100 veces y salieron 60 caras. ¿Está cargada?',
 
   temas: [
     {
-      id: 'media', t: 'Distribución binomial: media y desvío', sec: 'Sección 1', pag: '165 a 167', antes: [],
+      id: 'media', t: 'Distribución binomial: media y desvío', sec: 'Sección 1', pag: '172 a 175', antes: [],
       meta: 'Calcular la media y el desvío de una cantidad de éxitos.',
       esencial: [
         ['Una cantidad es binomial si se cuentan los éxitos de pruebas independientes, todas con la misma probabilidad.', `${N} es la cantidad de pruebas y ${p_}, la probabilidad de éxito.`],
@@ -81,7 +81,7 @@ return {
       ]
     },
     {
-      id: 'curva', t: 'Distribución normal', sec: 'Sección 2', pag: '167 y 168', antes: ['media'],
+      id: 'curva', t: 'Distribución normal', sec: 'Sección 2', pag: '176 y 177', antes: ['media'],
       meta: 'Entender qué representa el área bajo la curva normal y decidir si se parece a una binomial.',
       esencial: [
         ['Con muchas pruebas, las barras de una binomial siguen una misma curva: la normal.', 'Pasa con monedas, dados o tiros libres.'],
@@ -147,7 +147,7 @@ return {
       ]
     },
     {
-      id: 'tres', t: 'Áreas a uno, dos y tres desvíos', sec: 'Sección 2.1', pag: '169 y 170', antes: ['curva'],
+      id: 'tres', t: 'Áreas a uno, dos y tres desvíos', sec: 'Sección 2.1', pag: '177 y 178', antes: ['curva'],
       meta: 'Estimar probabilidades con 1, 2 y 3 desvíos, sin tabla.',
       esencial: [
         ['A menos de 1 desvío de la media está el 68 %.', ''],
@@ -214,7 +214,7 @@ return {
       ]
     },
     {
-      id: 'tabla', t: 'Probabilidades con la tabla normal', sec: 'Sección 3', pag: '170 y 171', antes: ['curva'],
+      id: 'tabla', t: 'Probabilidades con la tabla normal', sec: 'Sección 3', pag: '178 y 179', antes: ['curva'],
       meta: 'Calcular la probabilidad de cualquier intervalo estandarizando y restando áreas.',
       esencial: [
         ['Estandarizá: restá la media y dividí por el desvío.', `Queda ${z_}, el valor medido en desvíos.`],
@@ -281,7 +281,7 @@ return {
       ]
     },
     {
-      id: 'barras', t: 'Aproximación normal de la binomial', sec: 'Sección 3.1', pag: '171', antes: ['tabla'],
+      id: 'barras', t: 'Aproximación normal de la binomial', sec: 'Sección 3.1', pag: '179 y 180', antes: ['tabla'],
       meta: 'Usar la normal para calcular probabilidades de una cantidad de éxitos, empezando en el borde de la barra.',
       esencial: [
         ['Una cantidad de éxitos es un número entero, pero la curva es continua.', `La barra de ${k_} va de ${M(`${k_} − 0,5`)} a ${M(`${k_} + 0,5`)}.`],
@@ -345,7 +345,7 @@ return {
       ]
     },
     {
-      id: 'cuando', t: 'Cuándo usar el modelo normal', sec: 'Sección 4', pag: '172 y 173', antes: ['tres'],
+      id: 'cuando', t: 'Cuándo usar el modelo normal', sec: 'Sección 4', pag: '180 y 181', antes: ['tres'],
       meta: 'Decidir cuándo no corresponde usar la curva normal.',
       esencial: [
         ['Lo que resulta de sumar muchas causas chicas e independientes suele parecerse a una normal.', 'Por ejemplo, los errores de una medición.'],
