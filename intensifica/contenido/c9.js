@@ -438,3 +438,5 @@ CAPS[9].resumen = {
 };
 // Dibujos del resumen: tema y número de tarjeta (desde 0)
 CAPS[9].figs = { hilo: 1, ecuacion: 0, focos: 0, hiperbola: 1, conicas: 1 };
+mover(9, 'hiperbola', 'focos', 'Mover los focos');
+mover(9, 'conicas', 'semiejes', 'Mover los semiejes');

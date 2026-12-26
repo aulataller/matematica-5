@@ -14,7 +14,7 @@ const casos = [
 ];
 return {
   num: 11, titulo: 'Estadística de dos variables: correlación y regresión', corto: 'estadística de dos variables', neg: true,
-  mapa: [['nube'], ['corr', 'recta'], ['usar'], ['causa']],
+  mapa: [['nube'], ['corr', 'recta'], ['usar'], ['causa'], ['enganan']],
   fuera: `Quedan fuera las pruebas de que la correlación está entre −1 y 1 (sección 2, página 162) y de la mejor pendiente (sección 3, páginas 164 y 165): si entran, estudialas del libro.`,
   previo: 'Este capítulo usa la media, la varianza y el desvío estándar (Matemática 4, capítulo 10) y la recta con su pendiente (Matemática 2, capítulo 6).',
   pregunta: 'cuando se venden más helados hay más rescates en el mar. ¿Habría que prohibir los helados?',
@@ -360,6 +360,76 @@ return {
           mirar: ['Propone que la nota baja viene antes.', 'Compara estudiantes parecidos o sortea.']
         }
       ]
+    },
+    {
+      id: 'enganan', t: 'Gráficos y porcentajes que engañan', sec: 'Subsección 4.1', pag: '168', antes: ['causa'],
+      meta: 'Descubrir cuándo un dato verdadero está contado para dar otra impresión.',
+      esencial: [
+        ['Mirá dónde empieza el eje.', 'En un gráfico de barras el ojo compara alturas. Si el eje no empieza en 0, exagera la diferencia.'],
+        ['Un porcentaje necesita su total.', '"Aumentó un 100 %" puede ser pasar de 3 a 6.'],
+        ['Preguntá a cuántos y a quiénes.', '"9 de cada 10" no dice cómo se eligieron.'],
+        ['Mirá desde cuándo se cuenta.', 'Con otro mes de comienzo, la misma serie puede subir o bajar.'],
+        ['Subir y después bajar el mismo porcentaje no deja todo igual.', 'El segundo se calcula sobre otra cantidad.']
+      ],
+      fig: () => { const g = (X0, d, t, h) => T(X0 + 70, 12, t, 'f') + L(X0 + 22, 22, X0 + 22, 132) + L(X0 + 22, 132, X0 + 145, 132) + [['A', 60], ['B', 66]].map(([q, v], i) => R(X0 + 38 + i * 54, 132 - (v - d) * h, 36, (v - d) * h, 'g') + T(X0 + 56 + i * 54, 127 - (v - d) * h, v, 'f') + T(X0 + 56 + i * 54, 148, q)).join('') + T(X0 + 17, 136, d, 'der'); return svg(340, 154, g(6, 58, 'el eje empieza en 58', 11) + g(180, 0, 'el eje empieza en 0', 1.35), 'Dos gráficos con los mismos datos, 60 y 66. En el primero la segunda barra es cuatro veces más alta. En el segundo son casi iguales'); },
+      ejemplo: {
+        t: 'La marca A vendió 60 y la B, 66. En el gráfico de la izquierda, ¿cuántas veces más alta parece B?',
+        pasos: [
+          ['60 − 58 = 2', 'La altura dibujada de A, porque el eje empieza en 58.'],
+          ['66 − 58 = 8', 'La altura dibujada de B.'],
+          [`${f(8, 2)} = 4`, 'B se ve 4 veces más alta.'],
+          [`${f(66, 60)} = 1,1`, 'En verdad B vendió un 10 % más.']
+        ]
+      },
+      cuidado: 'Un gráfico puede engañar con datos verdaderos. Leé los números del eje antes de comparar las barras.',
+      videos: [['por-ciento-de-cuanto', '¿Por ciento de cuánto?']],
+      ej: [
+        {
+          tipo: 'num', ini: [90, 95, 100], rnd: () => { const d = 10 * azar(3, 20), u = azar(1, 5); return [d, d + u, d + u * azar(2, 5)]; },
+          make: (d, a, b) => ({
+            q: `Dos barras muestran ${a} y ${b}, pero el eje empieza en ${d}. ¿Cuántas veces más alta se ve la segunda que la primera?`, r: (b - d) / (a - d),
+            pistas: ['¿Qué altura tiene dibujada cada barra?', `La primera mide ${m(`${a} − ${d} = ${a - d}`)}.`],
+            err: [[b - a, 'Esa es la diferencia. Se pregunta cuántas veces entra una altura en la otra.']].filter(z => z[0] !== (b - d) / (a - d)),
+            por: `Se ven de ${a - d} y ${b - d}: ${m(`${fr(b - d, a - d)} = ${n((b - d) / (a - d))}`)}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [250, 260], rnd: () => { const a = elegir(200, 250, 400, 500), k = azar(2, 9); return [a, a + a * k / 100]; },
+          make: (a, b) => ({
+            q: `Un gráfico recortado muestra que las visitas pasaron de ${a} a ${b} y parecen el triple. ¿Qué porcentaje aumentaron en verdad?`, r: (b - a) * 100 / a, u: '%',
+            pistas: ['¿Cuánto aumentaron?', `Compará ese aumento con ${a}.`],
+            err: [[b - a, `Ese es el aumento en visitas. Falta compararlo con ${a}.`]].filter(z => z[0] !== (b - a) * 100 / a),
+            por: `${m(`${fr(b - a, a)} = ${n((b - a) / a)}`)}: un ${n((b - a) * 100 / a)} %.`
+          })
+        },
+        {
+          tipo: 'num', ini: [20], rnd: () => [elegir(10, 20, 30, 40, 60)],
+          make: k => ({
+            q: `Un precio de $10.000 sube un ${k} % y después baja un ${k} %. ¿En cuánto queda?`, r: 10000 * (1 - k * k / 10000), u: 'pesos',
+            pistas: ['Calculá primero el precio después de la suba.', `Queda en ${m('$' + n(100 * (100 + k)))}. La baja se calcula sobre ese precio.`],
+            err: [[10000, 'La baja se calcula sobre el precio nuevo, que es mayor.']],
+            por: `La baja es de ${m('$' + n(k * (100 + k)))}: más que los ${m('$' + n(100 * k))} que había subido.`
+          })
+        },
+        {
+          tipo: 'op', ini: [0], rnd: () => [azar(0, 4)],
+          make: k => { const l = [
+            ['"Los reclamos subieron un 200 %"', 1, ['¿De qué color es el gráfico?', '¿De cuántos a cuántos?', '¿Quién atiende los reclamos?'], 'Pasar de 1 a 3 también es subir un 200 %.'],
+            ['"El 95 % de quienes respondieron está conforme"', 0, ['¿Cuántos respondieron y cómo se eligieron?', '¿Qué hora era?', '¿Cuánto es el 5 % que falta?'], 'Si solo contestaron 20 clientes fieles, no dice mucho del resto.'],
+            ['"Las ventas crecen desde agosto"', 2, ['¿Cuál es el producto más caro?', '¿Cuántos días tiene agosto?', '¿Qué pasó antes de agosto?'], 'Agosto pudo ser el mes más bajo del año.'],
+            ['"Esta escuela tiene el doble de aprobados que aquella"', 1, ['¿En qué barrio está?', '¿Cuántos estudiantes tiene cada una?', '¿Cuántas aulas usa?'], 'Si tiene el triple de estudiantes, la parte que aprueba es menor.'],
+            ['"Quienes hicieron el curso ganan más"', 2, ['¿Cuántas clases tiene el curso?', '¿El curso es de mañana?', '¿Ya ganaban más antes de hacerlo?'], 'Puede ser que lo hayan hecho quienes ya ganaban más.']][k]; return {
+            q: `Un aviso dice: ${l[0]}. ¿Qué pregunta ayuda más a entenderlo?`, ok: l[1], ops: l[2],
+            pistas: ['¿Qué dato podría cambiar la conclusión?', 'Buscá el total, la muestra o lo que pasaba antes.'],
+            err: [0, 1, 2].filter(i => i !== l[1]).map(i => [i, 'Saber eso no cambia la conclusión. Buscá el dato que no se dice.']), por: l[3]
+          }; }
+        },
+        {
+          tipo: 'txt', q: 'Un producto pasó de 4 a 8 quejas por mes y otro, de 400 a 440. Un diario titula: "Se duplican las quejas del primero". ¿Es verdad? ¿Qué título sería más honesto?',
+          modelo: 'Es verdad, pero el 100 % del primero son solo 4 quejas más, y el 10 % del segundo son 40. Un título más honesto da las cantidades: "El primero pasó de 4 a 8 quejas; el segundo, de 400 a 440".',
+          mirar: ['Reconoce que el dato es verdadero.', 'Agrega las cantidades, no solo el porcentaje.']
+        }
+      ]
     }
   ],
 
@@ -373,7 +443,9 @@ return {
     { t: 'usar', q: 'Los datos van de 10 a 30. ¿Qué es usar la recta para 200?', ok: 1, ops: ['Un error de cuenta', 'Extrapolar', 'Una buena predicción si la correlación es alta'], err: { 0: 'La cuenta se puede hacer. Lo que falta es garantía.', 2: 'La correlación habla solo de los datos que hay.' } },
     { t: 'usar', q: 'La recta anticipa 20 y el dato real es 17. ¿Cuál es el error?', ok: 0, ops: ['−3', '3', '37'], err: { 1: 'El error es el dato real menos el anticipado: da negativo.', 2: 'Se restan, no se suman.' } },
     { t: 'causa', q: 'Dos variables tienen correlación 0,95. ¿Una causa la otra?', ok: 2, ops: ['Sí, porque es muy alta', 'No, nunca', 'Con eso solo no se sabe'], err: { 0: 'Puede haber una tercera variable, aunque la correlación sea altísima.', 1: 'Puede ser que sí. La correlación no alcanza para decidirlo.' } },
-    { t: 'causa', q: '¿Para qué sirve el sorteo en un experimento?', ok: 1, ops: ['Para que sea divertido', 'Para repartir parejo las demás variables', 'Para que los grupos tengan la misma cantidad'], err: { 0: 'Tiene una razón: evita que los grupos se diferencien en otra cosa.', 2: 'Eso se puede lograr sin sorteo.' } }
+    { t: 'causa', q: '¿Para qué sirve el sorteo en un experimento?', ok: 1, ops: ['Para que sea divertido', 'Para repartir parejo las demás variables', 'Para que los grupos tengan la misma cantidad'], err: { 0: 'Tiene una razón: evita que los grupos se diferencien en otra cosa.', 2: 'Eso se puede lograr sin sorteo.' } },
+    { t: 'enganan', q: 'En un gráfico, una barra es el triple de alta que otra. ¿Qué mirás antes de creerlo?', ok: 0, ops: ['En qué número empieza el eje', 'El ancho de las barras', 'El título'], err: { 1: 'Si las barras tienen el mismo ancho, eso no cambia la comparación.', 2: 'El título puede decir cualquier cosa. Los números están en el eje.' } },
+    { t: 'enganan', q: '"Los accidentes en la planta aumentaron un 100 %." ¿Qué falta saber?', ok: 2, ops: ['Nada: es una duplicación enorme', 'Si el porcentaje está bien redondeado', 'De cuántos a cuántos pasaron'], err: { 0: 'Pasar de 1 a 2 también es un 100 %.', 1: 'El redondeo no cambia la idea. Falta el tamaño.' } }
   ],
 
   examen: [
@@ -429,7 +501,11 @@ CAPS[11].resumen = {
   ],
   causa: [
     ['Acompañar no es causar', 'Dos cosas pueden crecer juntas porque una tercera las hace crecer.', 'Calzado y lectura: las dos crecen con la edad.', '', 'También puede ser al revés, o casualidad. Para probar una causa se hace un experimento con sorteo.']
+  ],
+  enganan: [
+    ['El eje recortado', 'En las barras se comparan alturas. Si el eje no empieza en 0, la diferencia parece mayor.', 'De 60 a 66 hay un 10 %. Con el eje desde 58, la segunda barra se ve 4 veces más alta.', '', ''],
+    ['Qué preguntar', 'De cuántos a cuántos, a quiénes se les preguntó y desde cuándo se cuenta.', 'Pasar de 1 a 2 es subir un 100 %.', '', 'Los datos pueden ser verdaderos y la impresión, no.']
   ]
 };
 // Dibujos del resumen: tema y número de tarjeta (desde 0)
-CAPS[11].figs = { nube: 1, corr: 0, recta: 0, usar: 1, causa: 0 };
+CAPS[11].figs = { nube: 1, corr: 0, recta: 0, usar: 1, causa: 0, enganan: 0 };

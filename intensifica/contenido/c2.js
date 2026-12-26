@@ -409,3 +409,4 @@ CAPS[2].resumen = {
 };
 // Dibujos del resumen: tema y número de tarjeta (desde 0)
 CAPS[2].figs = { componer: 0, inversa: 0, grafico: 0, log: 0 };
+mover(2, 'grafico', 'inversa', 'Mover la función y su espejo');
