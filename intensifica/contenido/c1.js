@@ -2,7 +2,7 @@
 CAPS[1] = (() => {
 return {
   num: 1, titulo: 'Funciones por partes: valor absoluto y parte entera', corto: 'funciones por partes', neg: true,
-  mapa: [['partes'], ['salto', 'modulo'], ['entera', 'distancias']],
+  mapa: [['partes'], ['salto', 'modulo'], ['entera', 'distancias'], ['intervalo']],
   fuera: 'Quedan fuera el redondeo con parte entera (sección 4.1, páginas 14 y 15) y los problemas de tarifas con tres tramos (página 10): si entran, estudialos del libro.',
   pregunta: 'si pasar de cierto sueldo hace pagar un impuesto, ¿conviene siempre aceptar un aumento?',
 
@@ -333,6 +333,73 @@ return {
           mirar: ['Junta los dos kioscos de las puntas: suman siempre lo mismo.', 'Explica que solo queda elegir la distancia al del medio.']
         }
       ]
+    },
+    {
+      id: 'intervalo', t: 'Valor absoluto y distancia', sec: 'Subsección 3.2', pag: '12 y 13', antes: ['distancias'],
+      meta: 'Resolver ecuaciones e inecuaciones con un valor absoluto mirando distancias en la recta.',
+      esencial: [
+        [`${m(`|${x} − ${A}|`)} es la distancia de ${x} a ${A}.`, `${m(`|${x} + 5|`)} es ${m(`|${x} − (−5)|`)}: la distancia a −5.`],
+        ['Igual a un número: los dos puntos que están a esa distancia.', 'Uno a cada lado del centro.'],
+        ['Menor que un número: los que están cerca.', 'Es un solo intervalo, con el centro en el medio.'],
+        ['Mayor que un número: los que están lejos.', 'Son dos tramos, uno para cada lado.'],
+        [`Si ${x} tiene un factor, se saca afuera.`, `${m(`|2${x} − 14| = 2 · |${x} − 7|`)}: el doble de la distancia a 7.`]
+      ],
+      fig: () => { const X = v => 20 + (v - 2) * 30, f = (y, t, l) => T(170, y - 16, t, 'f') + L(8, y, 332, y).replace('/>', ` ${PUNTA}/>`) + l.map(([a, b]) => `<line x1="${a === null ? 10 : X(a)}" y1="${y}" x2="${b === null ? 322 : X(b)}" y2="${y}" class="gr" style="stroke-width:5"/>`).join('') + [5, 7, 9].map(v => T(X(v), y + 21, v)).join('') + L(X(7), y - 5, X(7), y + 5); return svg(340, 206, f(32, 'a distancia 2 de 7', []) + C(X(5), 32, 5, 'n') + C(X(9), 32, 5, 'n') + f(102, 'a menos de 2', [[5, 9]]) + C(X(5), 102, 5, 'b') + C(X(9), 102, 5, 'b') + f(172, 'a 2 o más', [[null, 5], [9, null]]) + C(X(5), 172, 5, 'n') + C(X(9), 172, 5, 'n'), 'Tres rectas con centro en 7: los puntos 5 y 9; el intervalo entre 5 y 9; y los dos tramos de afuera'); },
+      ejemplo: {
+        t: `¿Para qué ${x} vale |3${x} + 6| < 12?`,
+        pasos: [
+          [`3 · |${x} + 2| < 12`, 'Sacamos el factor 3 afuera.'],
+          [`|${x} + 2| < 4`, 'Dividimos por 3.'],
+          [`|${x} − (−2)| < 4`, 'Es la distancia a −2: el centro es −2.'],
+          ['de −6 a 2', 'Cuatro para cada lado del centro.'],
+          ['(−6; 2)', 'A menos de 4. Los extremos están justo a 4: no entran.']
+        ]
+      },
+      cuidado: `${m(`|${x}| > 5`)} no es solo ${m(`${x} > 5`)}. También están lejos del 0 los menores que −5.`,
+      videos: [['cerca-y-lejos', 'El valor absoluto mide distancia']],
+      ej: [
+        {
+          tipo: 'num', ini: [9, 5], rnd: () => [azar(-9, 12), azar(2, 8)],
+          make: (a, d) => ({
+            q: `Resolvé ${m(`|${x}${a ? mas(-a) : ''}| = ${d}`)}.`, r: [a - d, a + d], rot: ['Menor', 'Mayor'],
+            pistas: [`¿Distancia a qué número es ${m(`|${x}${a ? mas(-a) : ''}|`)}?`, `Desde ${n(a)}, caminá ${d} para cada lado.`],
+            err: [[[-a - d, -a + d], `Mirá el centro: es el número que hace 0 al valor absoluto, ${n(a)}.`], [[d - a, d + a], `El centro es ${n(a)} y la distancia, ${d}. Están cambiados.`]].filter(z => z[0].join() !== [a - d, a + d].join()),
+            por: `Son los puntos a distancia ${d} de ${n(a)}: ${n(a - d)} y ${n(a + d)}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [3, 5, 6], rnd: () => { let k, a, d; do { k = azar(2, 5); a = azar(-8, 9); d = azar(2, 7); } while (!a || (k === 3 && a === -2)); return [k, a, d]; },
+          make: (k, a, d) => ({
+            q: `La solución de ${m(`|${k}${x}${mas(-k * a)}| < ${k * d}`)} es un intervalo. ¿Cuáles son sus extremos?`, r: [a - d, a + d], rot: ['Desde', 'Hasta'],
+            pistas: [`Sacá el ${k} afuera del valor absoluto.`, `Queda ${m(`|${x}${mas(-a)}| < ${d}`)}.`],
+            err: [[[a - k * d, a + k * d], `Falta dividir ${k * d} por ${k}.`], [[k * (a - d), k * (a + d)], `Esos son los valores de ${m(`${k}${x}`)}. Falta dividir por ${k}.`]],
+            por: `Son los que están a menos de ${d} de ${n(a)}: ${m(`(${n(a - d)}; ${n(a + d)})`)}.`
+          })
+        },
+        {
+          tipo: 'op', ini: [6, 2], rnd: () => { const d = azar(2, 9); return [azar(3, 12), d]; },
+          make: (a, d) => ({
+            q: `¿Cuál es la solución de ${m(`|${x} − ${a}| ≥ ${d}`)}?`, ok: 2, ops: [m(`[${n(a - d)}; ${a + d}]`), m(`[${a + d}; +∞)`), m(`(−∞; ${n(a - d)}] ∪ [${a + d}; +∞)`)],
+            pistas: ['¿Pide los que están cerca o los que están lejos?', `Desde ${a} se puede ir a la derecha y también a la izquierda.`],
+            err: [[0, `Esos están a ${d} o menos. Se piden los que están a ${d} o más.`], [1, `Faltan los de la izquierda: ${n(a - d - 1)} también está a más de ${d} de ${a}.`]],
+            por: `A ${d} o más de ${a}, para los dos lados. Los extremos entran, porque dice "mayor o igual".`
+          })
+        },
+        {
+          tipo: 'num', ini: [4, 20], rnd: () => { const a = azar(-9, 6); return [a, a + 2 * azar(2, 9)]; },
+          make: (u, v) => ({
+            q: `Los números del intervalo ${m(`[${n(u)}; ${n(v)}]`)} se escriben ${m(`|${x} − <i>c</i>| ≤ <i>d</i>`)}. ¿Cuánto valen <i>c</i> y <i>d</i>?`, r: [(u + v) / 2, (v - u) / 2], rot: ['<i>c</i>', '<i>d</i>'],
+            pistas: ['El centro está justo en el medio.', `Es el promedio de ${n(u)} y ${n(v)}. ¿Cuánto hay desde ahí hasta un extremo?`],
+            err: [[[(u + v) / 2, v - u], 'Ese es el largo entero. La distancia va del centro a un extremo: la mitad.']],
+            por: `El centro es ${n((u + v) / 2)} y cada extremo está a ${n((v - u) / 2)}.`
+          })
+        },
+        {
+          tipo: 'txt', q: `${m(`|${x} − 8| < −3`)} y ${m(`|${x} − 8| > −3`)} se resuelven sin hacer cuentas. ¿Cuál es la solución de cada una? ¿Por qué?`,
+          modelo: 'Un valor absoluto es una distancia: nunca es negativo. La primera no tiene solución, porque ninguna distancia es menor que −3. La segunda vale para todos los reales.',
+          mirar: ['Dice que una distancia nunca es negativa.', 'Contesta las dos: ninguna y todos.']
+        }
+      ]
     }
   ],
 
@@ -346,7 +413,9 @@ return {
     { t: 'entera', q: '¿Cuál es la parte entera de −5,1?', ok: 1, ops: ['−5', '−6', '5'], err: { 0: '−5 es mayor que −5,1: ya lo supera.', 2: 'La parte entera de un negativo es negativa.' } },
     { t: 'entera', q: 'Una cochera cobra por hora o fracción. ¿Cuántas horas se pagan por 3 horas justas y por 3 horas y 5 minutos?', ok: 0, ops: ['3 y 4', '4 y 4', '3 y 3'], err: { 1: 'En 3 horas justas no hay ninguna fracción empezada: se pagan 3.', 2: 'Los 5 minutos ya empiezan otra hora, que se paga entera.' } },
     { t: 'distancias', q: `¿Cuánto vale ${m(`|${x} − 2| + |${x} − 10|`)} si ${x} está entre 2 y 10?`, ok: 2, ops: ['Depende del punto', '12', 'Siempre 8'], err: { 0: 'Cuando te alejás de uno, te acercás lo mismo al otro.', 1: 'Las dos distancias arman el tramo de 2 a 10, que mide 8.' } },
-    { t: 'distancias', q: `¿Cuántas reglas hacen falta para escribir ${m(`|${x} + 1| + |${x} − 4|`)} por tramos?`, ok: 0, ops: ['Tres', 'Dos', 'Cuatro'], err: { 1: 'Hay dos cambios de signo, en −1 y en 4. Dejan tres tramos.', 2: 'Dos cortes dividen la recta en tres tramos.' } }
+    { t: 'distancias', q: `¿Cuántas reglas hacen falta para escribir ${m(`|${x} + 1| + |${x} − 4|`)} por tramos?`, ok: 0, ops: ['Tres', 'Dos', 'Cuatro'], err: { 1: 'Hay dos cambios de signo, en −1 y en 4. Dejan tres tramos.', 2: 'Dos cortes dividen la recta en tres tramos.' } },
+    { t: 'intervalo', q: `¿Qué números cumplen ${m(`|${x} − 10| < 3`)}?`, ok: 2, ops: ['Los menores que 13', '7 y 13', 'Los que están entre 7 y 13'], err: { 0: 'El 2 es menor que 13 y está a 8 de 10. Mirá la distancia para los dos lados.', 1: 'Esos dos están justo a distancia 3. Se piden los que están a menos.' } },
+    { t: 'intervalo', q: `${m(`|${x} + 6|`)} es una distancia. ¿De ${x} a qué número?`, ok: 1, ops: ['A 6', 'A −6', 'A 0'], err: { 0: `Con ${m(`${x} = 6`)} da 12, y la distancia de 6 a 6 es 0.`, 2: `Con ${m(`${x} = 0`)} da 6, y tendría que dar 0.` } }
   ],
 
   examen: [
@@ -407,7 +476,11 @@ CAPS[1].resumen = {
   distancias: [
     ['Entre dos puntos, la suma no cambia', 'Si estás entre los dos, las distancias arman todo el tramo. Es la suma más chica posible.', 'Entre 1 y 6, la suma de distancias es siempre {6 − 1 = 5}.', 'Si {a ≤ x ≤ b}: {|x − a| + |x − b| = b − a}', ''],
     ['Afuera, crece de a 2', 'Por cada unidad que te alejás hacia afuera, te alejás de los dos puntos.', 'En 8: {|8 − 1| + |8 − 6| = 7 + 2 = 9}', '', 'Para escribirla por tramos, hay un corte en cada punto: quedan tres reglas.']
+  ],
+  intervalo: [
+    ['Valor absoluto y distancia', 'El valor absoluto de una resta dice a qué distancia están los dos números.', '{|x − 7| = 2}: a distancia 2 de 7 están 5 y 9.', '{|a − b|} es la distancia entre {a} y {b}.', 'Con una suma, el centro es negativo: {|x + 5|} es la distancia a −5.'],
+    ['Cerca o lejos', 'Menor que un número: los que están cerca del centro, un intervalo. Mayor: los que están lejos, dos tramos.', '{|x − 7| < 2} da los números entre 5 y 9.', 'Los que cumplen {|x − c| < d} van de {c − d} a {c + d}.', 'Los extremos entran si la desigualdad acepta el igual.']
   ]
 };
 // Dibujos del resumen: tema y número de tarjeta (desde 0)
-CAPS[1].figs = { partes: 0, salto: 0, modulo: 1, entera: 0, distancias: 0 };
+CAPS[1].figs = { partes: 0, salto: 0, modulo: 1, entera: 0, distancias: 0, intervalo: 0 };

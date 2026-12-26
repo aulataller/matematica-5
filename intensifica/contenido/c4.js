@@ -5,8 +5,8 @@ const puntosDe = (f, h, d = 1) => Array.from({ length: h - d + 1 }, (_, i) => [i
 const poli = (a, g, c) => `${a === 1 ? '' : n(a)}${k}${g > 1 ? `<sup>${g}</sup>` : ''}${c ? mas(c) : ''}`;
 return {
   num: 4, titulo: 'Límite de sucesiones: series y el número e', corto: 'límite de sucesiones', neg: true,
-  mapa: [['limite'], ['cociente', 'serie'], ['tope', 'armonica']],
-  fuera: 'Quedan fuera la diferencia de raíces (sección 2, página 59), los fractales (sección 3.3, páginas 62 y 63) y la propiedad de encierro (sección 4.2, páginas 67 y 68): si entran, estudialas del libro.',
+  mapa: [['limite'], ['cociente', 'serie'], ['tope', 'armonica'], ['fractal']],
+  fuera: 'Quedan fuera la diferencia de raíces (sección 2, página 59), el área del copo de Koch (sección 3.3, página 63) y la propiedad de encierro (sección 4.2, páginas 67 y 68): si entran, estudialas del libro.',
   pregunta: 'si a Aquiles siempre le queda un tramo por correr, ¿alcanza a la tortuga?',
 
   temas: [
@@ -332,6 +332,72 @@ return {
           mirar: ['Arma un grupo que suma al menos un medio.', 'Dice que siempre hay otro grupo.']
         }
       ]
+    },
+    {
+      id: 'fractal', t: 'Agrandar figuras y fractales', sec: 'Subsecciones 3.2 y 3.3', pag: '62 a 64', antes: ['armonica'],
+      meta: 'Saber cuánto cambian el área y el volumen al agrandar, y usar esa idea para medir un fractal.',
+      esencial: [
+        ['Si las longitudes se multiplican por k, el área se multiplica por k<sup>2</sup> y el volumen, por k<sup>3</sup>.', 'Al triple de tamaño: 3 veces el borde, 9 el área y 27 el volumen.'],
+        ['El exponente es la dimensión.', '1 para un segmento, 2 para un cuadrado y 3 para un cubo.'],
+        ['Un fractal muestra detalle en cualquier escala.', 'Por más que lo amplíes, no se vuelve liso.'],
+        ['Para medir un fractal se cuentan copias.', `Si al multiplicar el tamaño por k aparecen C copias, la dimensión d cumple ${m('k<sup>d</sup> = C')}.`],
+        [`Con logaritmos, ${m(`d = ${fr('log C', 'log k')}`)}.`, 'Puede no ser un número entero.']
+      ],
+      fig: () => { const r = (X, Y, l, k) => k ? [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]].map(([i, j]) => r(X + i * l / 3, Y + j * l / 3, l / 3, k - 1)).join('') : R(X, Y, l, l, 'n'); return svg(340, 128, r(8, 8, 96, 0) + r(122, 8, 96, 1) + r(236, 8, 96, 2) + T(56, 122, 'etapa 0') + T(170, 122, 'etapa 1') + T(284, 122, 'etapa 2'), 'Un cuadrado; después, los cinco cuadraditos de las esquinas y del centro; después, lo mismo en cada uno de los cinco'); },
+      ejemplo: {
+        t: 'Un cuadrado se parte en 9 y quedan las esquinas y el centro. Se repite sin parar. ¿Qué dimensión tiene?',
+        pasos: [
+          ['k = 3', 'Al triple de tamaño, cada parte queda igual a la figura entera.'],
+          ['C = 5', 'Aparecen 5 copias: las cuatro esquinas y el centro.'],
+          ['3<sup>d</sup> = 5', 'La condición de la dimensión.'],
+          [`d = ${fr('log 5', 'log 3')} ≈ 1,46`, 'Entre 1 y 2: ocupa más que una línea y menos que un cuadrado.']
+        ]
+      },
+      cuidado: 'Al doble de tamaño, el área no es el doble: es 4 veces. En cada dirección entran 2.',
+      videos: [['cinco-copias', 'Una dimensión que no es entera']],
+      ej: [
+        {
+          tipo: 'num', ini: [5], rnd: () => [elegir(4, 5, 6, 7, 8, 9, 10)],
+          make: k => ({
+            q: `Una figura se agranda y sus longitudes quedan multiplicadas por ${k}. ¿Por cuánto se multiplican su área y su volumen?`, r: [k * k, k ** 3], rot: ['Área', 'Volumen'],
+            pistas: ['Pensalo con un cuadrado y con un cubo.', `En un cuadrado entran ${k} filas de ${k}.`],
+            err: [[[2 * k, 3 * k], 'Se eleva, no se multiplica por 2 y por 3.'], [[k, k], 'Por ese número se multiplican solo las longitudes.']],
+            por: `${m(`${k}<sup>2</sup> = ${k * k}`)} y ${m(`${k}<sup>3</sup> = ${n(k ** 3)}`)}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [12, 300, 3], rnd: () => { const k = elegir(2, 3, 4); return [azar(3, 15), azar(2, 9) * 50, k]; },
+          make: (a, v, k) => ({
+            q: `Un frasco mide ${a} cm de alto y contiene ${v} mL. Otro, con la misma forma, mide ${a * k} cm. ¿Cuántos mililitros contiene?`, r: v * k ** 3, u: 'mL',
+            pistas: ['¿Por cuánto se multiplicó la altura?', `Las longitudes se multiplicaron por ${k}. Un volumen usa tres longitudes.`],
+            err: [[v * k, 'Así cambia una longitud. Esto es un volumen.'], [v * k * k, 'Así cambia un área. Esto es un volumen.']],
+            por: `${m(`${v} · ${k}<sup>3</sup> = ${n(v * k ** 3)}`)}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [2, 3], rnd: () => { const [k, d] = elegir([2, 2], [2, 3], [3, 2], [3, 1], [4, 2], [5, 2], [2, 1], [4, 1]); return [k, d]; },
+          make: (k, d) => ({
+            q: `Al multiplicar el tamaño de una figura por ${k} aparecen ${k ** d} copias de ella. ¿Qué dimensión tiene?`, r: d,
+            pistas: [`¿A qué exponente hay que elevar ${k} para que dé ${k ** d}?`, `Resolvé ${m(`${k}<sup>d</sup> = ${k ** d}`)}.`],
+            err: [[k ** d / k, `Dividiste. Buscá el exponente: ${m(`${k}<sup>d</sup> = ${k ** d}`)}.`]].filter(z => z[0] !== d),
+            por: `${m(`${k}<sup>${d}</sup> = ${k ** d}`)}: la dimensión es ${d}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [7, 4], rnd: () => { let k, c; do { k = azar(3, 6); c = azar(2, 20); } while (c >= k * k || c === k || (k === 3 && (c === 8 || c === 4 || c === 5))); return [c, k]; },
+          make: (c, k) => { const d = red(Math.log(c) / Math.log(k), 2); return {
+            q: `Al agrandar ${k} veces un fractal aparecen ${c} copias. Calculá su dimensión, con dos decimales.`, r: d,
+            pistas: [`La dimensión cumple ${m(`${k}<sup>d</sup> = ${c}`)}.`, `Es ${m(fr(`log ${c}`, `log ${k}`))}.`],
+            err: [[red(Math.log(k) / Math.log(c), 2), 'Está al revés: el logaritmo de las copias va arriba.'], [red(c / k, 2), 'Eso es un cociente entre los números. Hacen falta los logaritmos.']].filter(z => z[0] !== d),
+            por: `${m(`${fr(`log ${c}`, `log ${k}`)} ≈ ${n(d)}`)}.`
+          }; }
+        },
+        {
+          tipo: 'txt', q: 'A un segmento se le saca el tercio del medio. A cada parte que queda, también. Y así sin parar. ¿Su dimensión es mayor o menor que 1? ¿Por qué?',
+          modelo: 'Al agrandar 3 veces aparecen 2 copias, porque el tercio del medio está vacío. La dimensión cumple 3 a la d igual a 2, así que es menor que 1: cerca de 0,63. Un segmento entero daría 3 copias y dimensión 1.',
+          mirar: ['Cuenta 2 copias al triple de tamaño.', 'Compara con las 3 copias de un segmento entero.']
+        }
+      ]
     }
   ],
 
@@ -345,7 +411,9 @@ return {
     { t: 'tope', q: 'Una sucesión crece siempre y no pasa de 50. ¿Qué se puede asegurar?', ok: 1, ops: ['Que su límite es 50', 'Que tiene límite', 'Que algún término vale 50'], err: { 0: 'El límite puede ser menor que el tope.', 2: 'Puede no llegar nunca, y hasta quedar lejos.' } },
     { t: 'tope', q: `¿A qué se acerca ${m(`(1 + ${fr(1, k)})<sup>${N}</sup>`)}?`, ok: 2, ops: ['A 1', 'Crece sin tope', 'A e, cerca de 2,718'], err: { 0: 'La base se acerca a 1, pero el exponente crece.', 1: 'Crece, pero no pasa de 3.' } },
     { t: 'armonica', q: `¿Tiene suma ${m(`1 + ${fr(1, 2)} + ${fr(1, 3)} + ${fr(1, 4)} + …`)}?`, ok: 1, ops: ['Sí, porque los términos tienden a 0', 'No: pasa cualquier número', 'Sí, vale 2'], err: { 0: 'Eso no alcanza: se pueden armar infinitos grupos que suman un medio.', 2: 'Con cuatro términos ya pasa de 2.' } },
-    { t: 'armonica', q: 'Los términos de una serie se acercan a 0,1. ¿Tiene suma?', ok: 0, ops: ['No', 'Sí', 'Depende de la razón'], err: { 1: 'Siempre se agrega cerca de 0,1: pasa cualquier número.', 2: 'Si no tienden a 0, no hay suma, sea o no geométrica.' } }
+    { t: 'armonica', q: 'Los términos de una serie se acercan a 0,1. ¿Tiene suma?', ok: 0, ops: ['No', 'Sí', 'Depende de la razón'], err: { 1: 'Siempre se agrega cerca de 0,1: pasa cualquier número.', 2: 'Si no tienden a 0, no hay suma, sea o no geométrica.' } },
+    { t: 'fractal', q: 'Una foto se amplía al triple de ancho y de alto. ¿Cuántas veces más papel ocupa?', ok: 2, ops: ['3 veces', '6 veces', '9 veces'], err: { 0: 'Eso pasa con el ancho o con el alto. El papel es un área.', 1: 'Se multiplica 3 por 3, no se suma.' } },
+    { t: 'fractal', q: 'Al duplicar el tamaño de una figura aparecen 3 copias de ella. ¿Cómo es su dimensión?', ok: 0, ops: ['Entre 1 y 2', 'Igual a 3', 'Igual a 1,5'], err: { 1: 'Con dimensión 3 aparecerían 8 copias.', 2: 'Dividir 3 por 2 no sirve: hay que buscar el exponente de 2 que da 3.' } }
   ],
 
   examen: [
@@ -407,7 +475,11 @@ CAPS[4].resumen = {
   armonica: [
     ['Achicarse no alcanza', 'Los términos tienen que ir a 0 para que haya suma. Pero hay series en que van a 0 y la suma igual crece sin tope.', '1 + 1/2 + 1/3 + 1/4 + … no tiene suma.', '', 'Se llama serie armónica.'],
     ['Por qué no tiene suma', 'Se pueden armar grupos que suman un medio o más, y siempre hay otro.', '{[1/3] + [1/4] > [1/4] + [1/4]}, que es {[1/2]}.', '', '']
+  ],
+  fractal: [
+    ['Agrandar una figura', 'Las longitudes se multiplican por un número; el área, por su cuadrado, y el volumen, por su cubo.', 'Al triple: 3 veces el borde, 9 el área y 27 el volumen.', '{k}, {k^2} y {k^3}', ''],
+    ['Dimensión de un fractal', 'Se agranda la figura y se cuentan las copias que aparecen. La dimensión es el exponente que da esa cantidad.', 'Al triple aparecen 5 copias: {3^d = 5} da cerca de 1,46.', '{k^d = C}', 'Puede no ser entera.']
   ]
 };
 // Dibujos del resumen: tema y número de tarjeta (desde 0)
-CAPS[4].figs = { limite: 0, serie: 1, tope: 1, armonica: 1 };
+CAPS[4].figs = { limite: 0, serie: 1, tope: 1, armonica: 1, fractal: 1 };

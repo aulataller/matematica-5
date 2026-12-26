@@ -7,8 +7,8 @@ const giro = (g, extra = {}) => ejes({ ex: [-1.3, 1.3], ey: [-1.15, 1.15], igual
 const onda = (A, B, D, t = 'sen') => `${A === 1 ? '' : A}${A === 1 ? '' : ' '}${t} (${B === 1 ? '' : B}${x})${D ? mas(D) : ''}`;
 return {
   num: 3, titulo: 'Funciones trigonométricas: gráficos, modelos y ecuaciones', corto: 'funciones trigonométricas', neg: true,
-  mapa: [['radian'], ['seno'], ['onda', 'suma'], ['modelo', 'ecuaciones']],
-  fuera: 'Quedan fuera la tangente como función (sección 2.1, página 37) y las ecuaciones que mezclan seno y coseno (sección 5.2, páginas 45 y 46): si entran, estudialos del libro.',
+  mapa: [['radian'], ['seno'], ['onda', 'suma'], ['modelo', 'ecuaciones'], ['tangente']],
+  fuera: 'Quedan fuera las ecuaciones que mezclan seno y coseno (sección 5.2, páginas 45 y 46): si entran, estudialas del libro.',
   previo: 'Este capítulo usa los <a href="#2/componer">movimientos de un gráfico</a> (capítulo 2).',
   pregunta: 'si la marea sube y baja cada 12 horas, ¿durante cuánto tiempo puede entrar un barco?',
 
@@ -398,6 +398,71 @@ return {
           mirar: ['Cuenta cuántos puntos de la circunferencia hay en cada caso.', 'Relaciona cada punto con una fórmula.']
         }
       ]
+    },
+    {
+      id: 'tangente', t: 'La función tangente', sec: 'Sección 2.1', pag: '37', antes: ['ecuaciones'],
+      meta: 'Leer el gráfico de la tangente: dónde no existe, cada cuánto se repite y qué signo tiene.',
+      esencial: [
+        [`${m(`tg ${x} = ${fr(sen + x, cos + x)}`)}.`, 'Es la pendiente de la recta que pasa por el centro y el punto.'],
+        ['No existe donde el coseno vale 0.', `En ${m(fr('π', 2))} y después cada π. Ahí el gráfico tiene asíntotas verticales.`],
+        ['Su período es π.', 'Media vuelta lleva el punto al lado opuesto, y la recta es la misma.'],
+        ['Toma todos los valores reales.', 'No tiene máximo ni mínimo. Vale 0 donde el seno vale 0.'],
+        ['Es positiva si el seno y el coseno tienen el mismo signo.', 'Primer y tercer cuadrante.']
+      ],
+      fig: () => ejes({ ex: [-2, 5, 0], ey: [-4, 4, 2], alto: 190, curvas: [[u => Math.abs(Math.cos(u)) < .05 ? NaN : Math.tan(u)]], rectas: [[-pi / 2, -4, -pi / 2, 4, 'eje'], [pi / 2, -4, pi / 2, 4, 'eje'], [3 * pi / 2, -4, 3 * pi / 2, 4, 'eje']], puntos: [[0, 0, ''], [pi, 0, 'π', 9, 16], [pi / 4, 1, '1', 10, 4]], textos: [[pi / 2 + .62, -3.7, 'π/2']], nx: 'x', rot: 'Gráfico de la tangente. Pasa por 0 y por π, y tiene asíntotas verticales en menos un medio de π, en un medio de π y en tres medios de π' }),
+      ejemplo: {
+        t: `¿Cuáles son los ${x} con tg ${x} = 1?`,
+        pasos: [
+          [`${sen}${x} = ${cos}${x}`, 'El cociente da 1 si los dos son iguales.'],
+          [fr('π', 4), 'En el primer cuadrante, a 45°.'],
+          [`${fr('π', 4)} + π = ${fr('5π', 4)}`, 'A media vuelta, el seno y el coseno son los dos negativos: el cociente también da 1.'],
+          [`${fr('π', 4)} + <i>k</i>π`, `Todas las soluciones, con <i>k</i> entero.`]
+        ]
+      },
+      cuidado: 'Con el seno se suma una vuelta entera, 2π. Con la tangente alcanza con media vuelta, π.',
+      videos: [['cada-media-vuelta', 'La tangente es una pendiente']],
+      ej: [
+        {
+          tipo: 'op', ini: [2], rnd: () => [azar(-3, 5)],
+          make: k => { const M = [`Ahí el seno vale 0 y el coseno, ${k % 2 ? '−1' : '1'}: el cociente es 0.`, 'Ahí el coseno vale 0, y no se puede dividir por 0.']; return {
+            q: `¿Cuánto vale la tangente en ${m(k === 0 ? '0' : pf(k, 1))}?`, ok: 0, ops: ['0', '1', 'No existe'],
+            pistas: ['¿Dónde está el punto de la circunferencia?', '¿Cuánto valen ahí el seno y el coseno?'],
+            err: [[1, 'La tangente es 1 cuando el seno y el coseno son iguales.'], [2, 'No existe donde el coseno vale 0. Ahí el que vale 0 es el seno.']], por: M[0]
+          }; }
+        },
+        {
+          tipo: 'num', ini: [0.6, 0.8], rnd: () => { const [a, b] = elegir([.6, .8], [.8, .6], [.96, .28], [.28, .96]); return [a * elegir(1, -1), b * elegir(1, -1)]; },
+          make: (s, c) => ({
+            q: `En un ángulo, el seno es ${n(s)} y el coseno, ${n(c)}. ¿Cuánto vale la tangente?`, r: F(Math.round(s * 100) / mcd(Math.round(Math.abs(s) * 100), Math.round(Math.abs(c) * 100)) * Math.sign(c), Math.round(Math.abs(c) * 100) / mcd(Math.round(Math.abs(s) * 100), Math.round(Math.abs(c) * 100))),
+            pistas: ['Es el seno dividido por el coseno.', `¿Tienen el mismo signo? Entonces ${s * c > 0 ? 'da positivo' : 'mirá qué signo da'}.`],
+            err: [[c / s, 'Está al revés: el seno va arriba.'], [-s / c, 'Revisá el signo del cociente.']],
+            por: `${m(`${fr(s, c)} = ${s * c < 0 ? '−' : ''}${simple(Math.round(Math.abs(s) * 100), Math.round(Math.abs(c) * 100))}`)}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [3], rnd: () => [azar(2, 9)],
+          make: k => ({
+            q: `¿Cuántas veces vale ${k} la tangente entre 0 y 2π?`, r: 2,
+            pistas: ['¿Cuál es el período de la tangente?', 'En cada período toma cada valor una sola vez.'],
+            err: [[1, 'Eso pasa en un período, que mide π. Entre 0 y 2π entran dos.'], [0, 'La tangente toma todos los valores reales, también los mayores que 1.']],
+            por: `Una vez en cada período. Entre 0 y 2π hay dos períodos.`
+          })
+        },
+        {
+          tipo: 'op', ini: [1, 0], rnd: () => [azar(0, 3), azar(0, 1)],
+          make: (c, j) => { const T_ = [['entre 0 y un cuarto de vuelta', 1, 1], ['entre un cuarto y media vuelta', 1, -1], ['entre media vuelta y tres cuartos', -1, -1], ['entre tres cuartos y una vuelta entera', -1, 1]][c], ok = T_[1] === T_[2] ? 0 : 1, sg = v => v > 0 ? 'positivo' : 'negativo'; return {
+            q: `${j ? 'Un punto gira' : 'Un ángulo está'} ${T_[0]}. ¿Qué signo tiene su tangente?`, ok, ops: ['Positivo', 'Negativo', 'Vale 0'],
+            pistas: ['¿Qué signo tienen ahí el seno y el coseno?', 'Dividir dos números de igual signo da positivo.'],
+            err: [[1 - ok, `El seno es ${sg(T_[1])} y el coseno, ${sg(T_[2])}.`], [2, 'Vale 0 solo sobre el eje horizontal.']],
+            por: `El seno es ${sg(T_[1])} y el coseno, ${sg(T_[2])}: el cociente es ${ok ? 'negativo' : 'positivo'}.`
+          }; }
+        },
+        {
+          tipo: 'txt', q: 'El seno y el coseno se repiten cada 2π. ¿Por qué la tangente se repite cada π?',
+          modelo: 'Al sumar π, el punto pasa al lado opuesto de la circunferencia. El seno y el coseno cambian los dos de signo, y el cociente queda igual. También se ve con la recta: el punto y su opuesto están en la misma recta, que tiene una sola pendiente.',
+          mirar: ['Dice que los dos cambian de signo.', 'O usa que la recta por el centro es la misma.']
+        }
+      ]
     }
   ],
 
@@ -413,7 +478,9 @@ return {
     { t: 'modelo', q: 'Una cantidad va de 10 a 18 y vuelve. ¿Qué amplitud tiene la onda?', ok: 2, ops: ['8', '14', '4'], err: { 0: 'Esa es la distancia entera. La amplitud es la mitad.', 1: 'Esa es la línea media.' } },
     { t: 'modelo', q: 'Algo se repite cada 6 horas. ¿Qué número multiplica a t adentro del coseno?', ok: 1, ops: ['6', m(fr('π', 3)), m('12π')], err: { 0: 'Ese es el período. Adentro va 2π dividido el período.', 2: 'Hay que dividir 2π por 6, no multiplicar.' } },
     { t: 'ecuaciones', q: `¿Cuántas soluciones tiene ${m(`${sen}${x} = 0,4`)} en todos los reales?`, ok: 0, ops: ['Infinitas', 'Dos', 'Una'], err: { 1: 'Esas son las de una vuelta. En cada vuelta se repiten.', 2: 'La calculadora da una, pero hay otra a la misma altura, y además se repiten.' } },
-    { t: 'ecuaciones', q: `La calculadora dice que 1,2 es solución de ${m(`${cos}${x} = c`)}. ¿Cuál es otra?`, ok: 2, ops: [m('π − 1,2'), m('π + 1,2'), '−1,2'], err: { 0: 'Esa tiene el mismo seno, no el mismo coseno.', 1: 'Ese punto está del otro lado: su coseno es el opuesto.' } }
+    { t: 'ecuaciones', q: `La calculadora dice que 1,2 es solución de ${m(`${cos}${x} = c`)}. ¿Cuál es otra?`, ok: 2, ops: [m('π − 1,2'), m('π + 1,2'), '−1,2'], err: { 0: 'Esa tiene el mismo seno, no el mismo coseno.', 1: 'Ese punto está del otro lado: su coseno es el opuesto.' } },
+    { t: 'tangente', q: `¿Por qué la tangente no existe en ${m(fr('π', 2))}?`, ok: 1, ops: ['Porque ahí el seno vale 0', 'Porque ahí el coseno vale 0', 'Porque su valor es muy grande'], err: { 0: 'Ahí el seno vale 1. El que vale 0 es el coseno.', 2: 'Cerca crece sin tope, pero justo ahí no hay valor: no se divide por 0.' } },
+    { t: 'tangente', q: '¿Cada cuánto se repite la tangente?', ok: 0, ops: ['Cada π', 'Cada 2π', 'No se repite'], err: { 1: 'También se cumple cada 2π, pero se repite antes: a media vuelta la recta es la misma.', 2: 'Media vuelta después, la recta por el centro es la misma.' } }
   ],
 
   examen: [
@@ -482,7 +549,12 @@ CAPS[3].resumen = {
     ['Cuántas hay en una vuelta', 'Dos si el número está entre −1 y 1. Una si es justo 1 o −1. Ninguna si está afuera.', '{sen x = 0,5} tiene dos. {sen x = 3}, ninguna.', '', ''],
     ['Encontrar la otra', 'La calculadora da una. Para el coseno, la otra es la opuesta. Para el seno, π menos esa.', '{sen x = 0,5}: {[π/6]} y {π − [π/6] = [5π/6]}.', '{cos x = c}: {x} y {−x}<br>{sen x = c}: {x} y {π − x}', ''],
     ['Agregar las vueltas', 'A cada solución de una vuelta le podés sumar o restar vueltas enteras.', '{[π/6] + 2kπ} y {[5π/6] + 2kπ}', '', '{k} es cualquier entero.']
+  ],
+  tangente: [
+    ['Qué es la tangente', 'Es el seno dividido por el coseno: la inclinación de la recta que va del centro al punto.', 'A 45° el seno y el coseno son iguales: la tangente es 1.', '', 'No existe donde el coseno vale 0: ahí la recta es vertical.'],
+    ['Cómo es su gráfico', 'Se repite cada media vuelta. Crece sin tope cerca de sus asíntotas y toma todos los valores.', 'Vale 0 en 0, en π, en 2π y así siguiendo.', '', 'No tiene máximo ni mínimo.']
   ]
 };
 // Dibujos del resumen: tema y número de tarjeta (desde 0)
-CAPS[3].figs = { radian: 0, seno: 0, onda: 0, suma: 1, modelo: 0, ecuaciones: 0 };
+CAPS[3].figs = { radian: 0, seno: 0, onda: 0, suma: 1, modelo: 0, ecuaciones: 0, tangente: 1 };
+mover(3, 'onda', 'onda', 'Mover la onda');

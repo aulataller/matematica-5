@@ -172,3 +172,9 @@ const vec = s => `<span style="display:inline-block;position:relative"><i>${s}</
 const par = (a, b) => `(${typeof a === 'number' ? n(a) : a}; ${typeof b === 'number' ? n(b) : b})`;
 // Primer miembro de una recta: 3x − 4y
 const rec = (a, b, u = x, v = '<i>y</i>') => { const t = (k, l) => (Math.abs(k) === 1 ? '' : abs(k)) + l; return (a ? (a < 0 ? '−' : '') + t(a, u) : '') + (b ? (a ? (b < 0 ? ' − ' : ' + ') : b < 0 ? '−' : '') + t(b, v) : ''); };
+
+// Botón a una actividad de /g/ debajo de la figura del tema (en el resumen va solo la figura)
+const mover = (cap, tema, slug, texto) => {
+  const t = CAPS[cap].temas.find(t => t.id === tema), fig = t.fig || (() => '');
+  t.fig = () => fig() + (/resumen/.test(globalThis.location?.hash) ? '' : `<a class="btn sec" style="margin:4px 0 18px" href="../g/${slug}/">${texto}</a>`);
+};

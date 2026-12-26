@@ -1,10 +1,11 @@
 // Capítulo 6. La derivada
 CAPS[6] = (() => {
 const f = fr, h = '<i>h</i>', t = '<i>t</i>', d = v => `f ′(${v})`, x2 = pot(x, 2);
+const integral = (a, b, s) => m(`<span style="font-size:1.7em;line-height:.8;vertical-align:-.18em">∫</span><span style="display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.68em;line-height:1.5;margin:0 3px 0 2px"><span>${typeof b === 'number' ? n(b) : b}</span><span>${typeof a === 'number' ? n(a) : a}</span></span>${s} <i>dx</i>`);
 return {
   num: 6, titulo: 'Derivada e integral: ritmo de cambio y áreas', corto: 'la derivada', neg: true,
-  mapa: [['instante'], ['derivada'], ['reglas'], ['signo'], ['optimo']],
-  fuera: `Quedan fuera el estudio completo de una función (sección 4.1, páginas 93 y 94), la integral (sección 6, páginas 98 a 101), la prueba de la regla de ${m('<i>x</i><sup><i>n</i></sup>')} con el binomio de Newton (sección 3, página 91) y la tabla de la raíz cúbica (sección 2.2, página 90): si entran, estudialas del libro.`,
+  mapa: [['instante'], ['derivada'], ['reglas'], ['signo', 'antiderivada'], ['optimo', 'area'], ['estudio']],
+  fuera: `Quedan fuera el área entre dos curvas (sección 6.3, páginas 100 y 101), la prueba de que el área es una antiderivada (sección 6.2, página 99), la prueba de la regla de ${m('<i>x</i><sup><i>n</i></sup>')} con el binomio de Newton (sección 3, página 91) y la tabla de la raíz cúbica (sección 2.2, página 90): si entran, estudialas del libro.`,
   previo: 'Este capítulo usa <a href="#5/hueco">los límites con 0 sobre 0</a> (capítulo 5). También la pendiente de una recta (Matemática 2, capítulo 6).',
   pregunta: '¿qué mide el velocímetro de un auto si en un instante el auto no avanza nada?',
 
@@ -335,6 +336,207 @@ return {
           mirar: ['Nombra los extremos del intervalo.', 'Dice que derivada 0 no asegura un máximo.']
         }
       ]
+    },
+    {
+      id: 'antiderivada', t: 'Antiderivadas', sec: 'Sección 6.1', pag: '98 y 99', antes: ['reglas'],
+      meta: 'Encontrar una función a partir de su derivada y ajustar la constante con un dato.',
+      esencial: [
+        [`<i>F</i> es una antiderivada de <i>f</i> si la derivada de <i>F</i> es <i>f</i>.`, 'También se llama primitiva.'],
+        ['Es la regla de la potencia al revés: el exponente sube uno y se divide por el nuevo.', `Una antiderivada de ${m(pot(x, 3))} es ${m(f(pot(x, 4), 4))}.`],
+        ['Las sumas y los números que multiplican se respetan.', 'Igual que al derivar.'],
+        ['Hay infinitas: se puede sumar cualquier constante.', `La constante se pierde al derivar. ${m(x2)} y ${m(`${x2} + 9`)} tienen la misma derivada.`],
+        ['Un dato alcanza para saber cuál es la constante.', 'Por ejemplo, cuánto vale en 0.']
+      ],
+      ejemplo: {
+        t: `Buscá la función con derivada 12${x2} − 6${x} que vale 7 en 2`,
+        pasos: [
+          [`12 · ${f(pot(x, 3), 3)} = 4${pot(x, 3)}`, `El 2 sube a 3 y se divide por 3.`],
+          [`6 · ${f(x2, 2)} = 3${x2}`, 'El 1 sube a 2 y se divide por 2.'],
+          [`4${pot(x, 3)} − 3${x2} + <i>C</i>`, 'Todas las antiderivadas.'],
+          ['32 − 12 + <i>C</i> = 7', `Reemplazamos ${x} por 2: tiene que dar 7.`],
+          ['<i>C</i> = −13', `La función es ${m(`4${pot(x, 3)} − 3${x2} − 13`)}.`]
+        ]
+      },
+      cuidado: `Una antiderivada de ${m(x2)} no es ${m(pot(x, 3))}: su derivada es ${m(`3${x2}`)}. Falta dividir por 3. Derivá para controlar.`,
+      videos: [['la-constante-que-se-pierde', 'Derivar al revés']],
+      ej: [
+        {
+          tipo: 'op', ini: [5], rnd: () => [azar(5, 11)],
+          make: k => ({
+            q: `¿Cuál es una antiderivada de ${m(pot(x, k))}?`, ok: 1, ops: [m(`${k}${pot(x, k - 1)}`), m(f(pot(x, k + 1), k + 1)), m(pot(x, k + 1))],
+            pistas: ['Derivá cada opción. ¿Cuál da lo que buscás?', 'El exponente sube uno y se divide por el exponente nuevo.'],
+            err: [[0, 'Esa es la derivada. Se busca una función que tenga a esa como derivada.'], [2, `Su derivada es ${m(`${k + 1}${pot(x, k)}`)}. Falta dividir por ${k + 1}.`]],
+            por: `Al derivar, el ${k + 1} baja y se simplifica: queda ${m(pot(x, k))}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [3, 4, -5], rnd: () => { let a, b, c; do { a = azar(1, 5); b = azar(-6, 6); c = azar(-9, 9); } while (!b || !c); return [a, b, c]; },
+          make: (a, b, c) => ({
+            q: `Una antiderivada de ${m(poli(3 * a, 2 * b, c))} se escribe ${m(`<i>ax</i><sup>3</sup> + <i>bx</i><sup>2</sup> + <i>cx</i>`)}. Completá.`, r: [a, b, c], rot: ['<i>a</i>', '<i>b</i>', '<i>c</i>'],
+            pistas: ['Subí uno cada exponente y dividí por el nuevo.', `¿Qué función tiene derivada ${n(c)}?`],
+            err: [[[3 * a, 2 * b, c], 'Falta dividir cada término por su exponente nuevo.'], [[6 * a, 2 * b, 0], 'Eso es derivar. Ahora se va al revés.']],
+            por: `La derivada de ${m(poli(a, b, c, 0))} es ${m(poli(3 * a, 2 * b, c))}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [4, -3, 1, 9], rnd: () => { let l; do l = [azar(1, 5), azar(-7, 7), azar(1, 4), azar(-5, 20)]; while (!l[1]); return l; },
+          make: (a, b, u, v) => { const r = v - a * u * u - b * u; return {
+            q: `${m(`F ′(${x}) = ${poli(2 * a, b)}`)} y ${m(`F(${u}) = ${n(v)}`)}. Entonces ${m(`F(${x}) = ${poli(a, b, 0)} + <i>C</i>`)}. ¿Cuánto vale <i>C</i>?`, r,
+            pistas: [`Reemplazá ${x} por ${u}.`, `Queda ${m(`${n(a * u * u + b * u)} + <i>C</i> = ${n(v)}`)}.`],
+            err: [[v, `Ese es el valor en ${u}, no en 0.`], [v + a * u * u + b * u, 'Revisá el signo al despejar.']].filter(z => z[0] !== r),
+            por: `${m(`<i>C</i> = ${n(v)}${mas(-(a * u * u + b * u))} = ${n(r)}`)}.`
+          }; }
+        },
+        {
+          tipo: 'num', ini: [6, 4, 3], rnd: () => { let l; do l = [2 * azar(1, 5), azar(1, 9), azar(2, 6)]; while (l[0] === 2 && l[1] === 1); return l; },
+          make: (a, b, c) => ({
+            q: `La velocidad de una moto es ${m(`${a}${t} + ${b}`)} metros por segundo. Al principio está en la posición 0. ¿En qué posición está a los ${c} segundos?`, r: a / 2 * c * c + b * c, u: 'm',
+            pistas: ['La velocidad es la derivada de la posición.', `La posición es ${m(`${a / 2 === 1 ? '' : a / 2}${pot(t, 2)} + ${b === 1 ? '' : b}${t}`)}.`],
+            err: [[a * c + b, `Esa es la velocidad a los ${c} segundos.`], [a * c * c + b * c, `Falta dividir ${a} por 2.`]].filter(z => z[0] !== a / 2 * c * c + b * c),
+            por: `${m(`${a / 2} · ${c}<sup>2</sup> + ${b} · ${c} = ${a / 2 * c * c + b * c}`)}.`
+          })
+        },
+        {
+          tipo: 'txt', q: `Alguien dice: "la antiderivada de ${m(`8${x}`)} es ${m(`4${x2}`)}". Otra persona contesta: "es ${m(`4${x2} − 3`)}". ¿Quién tiene razón?`,
+          modelo: 'Los dos dieron una antiderivada: al derivar 4x² o 4x² − 3 queda 8x, porque la constante tiene derivada 0. Hay infinitas. Para elegir una hace falta un dato más, como el valor en una entrada.',
+          mirar: ['Deriva las dos y ve que dan lo mismo.', 'Dice que hay infinitas, una por cada constante.']
+        }
+      ]
+    },
+    {
+      id: 'area', t: 'La integral: área bajo un gráfico', sec: 'Secciones 6 y 6.2', pag: '98 a 101', antes: ['antiderivada'],
+      meta: 'Calcular el área bajo un gráfico con la regla de Barrow e interpretarla.',
+      esencial: [
+        ['La integral de una función positiva es el área entre su gráfico y el eje.', `Se escribe ${integral(A, B, `f(${x})`)}: desde ${A} hasta ${B}.`],
+        ['Es el límite de sumas de rectángulos cada vez más finos.', 'Con más rectángulos falta menos para llenar la figura.'],
+        ['Regla de Barrow: se busca una antiderivada y se restan sus valores en los extremos.', m(`F(${B}) − F(${A})`)],
+        ['El área bajo el gráfico de la velocidad es la distancia recorrida.', 'En cada tramo corto, velocidad por tiempo.'],
+        ['Si el gráfico está debajo del eje, la cuenta da negativo.', 'El área es el opuesto.']
+      ],
+      fig: () => ejes({ ex: [0, 5, 1], ey: [0, 13, 4], alto: 180, zonas: [[[1, 0], ...Array.from({ length: 31 }, (_, i) => { const u = 1 + i / 10; return [u, 6 * u - u * u + 1]; }), [4, 0]]], curvas: [[u => 6 * u - u * u + 1]], rectas: [[1, 0, 1, 6], [4, 0, 4, 9]], nx: 'x', rot: 'Una parábola que abre hacia abajo. Está sombreada la zona entre la curva y el eje, desde 1 hasta 4' }),
+      ejemplo: {
+        t: `Área bajo <i>y</i> = 1 + 6${x} − ${x2} entre 1 y 4`,
+        pasos: [
+          [`F(${x}) = ${x} + 3${x2} − ${f(pot(x, 3), 3)}`, 'Una antiderivada.'],
+          [`F(4) = 4 + 48 − ${f(64, 3)} = ${f(92, 3)}`, 'En el extremo de la derecha.'],
+          [`F(1) = 1 + 3 − ${f(1, 3)} = ${f(11, 3)}`, 'En el de la izquierda.'],
+          [`${f(92, 3)} − ${f(11, 3)} = 27`, 'Regla de Barrow.'],
+          ['27 unidades cuadradas', 'Entre 1 y 4 la función es positiva: el resultado es el área.']
+        ]
+      },
+      cuidado: `No reemplaces en la función: hay que reemplazar en la antiderivada. ${m('f(4) − f(1)')} dice cuánto cambió la altura, no el área.`,
+      videos: [['cada-vez-mas-finos', 'El área debajo de una curva']],
+      ej: [
+        {
+          tipo: 'num', ini: [2, 3, 4], rnd: () => { let l; do l = [2 * azar(1, 4), azar(1, 8), azar(2, 7)]; while (l[0] === 2 && l[1] === 2); return l; },
+          make: (a, b, c) => { const r = a / 2 * c * c + b * c; return {
+            q: `Calculá ${integral(0, c, `(${a}${x} + ${b})`)}.`, r,
+            pistas: [`Una antiderivada es ${m(`${a / 2 === 1 ? '' : a / 2}${x2} + ${b === 1 ? '' : b}${x}`)}.`, `Calculala en ${c} y en 0, y restá.`],
+            err: [[a * c + b, `Esa es la altura en ${c}. Buscá primero una antiderivada.`], [a * c, 'Eso es lo que cambia la altura. Buscá primero una antiderivada.'], [(a * c + b) * c, 'Ese es el rectángulo que contiene a la figura.']].filter((z, i, l) => z[0] !== r && l.findIndex(w => w[0] === z[0]) === i),
+            por: `${m(`${a / 2} · ${c}<sup>2</sup> + ${b} · ${c} = ${r}`)}. En 0 vale 0. También sale como un trapecio.`
+          }; }
+        },
+        {
+          tipo: 'num', ini: [6, 1, 3], rnd: () => { const u = azar(1, 3); return [3 * azar(1, 4), u, u + azar(1, 3)]; },
+          make: (a, u, v) => { const r = a / 3 * (v ** 3 - u ** 3); return {
+            q: `Calculá el área bajo ${m(`<i>y</i> = ${a}${x2}`)} entre ${u} y ${v}.`, r,
+            pistas: [`Una antiderivada es ${m(`${a / 3 === 1 ? '' : a / 3}${pot(x, 3)}`)}.`, `En ${v} vale ${n(a / 3 * v ** 3)}. ¿Y en ${u}?`],
+            err: [[a / 3 * v ** 3, `Esa es el área desde 0. Falta restar la que está antes de ${u}.`], [a * (v ** 3 - u ** 3), 'Falta dividir por 3 en la antiderivada.'], [a * (v * v - u * u), 'Reemplazaste en la función. Va en la antiderivada.']].filter((z, i, l) => z[0] !== r && l.findIndex(w => w[0] === z[0]) === i),
+            por: `${m(`${n(a / 3 * v ** 3)} − ${n(a / 3 * u ** 3)} = ${n(r)}`)}.`
+          }; }
+        },
+        {
+          tipo: 'num', ini: [30, 6], rnd: () => { const c = azar(2, 9); return [2 * c * azar(1, 4) + 0, c]; },
+          make: (v, c) => ({
+            q: `Un ascensor baja su velocidad de ${v} dm/s a 0 en ${c} segundos, a ritmo constante. El gráfico de la velocidad es una recta. ¿Cuántos decímetros recorre mientras frena?`, r: v * c / 2, u: 'dm',
+            pistas: ['La distancia es el área bajo el gráfico de la velocidad.', `Es un triángulo de base ${c} y altura ${v}.`],
+            err: [[v * c, 'Eso recorrería sin frenar. El área es la de un triángulo.'], [v / c, 'Eso es lo que baja la velocidad en cada segundo.']].filter(z => z[0] !== v * c / 2),
+            por: `${m(`${fr(`${c} · ${v}`, 2)} = ${n(v * c / 2)}`)}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [6], rnd: () => [elegir(3, 6, 9, 12)],
+          make: a => ({
+            q: `${m(`${x2} − ${a}${x}`)} es negativa entre 0 y ${a}. ¿Cuánto mide el área entre su gráfico y el eje en ese tramo?`, r: F(a ** 3 / (a % 2 ? 3 : 6), a % 2 ? 2 : 1),
+            pistas: ['Arriba está el eje: la altura de cada faja es el opuesto de la función.', `Buscá una antiderivada de ${m(`${a}${x} − ${x2}`)} y reemplazá ${a}.`],
+            err: [[-(a ** 3) / 6, 'Un área no es negativa. Tomá el opuesto.'], [a ** 3 / 2, `Falta restar ${m(f(pot(x, 3), 3))}.`]],
+            por: `${m(`${fr(`${a} · ${a}<sup>2</sup>`, 2)} − ${fr(`${a}<sup>3</sup>`, 3)} = ${simple(a ** 3, 6)}`)}.`
+          })
+        },
+        {
+          tipo: 'txt', q: '¿Por qué al usar más rectángulos, y más finos, la suma se acerca al área bajo una curva?',
+          modelo: 'Cada rectángulo deja un pedacito sin cubrir, o se pasa un poco, porque la curva cambia de altura dentro de su ancho. Si el ancho se achica, la altura casi no cambia dentro de cada uno y la diferencia total también se achica. La suma tiende al área.',
+          mirar: ['Dice qué es lo que falta o sobra en cada rectángulo.', 'Explica que esa diferencia tiende a 0.']
+        }
+      ]
+    },
+    {
+      id: 'estudio', t: 'Concavidad y estudio completo', sec: 'Sección 4.1', pag: '93 y 94', antes: ['optimo'],
+      meta: 'Saber para qué lado se curva un gráfico, encontrar puntos de inflexión y reunir todo en un dibujo.',
+      esencial: [
+        ['Cóncavo hacia arriba: la derivada crece.', `Como en ${m(`<i>y</i> = ${x2}`)}: las pendientes van de negativas a positivas.`],
+        ['Cóncavo hacia abajo: la derivada decrece.', 'Se dobla como un arco.'],
+        ['Un punto de inflexión es donde la concavidad cambia.', 'Tiene que ser un punto de la curva.'],
+        ['En una cúbica está justo entre el máximo y el mínimo locales, si los tiene.', 'Es el vértice de la parábola de la derivada.'],
+        ['El estudio completo reúne dominio, ceros, asíntotas, crecimiento, extremos y concavidad.', 'Con eso se dibuja sin una tabla larga.']
+      ],
+      fig: () => ejes({ ex: [0, 6, 1], ey: [-2, 8, 2], alto: 200, curvas: [[u => u ** 3 - 9 * u * u + 24 * u - 15, 'gr']], puntos: [[2, 5, 'máx. (2; 5)', 9, -8], [4, 1, 'mín. (4; 1)', -9, 13], [3, 3, 'inflexión', 10, 0]], nx: 'x', rot: 'Una cúbica con un máximo local en (2; 5), un punto de inflexión en (3; 3) y un mínimo local en (4; 1)' }),
+      ejemplo: {
+        t: `Estudiá ${pot(x, 3)} − 9${x2} + 24${x} − 15`,
+        pasos: [
+          ['todos los reales', 'El dominio de un polinomio. No tiene asíntotas.'],
+          [`${d(x)} = 3${x2} − 18${x} + 24`, 'Derivamos.'],
+          [`3(${x} − 2)(${x} − 4)`, 'Positiva, negativa, positiva: crece hasta 2, decrece hasta 4 y vuelve a crecer.'],
+          ['máximo 5 en 2; mínimo 1 en 4', 'Extremos locales.'],
+          [`vértice de ${d(x)} en 3`, 'La derivada decrece hasta 3 y después crece.'],
+          ['inflexión en (3; 3)', 'Antes de 3, cóncavo hacia abajo. Después, hacia arriba.']
+        ]
+      },
+      cuidado: 'Cóncavo hacia arriba no quiere decir que crece. Una curva puede bajar y estar doblada hacia arriba.',
+      videos: [['donde-cambia-la-curva', '¿Hacia dónde se dobla?']],
+      ej: [
+        {
+          tipo: 'op', ini: [0, 0], rnd: () => [azar(0, 1), azar(0, 5)],
+          make: (k, j) => { const l = [[[-5, -2, 1], [-3, 0, 4], [1, 3, 8], [-9, -4, -1], [0, 2, 5], [-6, -1, 2]], [[5, 2, -1], [3, 0, -4], [8, 3, 1], [-1, -4, -9], [5, 2, 0], [2, -1, -6]]][k][j]; return {
+            q: `En tres puntos seguidos de una curva, de izquierda a derecha, las pendientes son ${m(l.map(n).join('; '))}. ¿Cómo se dobla?`, ok: k, ops: ['Hacia arriba', 'Hacia abajo', 'Es una recta'],
+            pistas: ['¿Las pendientes crecen o decrecen?', 'Dibujá tres segmentos cortos con esas inclinaciones, uno después del otro.'],
+            err: [[1 - k, `Las pendientes ${k ? 'decrecen' : 'crecen'}: la curva se dobla hacia ${k ? 'abajo' : 'arriba'}.`], [2, 'En una recta la pendiente no cambia.']],
+            por: `La derivada ${k ? 'decrece' : 'crece'}: es cóncava hacia ${k ? 'abajo' : 'arriba'}.`
+          }; }
+        },
+        {
+          tipo: 'num', ini: [4, 3], rnd: () => { let a, c; do { a = azar(-4, 5); c = azar(-9, 9); } while (!a || !c || a === 1 || a === 2 || a === 3); return [a, c]; },
+          make: (a, c) => ({
+            q: `¿En qué entrada tiene su punto de inflexión ${m(poli(1, -3 * a, c, 1))}?`, r: a,
+            pistas: ['La derivada es una parábola. ¿Dónde está su vértice?', `La derivada es ${m(poli(3, -6 * a, c))}. Su vértice está en ${m(fr(-1 * -6 * a, 6))}.`],
+            err: [[-a, 'Revisá el signo.'], [3 * a, 'El vértice es menos el coeficiente del medio, dividido por el doble del primero.'], [2 * a, 'Falta un 2 en la cuenta del vértice.']],
+            por: `La derivada cambia de decrecer a crecer en ${n(a)}: ahí cambia la concavidad.`
+          })
+        },
+        {
+          tipo: 'num', ini: [-2, 4], rnd: () => { const a = azar(-7, 3); return [a, a + 2 * azar(1, 5)]; },
+          make: (u, v) => ({
+            q: `Una cúbica tiene un máximo local en ${m(`${x} = ${n(u)}`)} y un mínimo local en ${m(`${x} = ${n(v)}`)}. ¿En qué entrada está su punto de inflexión?`, r: (u + v) / 2,
+            pistas: ['La derivada vale 0 en esas dos entradas y es una parábola.', 'El vértice de una parábola está justo en el medio de sus ceros.'],
+            err: [[u + v, 'Falta dividir por 2: se busca el medio.'], [v - u, 'Esa es la distancia entre los dos.']].filter(z => z[0] !== (u + v) / 2),
+            por: `${m(`${fr(`${n(u)} + ${p(v)}`, 2)} = ${n((u + v) / 2)}`)}.`
+          })
+        },
+        {
+          tipo: 'op', ini: [2], rnd: () => [azar(0, 3)],
+          make: k => { const Q = [['crece', 'arriba'], ['crece', 'abajo'], ['decrece', 'arriba'], ['decrece', 'abajo']][k], D = ['positiva y creciente', 'positiva y decreciente', 'negativa y creciente', 'negativa y decreciente'], l = [D[k], D[k ^ 1], D[k ^ 2]], ok = k % 3; const ops = [...l.slice(1, 1 + ok), l[0], ...l.slice(1 + ok)]; return {
+            q: `Un gráfico ${Q[0]} y es cóncavo hacia ${Q[1]}. ¿Cómo es su derivada?`, ok, ops: ops.map(s => s[0].toUpperCase() + s.slice(1)),
+            pistas: ['El signo de la derivada dice si sube o baja.', 'La concavidad dice si la derivada crece o decrece.'],
+            err: [0, 1, 2].filter(i => i !== ok).map(i => [i, ops[i] === D[k ^ 1] ? `El signo está bien. Pero si se dobla hacia ${Q[1]}, la derivada ${k % 2 ? 'decrece' : 'crece'}.` : `Si el gráfico ${Q[0]}, la derivada es ${k < 2 ? 'positiva' : 'negativa'}.`]),
+            por: `${Q[0][0].toUpperCase() + Q[0].slice(1)}: derivada ${k < 2 ? 'positiva' : 'negativa'}. Hacia ${Q[1]}: la derivada ${k % 2 ? 'decrece' : 'crece'}.`
+          }; }
+        },
+        {
+          tipo: 'txt', q: `${m(`<i>y</i> = ${f(1, x)}`)} es cóncava hacia abajo antes de 0 y hacia arriba después. ¿Tiene un punto de inflexión en 0?`,
+          modelo: 'No. La concavidad cambia al pasar por 0, pero 0 no está en el dominio: no hay ningún punto de la curva ahí. Un punto de inflexión tiene que ser un punto del gráfico.',
+          mirar: ['Dice que la función no está definida en 0.', 'Recuerda que la inflexión es un punto de la curva.']
+        }
+      ]
     }
   ],
 
@@ -348,7 +550,13 @@ return {
     { t: 'signo', q: 'En un intervalo la derivada es negativa. ¿Qué hace la función ahí?', ok: 1, ops: ['Es negativa', 'Decrece', 'Tiene un mínimo'], err: { 0: 'La función puede ser positiva y estar bajando.', 2: 'En un mínimo interior la derivada, si existe, es 0.' } },
     { t: 'signo', q: 'En 7 la derivada vale 0. Antes es positiva y después, negativa. ¿Qué hay en 7?', ok: 2, ops: ['Un mínimo local', 'No se puede saber', 'Un máximo local'], err: { 0: 'Crece antes y decrece después: está arriba.', 1: 'Con el cambio de signo sí se sabe.' } },
     { t: 'optimo', q: 'Para hacer máxima una cantidad, ¿qué se deriva?', ok: 0, ops: ['La función que da esa cantidad', 'El dato que está fijo', 'La cantidad de alambre o de material, siempre'], err: { 1: 'El dato fijo sirve para despejar. Se deriva lo que se quiere máximo.', 2: 'Depende del problema: se deriva lo que se quiere hacer máximo o mínimo.' } },
-    { t: 'optimo', q: 'En un intervalo cerrado, ¿dónde puede estar el valor más grande?', ok: 1, ops: ['Solo donde la derivada es 0', 'Donde la derivada es 0 o no existe, o en un extremo', 'Siempre en un extremo'], err: { 0: 'Ahora hay que mirar los extremos y los puntos sin derivada.', 2: 'También puede estar adentro.' } }
+    { t: 'optimo', q: 'En un intervalo cerrado, ¿dónde puede estar el valor más grande?', ok: 1, ops: ['Solo donde la derivada es 0', 'Donde la derivada es 0 o no existe, o en un extremo', 'Siempre en un extremo'], err: { 0: 'Ahora hay que mirar los extremos y los puntos sin derivada.', 2: 'También puede estar adentro.' } },
+    { t: 'antiderivada', q: `¿Qué función tiene derivada ${m(`10${x}`)}?`, ok: 1, ops: ['10', m(`5${x2} + 1`), m(`10${x2}`)], err: { 0: `Esa es la derivada de ${m(`10${x}`)}. Se busca al revés.`, 2: `Su derivada es ${m(`20${x}`)}.` } },
+    { t: 'antiderivada', q: '¿Cuántas antiderivadas tiene una función continua?', ok: 2, ops: ['Una sola', 'Dos, una positiva y una negativa', 'Infinitas'], err: { 0: 'Si a una antiderivada le sumás 5, su derivada no cambia.', 1: 'Podés sumarle cualquier constante, no solo dos.' } },
+    { t: 'area', q: `¿Qué mide ${integral(2, 6, `f(${x})`)} si f es positiva?`, ok: 0, ops: ['El área bajo el gráfico, de 2 a 6', 'Lo que cambia la altura entre 2 y 6', 'La pendiente entre 2 y 6'], err: { 1: 'Eso es f(6) − f(2). La integral suma fajas: es un área.', 2: 'La pendiente es una derivada. La integral mide un área.' } },
+    { t: 'area', q: `Una antiderivada de f vale 3 en 1 y 11 en 5. ¿Cuánto vale ${integral(1, 5, `f(${x})`)}?`, ok: 2, ops: ['14', '2', '8'], err: { 0: 'Se restan los dos valores, no se suman.', 1: 'No se divide por el ancho: solo se restan los valores.' } },
+    { t: 'estudio', q: 'Una curva baja, pero cada vez menos inclinada. ¿Cómo se dobla?', ok: 0, ops: ['Hacia arriba', 'Hacia abajo', 'No se dobla'], err: { 1: 'Las pendientes pasan, por ejemplo, de −5 a −1: crecen.', 2: 'Si la inclinación cambia, la curva se dobla.' } },
+    { t: 'estudio', q: '¿Qué es un punto de inflexión?', ok: 1, ops: ['Donde la función vale 0', 'Donde cambia la concavidad', 'Donde la derivada vale 0'], err: { 0: 'Ese es un cero de la función.', 2: 'Ahí la tangente es horizontal. La inflexión puede tener cualquier pendiente.' } }
   ],
 
   examen: [
@@ -407,7 +615,20 @@ CAPS[6].resumen = {
   ],
   optimo: [
     ['El mejor valor', 'Escribí como función lo que querés máximo o mínimo. Derivá, buscá los ceros y compará.', 'Dos corrales con 120 m: el área es {60x − 1,5x^2}.<br>{60 − 3x = 0} da {x = 20}.', '', 'Controlá también los extremos del intervalo y los puntos sin derivada.']
+  ],
+  antiderivada: [
+    ['Volver de la derivada', 'Se busca una función que tenga esa derivada. El exponente sube uno y se divide por el nuevo.', 'Una antiderivada de {12x^2} es {4x^3}: al derivarla da {12x^2}.', 'Una antiderivada de {x^{n}} es {[x^{n + 1}/n + 1]}, con {n} natural.', 'Derivá para controlar.'],
+    ['La constante', 'Al derivar, los números sueltos se pierden. Por eso hay infinitas antiderivadas.', '{x^2} y {x^2 + 9} tienen derivada {2x}.', '{F(x) + C}', 'Un dato, como el valor en 0, dice cuál es la constante.']
+  ],
+  area: [
+    ['Qué es la integral', 'Es el área entre el gráfico y el eje, si la función es positiva. Sale de sumar rectángulos cada vez más finos.', 'El área bajo el gráfico de la velocidad es la distancia recorrida.', '', 'Si el gráfico está debajo del eje, el área es el opuesto de la integral.'],
+    ['Regla de Barrow', 'Buscá una antiderivada y restá sus valores en los dos extremos.', 'Bajo {y = 1 + 6x − x^2}, entre 1 y 4: {[92/3] − [11/3] = 27}.', 'La integral de {f} entre {a} y {b} es {F(b) − F(a)}.', 'Se reemplaza en la antiderivada, no en la función.']
+  ],
+  estudio: [
+    ['Para qué lado se dobla', 'Hacia arriba si las pendientes crecen. Hacia abajo si decrecen.', '{y = x^2}: las pendientes van de negativas a positivas. Se dobla hacia arriba.', '', 'No es lo mismo que crecer o decrecer.'],
+    ['Punto de inflexión', 'Un punto de la curva donde cambia la concavidad.', '{x^3 − 9x^2 + 24x − 15}: máximo en 2, mínimo en 4 e inflexión en 3, justo en el medio.', '', '']
   ]
 };
 // Dibujos del resumen: tema y número de tarjeta (desde 0)
-CAPS[6].figs = { instante: 0, derivada: 1, signo: 1, optimo: 0 };
+CAPS[6].figs = { instante: 0, derivada: 1, signo: 1, optimo: 0, area: 1, estudio: 1 };
+mover(6, 'signo', 'derivada', 'Mover la función y su derivada');

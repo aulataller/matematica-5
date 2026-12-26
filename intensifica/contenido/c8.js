@@ -9,8 +9,8 @@ const aro = (a, b, r) => Array.from({ length: 73 }, (_, i) => [a + r * Math.cos(
 const arco = (a, b, r, g1, g2) => Array.from({ length: 41 }, (_, i) => { const g = (g1 + (g2 - g1) * i / 40) * Math.PI / 180; return [a + r * Math.cos(g), b + r * Math.sin(g)]; });
 return {
   num: 8, titulo: 'Circunferencia y parábola: ecuaciones e intersecciones', corto: 'circunferencia y parábola', neg: true,
-  mapa: [['circ'], ['recta', 'faros'], ['foco'], ['tangente']],
-  fuera: 'Quedan fuera los puntos que están al doble de distancia de uno que de otro (sección 1.1, página 121) y los puntos comunes de una parábola y una circunferencia (sección 4.2, páginas 128 y 129): si entran, estudialos del libro. En el primer tema tenés el video.',
+  mapa: [['circ'], ['recta', 'faros'], ['foco'], ['tangente'], ['mixta']],
+  fuera: 'Quedan fuera los puntos que están al doble de distancia de uno que de otro (sección 1.1, página 121): si entran, estudialos del libro. En el primer tema tenés el video.',
   previo: 'Este capítulo usa <a href="#7/distancia">la distancia de un punto a una recta</a> (capítulo 7). También completar cuadrados y el discriminante (Matemática 3, capítulo 7).',
   pregunta: 'si una antena da señal hasta 10 km, ¿cuántos kilómetros de una ruta recta tienen señal?',
 
@@ -338,6 +338,73 @@ return {
           mirar: ['Compara con la pendiente de la tangente.', 'Explica por qué hay un solo punto.']
         }
       ]
+    },
+    {
+      id: 'mixta', t: 'Parábola y circunferencia', sec: 'Sección 4.2', pag: '128 y 129', antes: ['tangente'],
+      meta: 'Encontrar los puntos comunes de una circunferencia y una parábola.',
+      esencial: [
+        ['Los puntos comunes cumplen las dos ecuaciones a la vez.', 'Es un sistema.'],
+        [`Conviene reemplazar ${m(x2)}, no ${y}.`, `De ${m(`${y} = ${x2} − 1`)} sale ${m(`${x2} = ${y} + 1`)}. Así queda una ecuación de segundo grado en ${y}.`],
+        [`Con cada ${y} hay que volver a la parábola.`, `Si ${m(x2)} da positivo, son dos puntos; si da 0, uno; si da negativo, ninguno.`],
+        ['Puede haber de 0 a 4 puntos comunes.', 'Depende de la altura de la parábola.']
+      ],
+      fig: () => ejes({ ex: [-4, 4, 1], ey: [-4, 4, 1], igual: 1, curvas: [[aro(0, 0, Math.sqrt(13)), ''], [u => u * u - 1]], puntos: [[2, 3, '(2; 3)', 9, 2], [-2, 3, '(−2; 3)', -9, 2]], nx: 'x', rot: 'Una circunferencia con centro en el origen y una parábola que la corta en los puntos (−2; 3) y (2; 3)' }),
+      ejemplo: {
+        t: `Puntos comunes de ${x2} + ${y2} = 13 e ${y} = ${x2} − 1`,
+        pasos: [
+          [`${x2} = ${y} + 1`, `De la parábola, despejamos ${m(x2)}.`],
+          [`${y} + 1 + ${y2} = 13`, 'Reemplazamos en la circunferencia.'],
+          [`${y2} + ${y} − 12 = 0`, 'Pasamos todo a un miembro.'],
+          [`${y} = 3 o ${y} = −4`, 'Suman −1 y multiplicados dan −12.'],
+          [`${x2} = 4 o ${x2} = −3`, `Volvemos a ${m(`${x2} = ${y} + 1`)}. El −4 se descarta: ningún cuadrado es negativo.`],
+          ['(2; 3) y (−2; 3)', 'Dos puntos.']
+        ]
+      },
+      cuidado: `Los valores de ${y} son alturas, no puntos. Cada altura puede dar dos puntos, uno o ninguno.`,
+      videos: [['parabola-que-sube', 'De ninguno a cuatro']],
+      ej: [
+        {
+          tipo: 'num', ini: [4, 3], rnd: () => { let p, c; do { p = azar(1, 5); c = azar(1, 9); } while ((c === 1 && p === 3) || (c === 2 && p === 1) || (c === 13) || (c === 0)); return [p, c]; },
+          make: (p, c) => ({
+            q: `En ${m(`${x2} + ${y2} = ${p * p + p + c}`)} se reemplaza ${m(x2)} por ${m(`${y} + ${c}`)}. ¿Qué dos valores de ${y} salen?`, r: [-p - 1, p], rot: ['Menor', 'Mayor'],
+            pistas: [`Queda ${m(`${y2} + ${y} + ${c} = ${p * p + p + c}`)}.`, `Pasá todo a un miembro: ${m(`${y2} + ${y} − ${p * (p + 1)} = 0`)}.`],
+            err: [[[-p, p + 1], `Están cambiados los signos: los dos tienen que sumar −1.`]],
+            por: `Suman −1 y multiplicados dan ${n(-p * (p + 1))}: son ${n(-p - 1)} y ${p}.`
+          })
+        },
+        {
+          tipo: 'op', ini: [6, -2, 5], rnd: () => { const k = azar(0, 2), c = azar(3, 9); return [c, [azar(-c + 1, 4) || 1, -c, -c - azar(1, 5)][k], 0]; },
+          make: (c, v) => { const ok = v + c < 0 ? 0 : v + c ? 2 : 1; return {
+            q: `La parábola es ${m(`${y} = ${x2} − ${c}`)} y una altura posible es ${m(`${y} = ${n(v)}`)}. ¿Cuántos puntos da esa altura?`, ok, ops: ['Ninguno', 'Uno', 'Dos'],
+            pistas: [`Calculá ${m(x2)} con esa altura.`, `${m(`${x2} = ${n(v)} + ${c} = ${n(v + c)}`)}.`],
+            err: [[0, `${m(`${x2} = ${n(v + c)}`)} sí tiene solución.`], [1, v + c < 0 ? `${m(`${x2} = ${n(v + c)}`)}: ningún cuadrado es negativo.` : `Hay dos números con cuadrado ${n(v + c)}, uno positivo y otro negativo.`], [2, v + c ? `${m(`${x2} = ${n(v + c)}`)}: ningún cuadrado es negativo.` : `Solo el 0 tiene cuadrado 0.`]].filter(z => z[0] !== ok),
+            por: `${m(`${x2} = ${n(v + c)}`)} tiene ${['cero soluciones', 'una solución', 'dos soluciones'][ok]}.`
+          }; }
+        },
+        {
+          tipo: 'num', ini: [2, 7], rnd: () => { const [a, c] = elegir([2, 1], [3, 5], [2, 2], [3, 7], [3, 4], [2, 3], [4, 11], [4, 13], [4, 10]); return [a, c]; },
+          make: (a, c) => { const h = a * a - c, r2 = a * a + h * h; return {
+            q: `Un punto común de ${m(`${x2} + ${y2} = ${r2}`)} e ${m(`${y} = ${x2} − ${c}`)} tiene altura ${n(h)}. ¿Cuál es su ${x} positiva?`, r: a,
+            pistas: ['Usá la parábola con esa altura.', `${m(`${x2} = ${n(h)} + ${c}`)}.`],
+            err: [[a * a, `Ese es ${m(x2)}. Ahora buscá ${x}.`]],
+            por: `${m(`${x2} = ${a * a}`)}, así que ${m(`${x} = ${a}`)}. El otro punto está en ${n(-a)}.`
+          }; }
+        },
+        {
+          tipo: 'op', ini: [3, 5], rnd: () => { const r = azar(3, 9); return [r, elegir(r + azar(1, 4), r)]; },
+          make: (r, c) => { const ok = c > r ? 1 : 2; return {
+            q: `La circunferencia es ${m(`${x2} + ${y2} = ${r * r}`)} y la parábola, ${m(`${y} = ${x2} + ${c}`)}. ¿Cuántos puntos comunes tienen?`, ok, ops: ['Dos', 'Ninguno', 'Uno'],
+            pistas: [`¿Cuál es el punto más alto de la circunferencia? ¿Y el más bajo de la parábola?`, `La circunferencia llega hasta la altura ${r}. La parábola empieza en ${c}.`],
+            err: [[0, `La parábola no baja de ${c} y la circunferencia no sube de ${r}.`], [ok === 1 ? 2 : 1, ok === 1 ? `Las alturas no coinciden: ${r} es menor que ${c}.` : `Las dos llegan a (0; ${r}).`]],
+            por: ok === 1 ? `La parábola queda toda arriba de la circunferencia.` : `Se tocan solo en (0; ${r}).`
+          }; }
+        },
+        {
+          tipo: 'txt', q: `Para encontrar los puntos comunes de ${m(`${x2} + ${y2} = 30`)} e ${m(`${y} = ${x2}`)}, alguien reemplaza ${y} por ${m(x2)} y otra persona, ${m(x2)} por ${y}. ¿Qué ecuación le queda a cada una? ¿Cuál preferís?`,
+          modelo: 'A la primera le queda x² + x⁴ = 30, de grado 4. A la segunda, y + y² = 30, de grado 2, que se resuelve con la fórmula. Da y = 5 o y = −6. Con 5, x² = 5 da dos puntos. Con −6 no hay ninguno.',
+          mirar: ['Escribe las dos ecuaciones.', 'Elige la de segundo grado y dice por qué.']
+        }
+      ]
     }
   ],
 
@@ -351,7 +418,9 @@ return {
     { t: 'foco', q: `¿Dónde está el foco de ${M(`${y} = ${f(1, 8)}${pot(`(${x} − 1)`, 2)}`)}?`, ok: 0, ops: [`En ${M(par(1, 2))}`, `En ${M(par(1, 8))}`, `En ${M(par(1, 0))}`], err: { 1: `La altura del foco es ${M(f(1, '4<i>a</i>'))}: la cuarta parte de 8.`, 2: 'Ese es el vértice.' } },
     { t: 'foco', q: `¿Cómo es la parábola ${M(`${x} = ${y2}`)}?`, ok: 2, ops: ['Se abre hacia arriba', 'Se abre hacia abajo', 'Está acostada y se abre a la derecha'], err: { 0: `Eso es ${M(`${y} = ${x2}`)}. Acá están intercambiadas.`, 1: `${x} no puede ser negativo, pero ${y} puede ser cualquiera.` } },
     { t: 'tangente', q: 'Al igualar una recta no vertical y una parábola quedó discriminante 0. ¿Qué pasa?', ok: 1, ops: ['No se tocan', 'La recta es tangente', 'Se cortan en dos puntos'], err: { 0: 'Eso es con discriminante negativo.', 2: 'Eso es con discriminante positivo.' } },
-    { t: 'tangente', q: `¿Para qué valores de ${x} se cortan ${M(`${y} = ${x2}`)} y ${M(`${y} = 5${x}`)}?`, ok: 0, ops: ['0 y 5', 'Solo 5', 'Solo 0'], err: { 1: `Al dividir por ${x} se pierde el 0.`, 2: `${M(`${x2} − 5${x}`)} tiene dos raíces.` } }
+    { t: 'tangente', q: `¿Para qué valores de ${x} se cortan ${M(`${y} = ${x2}`)} y ${M(`${y} = 5${x}`)}?`, ok: 0, ops: ['0 y 5', 'Solo 5', 'Solo 0'], err: { 1: `Al dividir por ${x} se pierde el 0.`, 2: `${M(`${x2} − 5${x}`)} tiene dos raíces.` } },
+    { t: 'mixta', q: `¿Cuántos puntos comunes puede tener una circunferencia con una parábola?`, ok: 2, ops: ['Dos como mucho', 'Siempre cuatro', 'De ninguno a cuatro'], err: { 0: 'Eso vale para una recta y una circunferencia. Una parábola puede entrar y salir dos veces.', 1: 'Si la parábola está lejos, no se tocan.' } },
+    { t: 'mixta', q: `Al buscar los puntos comunes quedó ${m(`${x2} = −5`)}. ¿Qué quiere decir?`, ok: 1, ops: [`Que ${x} es −5`, 'Que con esa altura no hay ningún punto', 'Que hay dos puntos'], err: { 0: `El cuadrado de −5 es 25. Ningún real tiene cuadrado −5.`, 2: 'Habría dos puntos si el cuadrado fuera positivo.' } }
   ],
 
   examen: [
@@ -408,7 +477,10 @@ CAPS[8].resumen = {
   ],
   tangente: [
     ['Tocar una sola vez', 'Igualá la recta y la parábola. Si la ecuación tiene una sola solución, la recta es tangente.', '{x^2 − 8x − 4n = 0} tiene una sola si {64 + 16n = 0}: {n = −4}.', 'Discriminante 0: {b^2 − 4ac = 0}.', 'Una recta vertical corta en un punto y no es tangente.']
+  ],
+  mixta: [
+    ['Parábola y circunferencia', 'Se despeja el cuadrado de la parábola y se reemplaza en la circunferencia. Con cada altura se vuelve a la parábola.', '{x^2 + y^2 = 13} e {y = x^2 − 1}: queda {y^2 + y − 12 = 0}.<br>Alturas 3 y −4. Con 3 salen (2; 3) y (−2; 3); con −4, ninguno.', '', 'Puede haber de 0 a 4 puntos comunes.']
   ]
 };
 // Dibujos del resumen: tema y número de tarjeta (desde 0)
-CAPS[8].figs = { circ: 0, recta: 1, faros: 0, foco: 0, tangente: 0 };
+CAPS[8].figs = { circ: 0, recta: 1, faros: 0, foco: 0, tangente: 0, mixta: 0 };
