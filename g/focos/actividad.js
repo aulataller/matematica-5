@@ -20,9 +20,11 @@ const FOCOS = (() => {
           for (let i = 0; i <= Math.abs(d); i += 2) { const c = mod(a + Math.sign(d) * i); if (!e.m.includes(c)) e.m.push(c); }
         } },
       F: { nombre: 'Punto F', pasos: [2, 3], salto: .3, en: e => e.F,
-        mover(e, p, g, paso) {
-          let q = { x: entre(p.x, -4, 6.4), y: entre(p.y, -4.2, 4.2) }; const d = Math.hypot(q.x, q.y) || 1, de = d < R ? Math.min(d, 2.5) : Math.max(d, 3.6);
-          if (paso === 3 && d < R) return; // en la última pregunta F queda afuera
+        mover(e, p, g, paso, tecla) {
+          let q = { x: entre(p.x, -4, 6.4), y: entre(p.y, -4.2, 4.2) }; const d = Math.hypot(q.x, q.y) || 1;
+          // Con el teclado, un paso hacia la circunferencia la cruza de un salto.
+          const adentro = tecla ? (afuera(e) ? paso < 3 && d < 3.45 : d < 2.65) : d < R, de = adentro ? Math.min(d, 2.5) : Math.max(d, 3.6);
+          if (paso === 3 && adentro) return; // en la última pregunta F queda afuera
           q = { x: Math.round(q.x * de / d * 10) / 10, y: Math.round(q.y * de / d * 10) / 10 };
           if (dist(q, e.F) > .01) { e.F = q; e.m = []; }
         } }
