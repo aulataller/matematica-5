@@ -352,7 +352,7 @@ return {
         ['Mirá la forma: un solo pico y simetría.', 'Una cola larga de un lado avisa que no sirve.'],
         ['Mirá si media menos 2 desvíos es un valor posible.', 'Si da un tiempo o un ingreso negativo, no sirve.'],
         ['Contá: cerca del 68 % a menos de 1 desvío y del 95 % a menos de 2.', ''],
-        ['Si no es normal, usá frecuencias, la mediana o Chebyshev.', 'Chebyshev vale siempre, pero promete menos.']
+        ['Si no es normal, usá frecuencias, la mediana o Chebyshev.', 'Chebyshev sigue valiendo, pero promete menos.']
       ],
       fig: () => { const v = [62, 78, 54, 34, 21, 13, 8, 5, 3]; let s = L(66, 96, 332, 96) + L(10, 96, 66, 96, 'eje'); v.forEach((h, i) => s += R(70 + i * 28, 96 - h, 27, h, 'g')); s += `<polyline class="nada eje" points="${Array.from({ length: 80 }, (_, i) => { const u = 12 + i * 4; return u + ',' + (96 - 52 * Math.exp(-(((u - 135) / 62) ** 2) / 2)); }).join(' ')}"/>` + L(70, 12, 70, 100) + T(70, 114, '0') + T(36, 114, 'imposible', '') + T(200, 24, 'cola larga', 'f izq'); return svg(340, 120, s, 'Barras altas cerca de 0 y una cola larga a la derecha. La curva normal punteada se mete en los valores negativos'); },
       ejemplo: {
@@ -480,7 +480,7 @@ CAPS[12].resumen = {
     ['Medio punto', 'Cuando se cuentan éxitos, cada número es una barra de ancho 1. Empezá en el borde de la barra.', '23 o más: desde 22,5.<br>Más de 23: desde 23,5.', 'La barra de {k} va de {k − 0,5} a {k + 0,5}.', '']
   ],
   cuando: [
-    ['Cuándo no usarla', 'Si hay una cola larga, dos picos o valores imposibles, la normal no corresponde.', 'Media 40 y desvío 35: {40 − 2 · 35 = −30}. Un tiempo no es negativo.', '', 'Chebyshev vale siempre: a menos de 2 desvíos hay al menos 75 %.']
+    ['Cuándo no usarla', 'Si hay una cola larga, dos picos o valores imposibles, la normal no corresponde.', 'Media 40 y desvío 35: {40 − 2 · 35 = −30}. Un tiempo no es negativo.', '', 'Chebyshev sigue valiendo: a menos de 2 desvíos hay al menos 75 %.']
   ]
 };
 // Dibujos del resumen: tema y número de tarjeta (desde 0)

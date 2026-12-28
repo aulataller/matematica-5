@@ -467,7 +467,7 @@ CAPS[13].resumen = {
     ['Duplicar la apuesta', 'Se gana poco casi siempre y se pierde mucho muy pocas veces. En promedio, nada.', 'Con 5 apuestas desde $500: 31 veces de 32 se ganan $500; 1 vez se pierden $15.500.', '', '']
   ],
   margen: [
-    ['Margen de una encuesta', 'Es cuánto puede alejarse el resultado del valor verdadero. Cuanta más gente, menor es.', 'Con 2.500 personas: {[1/√2.500] = 0,02}, 2 puntos.', 'Con {n} personas, {[1/√n]}.', 'Con sorteo y una muestra grande. Se cumple unas 95 de cada 100 veces.']
+    ['Margen de una encuesta', 'Es cuánto puede alejarse el resultado del valor verdadero. Cuanta más gente, menor es.', 'Con 2.500 personas: {[1/√2.500] = 0,02}, 2 puntos.', 'Con {n} personas, {[1/√n]}.', 'Con sorteo y una muestra grande, pero mucho menor que la población. Se cumple unas 95 de cada 100 veces.']
   ],
   mitad: [
     ['La mitad del margen', 'Hay que preguntar a 4 veces más personas.', 'Con 256, el margen es 6,25 puntos. Con 1.024, 3,125.', '{[1/√(4n)] = [1/2] · [1/√n]}', 'Más respuestas no arreglan un mal sorteo.']
