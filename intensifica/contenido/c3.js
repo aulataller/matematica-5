@@ -216,7 +216,7 @@ return {
       id: 'suma', t: 'Seno y coseno de sumas y diferencias', sec: 'Sección 6', pag: '47 a 49', antes: ['seno'],
       meta: 'Usar las fórmulas del seno y el coseno con sumas y restas de ángulos.',
       esencial: [
-        ['El seno de una suma no es la suma de los senos.', 'Con 30° y 60°: el seno de 90° es 1, pero los senos suman casi 1,37.'],
+        ['El seno de una suma no es, en general, la suma de los senos.', 'Con 30° y 60°: el seno de 90° es 1, pero los senos suman casi 1,37.'],
         [`${m(`${sen}(${al} + ${be})`)} mezcla senos y cosenos.`, `Es ${m(`${sen}${al} ${cos}${be} + ${cos}${al} ${sen}${be}`)}.`],
         [`${m(`${cos}(${al} − ${be})`)} junta cosenos con cosenos y senos con senos.`, `Es ${m(`${cos}${al} ${cos}${be} + ${sen}${al} ${sen}${be}`)}. Con una resta de ángulos queda un más.`],
         ['Si los dos ángulos son iguales, sale el seno del doble.', `${m(`${sen}(2${al}) = 2 ${sen}${al} ${cos}${al}`)}.`]
@@ -239,7 +239,7 @@ return {
           make: (a, b, c, d, e, f) => ({
             q: `Dos ángulos agudos cumplen ${m(`${sen}${al} = ${fr(a, c)}`)}, ${m(`${cos}${al} = ${fr(b, c)}`)}, ${m(`${sen}${be} = ${fr(d, f)}`)} y ${m(`${cos}${be} = ${fr(e, f)}`)}. Calculá ${m(`${sen}(${al} + ${be})`)}.`, r: F(a * e + b * d, c * f),
             pistas: ['Es seno por coseno más coseno por seno.', m(`${fr(a, c)} · ${fr(e, f)} + ${fr(b, c)} · ${fr(d, f)}`)],
-            err: [[F(a * f + d * c, c * f), 'Sumaste los senos. El seno de una suma no es la suma de los senos.'], [F(b * e + a * d, c * f), `Esa es la cuenta de ${m(`${cos}(${al} − ${be})`)}.`]],
+            err: [[F(a * f + d * c, c * f), 'Sumaste los senos. El seno de una suma no es, en general, la suma de los senos.'], [F(b * e + a * d, c * f), `Esa es la cuenta de ${m(`${cos}(${al} − ${be})`)}.`]],
             por: `${m(`${fr(a * e, c * f)} + ${fr(b * d, c * f)} = ${fr(a * e + b * d, c * f)}`)}.`
           })
         },
@@ -537,7 +537,7 @@ CAPS[3].resumen = {
     ['Dónde empieza', 'Buscá dónde lo de adentro vale 0.', 'En {sen (2x − π)} es en {x = [π/2]}, no en {π}.', '', '']
   ],
   suma: [
-    ['Seno de una suma', 'Seno por coseno, más coseno por seno.', 'sen 105° sale con 60° y 45°.', '{sen (α + β) = sen α cos β + cos α sen β}', 'No es la suma de los senos.'],
+    ['Seno de una suma', 'Seno por coseno, más coseno por seno.', 'sen 105° sale con 60° y 45°.', '{sen (α + β) = sen α cos β + cos α sen β}', 'No es, en general, la suma de los senos.'],
     ['Coseno de una diferencia', 'Coseno por coseno, más seno por seno.', 'Con 90° y 30°: {0 · cos 30° + 1 · sen 30° = 0,5}. Y {cos 60° = 0,5}.', '{cos (α − β) = cos α cos β + sen α sen β}', 'Los ángulos se restan, pero en el medio va un más.'],
     ['Seno del doble', 'Es la fórmula de la suma con los dos ángulos iguales.', 'Seno 0,6 y coseno 0,8: {2 · 0,6 · 0,8 = 0,96}.', '{sen (2α) = 2 sen α cos α}', '']
   ],

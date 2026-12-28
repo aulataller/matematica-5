@@ -212,7 +212,7 @@ return {
         ['Una función es continua en un punto si existe ahí, tiene límite y los dos números coinciden.', ''],
         ['Puede fallar de varias maneras.', 'Hueco, salto, asíntota o punto suelto.'],
         ['Los polinomios son continuos siempre. Las racionales, raíces, exponenciales, logaritmos y trigonométricas, donde existen.', ''],
-        ['Una función continua no saltea valores.', 'Entre dos salidas, toma todas las intermedias.'],
+        ['Una función continua en un intervalo no saltea valores.', 'Entre dos salidas, toma todas las intermedias.'],
         ['Teorema de Bolzano: si es continua en un intervalo y cambia de signo en los extremos, vale 0 en algún punto del medio.', 'Asegura que hay una raíz, pero no dice dónde.']
       ],
       fig: () => ejes({ ex: [0, 5, 1], ey: [-3, 4, 1], alto: 180, curvas: [[u => u * u * u / 10 - 2 + u * .2, 'gr', .5, 3.6]], puntos: [[.5, -1.8875, 'negativa', 8, 18], [3.6, 3.3856, 'positiva', -9, 0], [2.47, 0, 'acá vale 0', -9, -8]], nx: 'x', rot: 'Una curva continua que empieza negativa, termina positiva y corta el eje en un punto' }),

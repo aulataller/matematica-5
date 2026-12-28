@@ -342,7 +342,7 @@ return {
         ['Igual a un número: los dos puntos que están a esa distancia.', 'Uno a cada lado del centro.'],
         ['Menor que un número: los que están cerca.', 'Es un solo intervalo, con el centro en el medio.'],
         ['Mayor que un número: los que están lejos.', 'Son dos tramos, uno para cada lado.'],
-        [`Si ${x} tiene un factor, se saca afuera.`, `${m(`|2${x} − 14| = 2 · |${x} − 7|`)}: el doble de la distancia a 7.`]
+        [`Si ${x} tiene un factor positivo, se saca afuera.`, `${m(`|2${x} − 14| = 2 · |${x} − 7|`)}: el doble de la distancia a 7.`]
       ],
       fig: () => { const X = v => 20 + (v - 2) * 30, f = (y, t, l) => T(170, y - 16, t, 'f') + L(8, y, 332, y).replace('/>', ` ${PUNTA}/>`) + l.map(([a, b]) => `<line x1="${a === null ? 10 : X(a)}" y1="${y}" x2="${b === null ? 322 : X(b)}" y2="${y}" class="gr" style="stroke-width:5"/>`).join('') + [5, 7, 9].map(v => T(X(v), y + 21, v)).join('') + L(X(7), y - 5, X(7), y + 5); return svg(340, 206, f(32, 'a distancia 2 de 7', []) + C(X(5), 32, 5, 'n') + C(X(9), 32, 5, 'n') + f(102, 'a menos de 2', [[5, 9]]) + C(X(5), 102, 5, 'b') + C(X(9), 102, 5, 'b') + f(172, 'a 2 o más', [[null, 5], [9, null]]) + C(X(5), 172, 5, 'n') + C(X(9), 172, 5, 'n'), 'Tres rectas con centro en 7: los puntos 5 y 9; el intervalo entre 5 y 9; y los dos tramos de afuera'); },
       ejemplo: {
