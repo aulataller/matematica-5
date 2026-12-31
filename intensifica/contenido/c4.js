@@ -6,7 +6,7 @@ const poli = (a, g, c) => `${a === 1 ? '' : n(a)}${k}${g > 1 ? `<sup>${g}</sup>`
 return {
   num: 4, titulo: 'Límite de sucesiones: series y el número e', corto: 'límite de sucesiones', neg: true,
   mapa: [['limite'], ['cociente', 'serie'], ['tope', 'armonica'], ['fractal']],
-  fuera: 'Quedan fuera la diferencia de raíces (sección 2, página 59), el área del copo de Koch (sección 3.3, página 63) y la propiedad de encierro (sección 4.2, páginas 67 y 68): si entran, estudialas del libro.',
+  fuera: 'Quedan fuera la diferencia de raíces (sección 2, página 59), el área del copo de Koch (sección 3.3, página 63) y la propiedad de encierro (sección 4.2, páginas 68 y 69): si entran, estudialas del libro.',
   pregunta: 'si a Aquiles siempre le queda un tramo por correr, ¿alcanza a la tortuga?',
 
   temas: [
@@ -204,7 +204,7 @@ return {
       ]
     },
     {
-      id: 'tope', t: 'Sucesiones crecientes y acotadas: el número e', sec: 'Sección 4', pag: '64 a 67', antes: ['cociente'],
+      id: 'tope', t: 'Sucesiones crecientes y acotadas: el número e', sec: 'Sección 4', pag: '65 a 68', antes: ['cociente'],
       meta: 'Reconocer cuándo una sucesión creciente tiene límite y qué es el número e.',
       esencial: [
         ['Si una sucesión nunca baja y no pasa de cierto número, tiene límite.', 'Lo mismo si nunca sube y no baja de cierto número. El libro lo admite sin prueba.'],
