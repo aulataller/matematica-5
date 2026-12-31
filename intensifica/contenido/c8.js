@@ -10,13 +10,13 @@ const arco = (a, b, r, g1, g2) => Array.from({ length: 41 }, (_, i) => { const g
 return {
   num: 8, titulo: 'Circunferencia y parábola: ecuaciones e intersecciones', corto: 'circunferencia y parábola', neg: true,
   mapa: [['circ'], ['recta', 'faros'], ['foco'], ['tangente'], ['mixta']],
-  fuera: 'Quedan fuera los puntos que están al doble de distancia de uno que de otro (sección 1.1, página 121): si entran, estudialos del libro. En el primer tema tenés el video.',
+  fuera: 'Quedan fuera los puntos que están al doble de distancia de uno que de otro (sección 1.1, página 123): si entran, estudialos del libro. En el primer tema tenés el video.',
   previo: 'Este capítulo usa <a href="#7/distancia">la distancia de un punto a una recta</a> (capítulo 7). También completar cuadrados y el discriminante (Matemática 3, capítulo 7).',
   pregunta: 'si una antena da señal hasta 10 km, ¿cuántos kilómetros de una ruta recta tienen señal?',
 
   temas: [
     {
-      id: 'circ', t: 'Ecuación de la circunferencia', sec: 'Sección 1', pag: '120 y 121', antes: [],
+      id: 'circ', t: 'Ecuación de la circunferencia', sec: 'Sección 1', pag: '122 y 123', antes: [],
       meta: 'Encontrar el centro y el radio en una ecuación desarrollada.',
       esencial: [
         [`${M(`(${x} − ${A})<sup>2</sup> + (${y} − ${B})<sup>2</sup> = <i>r</i><sup>2</sup>`)} es la circunferencia de centro ${M(par(A, B))} y radio <i>r</i>.`, 'Es Pitágoras: todos los puntos a distancia <i>r</i> del centro.'],
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'recta', t: 'Rectas y circunferencias', sec: 'Sección 2', pag: '122 y 123', antes: ['circ'],
+      id: 'recta', t: 'Rectas y circunferencias', sec: 'Sección 2', pag: '123 a 125', antes: ['circ'],
       meta: 'Decir cuántos puntos comunes hay, encontrarlos y calcular una cuerda.',
       esencial: [
         ['Compará la distancia del centro a la recta con el radio.', 'Menor: dos puntos. Igual: uno, es tangente. Mayor: ninguno.'],
@@ -145,7 +145,7 @@ return {
       ]
     },
     {
-      id: 'faros', t: 'Intersección de circunferencias', sec: 'Sección 3', pag: '123 a 126', antes: ['circ'],
+      id: 'faros', t: 'Intersección de circunferencias', sec: 'Sección 3', pag: '125 a 128', antes: ['circ'],
       meta: 'Encontrar un punto a partir de sus distancias a otros tres.',
       esencial: [
         ['Cada distancia da una circunferencia.', 'El punto está en todas a la vez.'],
@@ -209,7 +209,7 @@ return {
       ]
     },
     {
-      id: 'foco', t: 'Foco y directriz de una parábola movida', sec: 'Sección 4', pag: '126 y 127', antes: [],
+      id: 'foco', t: 'Foco y directriz de una parábola movida', sec: 'Sección 4', pag: '128 y 129', antes: [],
       meta: 'Encontrar vértice, foco y directriz de una parábola de eje vertical u horizontal.',
       esencial: [
         ['Los puntos de una parábola están a igual distancia del foco y de la directriz.', ''],
@@ -275,7 +275,7 @@ return {
       ]
     },
     {
-      id: 'tangente', t: 'Hasta que toque una sola vez', sec: 'Sección 4.1', pag: '128', antes: ['foco'],
+      id: 'tangente', t: 'Hasta que toque una sola vez', sec: 'Sección 4.1', pag: '130', antes: ['foco'],
       meta: 'Encontrar los puntos comunes de una recta y una parábola, y la recta tangente con una pendiente dada.',
       esencial: [
         ['Igualá la recta y la parábola.', 'Queda una ecuación cuadrática: sus soluciones son los puntos comunes.'],
@@ -340,7 +340,7 @@ return {
       ]
     },
     {
-      id: 'mixta', t: 'Parábola y circunferencia', sec: 'Sección 4.2', pag: '128 y 129', antes: ['tangente'],
+      id: 'mixta', t: 'Parábola y circunferencia', sec: 'Sección 4.2', pag: '130 y 131', antes: ['tangente'],
       meta: 'Encontrar los puntos comunes de una circunferencia y una parábola.',
       esencial: [
         ['Los puntos comunes cumplen las dos ecuaciones a la vez.', 'Es un sistema.'],

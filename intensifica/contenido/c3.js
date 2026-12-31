@@ -213,7 +213,7 @@ return {
       ]
     },
     {
-      id: 'suma', t: 'Seno y coseno de sumas y diferencias', sec: 'Sección 6', pag: '47 a 49', antes: ['seno'],
+      id: 'suma', t: 'Seno y coseno de sumas y diferencias', sec: 'Sección 6', pag: '46 a 49', antes: ['seno'],
       meta: 'Usar las fórmulas del seno y el coseno con sumas y restas de ángulos.',
       esencial: [
         ['El seno de una suma no es, en general, la suma de los senos.', 'Con 30° y 60°: el seno de 90° es 1, pero los senos suman casi 1,37.'],

@@ -3,7 +3,7 @@ CAPS[1] = (() => {
 return {
   num: 1, titulo: 'Funciones por partes: valor absoluto y parte entera', corto: 'funciones por partes', neg: true,
   mapa: [['partes'], ['salto', 'modulo'], ['entera', 'distancias'], ['intervalo']],
-  fuera: 'Quedan fuera el redondeo con parte entera (sección 4.1, páginas 14 y 15) y los problemas de tarifas con tres tramos (página 10): si entran, estudialos del libro.',
+  fuera: 'Quedan fuera el redondeo con parte entera (sección 4.1, página 14) y los problemas de tarifas con tres tramos (página 10): si entran, estudialos del libro.',
   pregunta: 'si pasar de cierto sueldo hace pagar un impuesto, ¿conviene siempre aceptar un aumento?',
 
   temas: [
@@ -335,7 +335,7 @@ return {
       ]
     },
     {
-      id: 'intervalo', t: 'Valor absoluto y distancia', sec: 'Subsección 3.2', pag: '12 y 13', antes: ['distancias'],
+      id: 'intervalo', t: 'Valor absoluto y distancia', sec: 'Subsección 3.2', pag: '12', antes: ['distancias'],
       meta: 'Resolver ecuaciones e inecuaciones con un valor absoluto mirando distancias en la recta.',
       esencial: [
         [`${m(`|${x} − ${A}|`)} es la distancia de ${x} a ${A}.`, `${m(`|${x} + 5|`)} es ${m(`|${x} − (−5)|`)}: la distancia a −5.`],
