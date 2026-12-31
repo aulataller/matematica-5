@@ -206,7 +206,7 @@ return {
       ]
     },
     {
-      id: 'continua', t: 'Funciones continuas', sec: 'Sección 5', pag: '83 a 85', antes: ['laterales'],
+      id: 'continua', t: 'Funciones continuas', sec: 'Sección 5', pag: '83 a 86', antes: ['laterales'],
       meta: 'Decidir si una función es continua y usarlo para asegurar que una ecuación tiene solución.',
       esencial: [
         ['Una función es continua en un punto si existe ahí, tiene límite y los dos números coinciden.', ''],
