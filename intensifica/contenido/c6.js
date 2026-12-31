@@ -5,13 +5,13 @@ const integral = (a, b, s) => m(`<span style="font-size:1.7em;line-height:.8;ver
 return {
   num: 6, titulo: 'Derivada e integral: ritmo de cambio y áreas', corto: 'la derivada', neg: true,
   mapa: [['instante'], ['derivada'], ['reglas'], ['signo', 'antiderivada'], ['optimo', 'area'], ['estudio']],
-  fuera: `Quedan fuera el área entre dos curvas (sección 6.3, página 102), la prueba de que el área es una antiderivada (sección 6.2, páginas 100 y 101), la prueba de la regla de ${m('<i>x</i><sup><i>n</i></sup>')} con el binomio de Newton (sección 3, página 92) y la tabla de la raíz cúbica (sección 2.2, página 91): si entran, estudialas del libro.`,
+  fuera: `Quedan fuera el área entre dos curvas (sección 6.3, páginas 103 y 104), la prueba de que el área es una antiderivada (sección 6.2, páginas 102 y 103), la prueba de la regla de ${m('<i>x</i><sup><i>n</i></sup>')} con el binomio de Newton (sección 3, página 93) y la tabla de la raíz cúbica (sección 2.2, página 92): si entran, estudialas del libro.`,
   previo: 'Este capítulo usa <a href="#5/hueco">los límites con 0 sobre 0</a> (capítulo 5). También la pendiente de una recta (Matemática 2, capítulo 6).',
   pregunta: '¿qué mide el velocímetro de un auto si en un instante el auto no avanza nada?',
 
   temas: [
     {
-      id: 'instante', t: 'La velocidad en un instante', sec: 'Sección 1', pag: '88 y 89', antes: [],
+      id: 'instante', t: 'La velocidad en un instante', sec: 'Sección 1', pag: '89 y 90', antes: [],
       meta: 'Pasar de la velocidad promedio a la velocidad en un instante.',
       esencial: [
         ['La velocidad promedio es lo que se recorre dividido por lo que se tarda.', 'Hacen falta dos instantes.'],
@@ -75,7 +75,7 @@ return {
       ]
     },
     {
-      id: 'derivada', t: 'Derivada y recta tangente', sec: 'Sección 2', pag: '89 a 92', antes: ['instante'],
+      id: 'derivada', t: 'Derivada y recta tangente', sec: 'Sección 2', pag: '90 a 93', antes: ['instante'],
       meta: 'Calcular una derivada con la definición, escribir la recta tangente y reconocer dónde no hay derivada.',
       esencial: [
         ['La derivada en un punto es el límite de las pendientes de las secantes.', m(`${d(A)} = lím ${f(`f(${A} + ${h}) − f(${A})`, h)}`) + `, cuando ${h} tiende a 0.`],
@@ -141,7 +141,7 @@ return {
       ]
     },
     {
-      id: 'reglas', t: 'Reglas para derivar', sec: 'Sección 3', pag: '92 y 93', antes: ['derivada'],
+      id: 'reglas', t: 'Reglas para derivar', sec: 'Sección 3', pag: '93 y 94', antes: ['derivada'],
       meta: `Derivar polinomios y ${m(f(1, x))} sin hacer el límite cada vez.`,
       esencial: [
         [`En una potencia, el exponente baja a multiplicar y queda uno menos.`, `La derivada de ${m('<i>x</i><sup><i>n</i></sup>')} es ${m(`<i>nx</i><sup><i>n</i> − 1</sup>`)}. La de ${m(pot(x, 5))} es ${m(`5${pot(x, 4)}`)}.`],
@@ -207,7 +207,7 @@ return {
       ]
     },
     {
-      id: 'signo', t: 'Crecimiento, decrecimiento y extremos', sec: 'Sección 4', pag: '93 a 97', antes: ['reglas'],
+      id: 'signo', t: 'Crecimiento, decrecimiento y extremos', sec: 'Sección 4', pag: '95 a 98', antes: ['reglas'],
       meta: 'Usar el signo de la derivada para saber dónde crece una función y encontrar sus máximos y mínimos locales.',
       esencial: [
         ['Donde la derivada es positiva, la función crece. Donde es negativa, decrece.', 'El libro lo admite sin prueba.'],
@@ -272,7 +272,7 @@ return {
       ]
     },
     {
-      id: 'optimo', t: 'Problemas de optimización', sec: 'Sección 5', pag: '97 a 99', antes: ['signo'],
+      id: 'optimo', t: 'Problemas de optimización', sec: 'Sección 5', pag: '98 a 100', antes: ['signo'],
       meta: 'Usar la derivada para encontrar el valor que hace máxima o mínima una cantidad.',
       esencial: [
         ['Elegí la variable: qué podés cambiar y entre qué valores.', ''],
@@ -338,7 +338,7 @@ return {
       ]
     },
     {
-      id: 'antiderivada', t: 'Antiderivadas', sec: 'Sección 6.1', pag: '100', antes: ['reglas'],
+      id: 'antiderivada', t: 'Antiderivadas', sec: 'Sección 6.1', pag: '101', antes: ['reglas'],
       meta: 'Encontrar una función a partir de su derivada y ajustar la constante con un dato.',
       esencial: [
         [`<i>F</i> es una antiderivada de <i>f</i> si la derivada de <i>F</i> es <i>f</i>.`, 'También se llama primitiva.'],
@@ -404,7 +404,7 @@ return {
       ]
     },
     {
-      id: 'area', t: 'La integral: área bajo un gráfico', sec: 'Secciones 6 y 6.2', pag: '99 a 101', antes: ['antiderivada'],
+      id: 'area', t: 'La integral: área bajo un gráfico', sec: 'Secciones 6 y 6.2', pag: '100 a 103', antes: ['antiderivada'],
       meta: 'Calcular el área bajo un gráfico con la regla de Barrow e interpretarla.',
       esencial: [
         ['La integral de una función positiva es el área entre su gráfico y el eje.', `Se escribe ${integral(A, B, `f(${x})`)}: desde ${A} hasta ${B}.`],
@@ -471,7 +471,7 @@ return {
       ]
     },
     {
-      id: 'estudio', t: 'Concavidad y estudio completo', sec: 'Sección 4.1', pag: '95 y 96', antes: ['optimo'],
+      id: 'estudio', t: 'Concavidad y estudio completo', sec: 'Sección 4.1', pag: '96 y 97', antes: ['optimo'],
       meta: 'Saber para qué lado se curva un gráfico, encontrar puntos de inflexión y reunir todo en un dibujo.',
       esencial: [
         ['Cóncavo hacia arriba: la derivada crece.', `Como en ${m(`<i>y</i> = ${x2}`)}: las pendientes van de negativas a positivas.`],

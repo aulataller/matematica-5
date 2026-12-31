@@ -8,7 +8,7 @@ const onda = (A, B, D, t = 'sen') => `${A === 1 ? '' : A}${A === 1 ? '' : ' '}${
 return {
   num: 3, titulo: 'Funciones trigonométricas: gráficos, modelos y ecuaciones', corto: 'funciones trigonométricas', neg: true,
   mapa: [['radian'], ['seno'], ['onda', 'suma'], ['modelo', 'ecuaciones'], ['tangente']],
-  fuera: 'Quedan fuera las ecuaciones que mezclan seno y coseno (sección 5.2, páginas 45 y 46): si entran, estudialas del libro.',
+  fuera: 'Quedan fuera las ecuaciones que mezclan seno y coseno (sección 5.2, páginas 46 y 47): si entran, estudialas del libro.',
   previo: 'Este capítulo usa los <a href="#2/componer">movimientos de un gráfico</a> (capítulo 2).',
   pregunta: 'si la marea sube y baja cada 12 horas, ¿durante cuánto tiempo puede entrar un barco?',
 
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'seno', t: 'El seno y el coseno como funciones', sec: 'Sección 2', pag: '34 a 38', antes: ['radian'],
+      id: 'seno', t: 'El seno y el coseno como funciones', sec: 'Sección 2', pag: '34 a 39', antes: ['radian'],
       meta: 'Leer el seno y el coseno en la circunferencia y en su gráfico.',
       esencial: [
         [`En la circunferencia de radio 1, el punto que recorrió ${x} tiene abscisa ${m(cos + x)} y altura ${m(sen + x)}.`, `Se recorre en contra de las agujas del reloj si ${x} es positivo.`],
@@ -147,7 +147,7 @@ return {
       ]
     },
     {
-      id: 'onda', t: 'Amplitud, período y corrimiento', sec: 'Sección 3', pag: '38 a 41', antes: ['seno'],
+      id: 'onda', t: 'Amplitud, período y corrimiento', sec: 'Sección 3', pag: '39 a 42', antes: ['seno'],
       meta: 'Leer y escribir la amplitud, el período y la línea media de una onda.',
       esencial: [
         [`En ${m(`A ${sen}(B(${x} − C)) + D`)}, cada número hace una cosa.`, 'Con A y B positivos.'],
@@ -213,7 +213,7 @@ return {
       ]
     },
     {
-      id: 'suma', t: 'Seno y coseno de sumas y diferencias', sec: 'Sección 6', pag: '46 a 49', antes: ['seno'],
+      id: 'suma', t: 'Seno y coseno de sumas y diferencias', sec: 'Sección 6', pag: '48 a 50', antes: ['seno'],
       meta: 'Usar las fórmulas del seno y el coseno con sumas y restas de ángulos.',
       esencial: [
         ['El seno de una suma no es, en general, la suma de los senos.', 'Con 30° y 60°: el seno de 90° es 1, pero los senos suman casi 1,37.'],
@@ -269,7 +269,7 @@ return {
       ]
     },
     {
-      id: 'modelo', t: 'Modelos con funciones trigonométricas', sec: 'Sección 4', pag: '41 a 43', antes: ['onda'],
+      id: 'modelo', t: 'Modelos con funciones trigonométricas', sec: 'Sección 4', pag: '42 a 44', antes: ['onda'],
       meta: 'Escribir una onda a partir de un máximo, un mínimo y un período.',
       esencial: [
         ['El máximo y el mínimo dan la línea media y la amplitud.', 'La media es el promedio; la amplitud, la mitad de la diferencia.'],
@@ -335,7 +335,7 @@ return {
       ]
     },
     {
-      id: 'ecuaciones', t: 'Ecuaciones trigonométricas', sec: 'Sección 5', pag: '43 a 46', antes: ['onda'],
+      id: 'ecuaciones', t: 'Ecuaciones trigonométricas', sec: 'Sección 5', pag: '44 a 47', antes: ['onda'],
       meta: 'Encontrar todas las soluciones de una ecuación con seno o coseno.',
       esencial: [
         ['Primero buscá las soluciones de una vuelta. Después agregá las vueltas enteras.', `Se escribe ${m('+ 2kπ')}, con k entero.`],
@@ -400,7 +400,7 @@ return {
       ]
     },
     {
-      id: 'tangente', t: 'La función tangente', sec: 'Sección 2.1', pag: '37', antes: ['ecuaciones'],
+      id: 'tangente', t: 'La función tangente', sec: 'Sección 2.1', pag: '37 y 38', antes: ['ecuaciones'],
       meta: 'Leer el gráfico de la tangente: dónde no existe, cada cuánto se repite y qué signo tiene.',
       esencial: [
         [`${m(`tg ${x} = ${fr(sen + x, cos + x)}`)}.`, 'Es la pendiente de la recta que pasa por el centro y el punto.'],
